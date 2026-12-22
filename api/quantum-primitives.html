@@ -1,0 +1,420 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quantum mathematical primitives &mdash; Quantum Augmented Microgrid (QuAM) Simulator 2.1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=20623aea"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Protocol interfaces" href="protocols.html" />
+    <link rel="prev" title="Quantum noise" href="quantum-noise.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Quantum Augmented Microgrid (QuAM) Simulator
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Research guide</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../overview.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../install.html">Installation and environments</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../quickstart.html">Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../design-principles.html">Design principles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../architecture.html">Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/index.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../scenarios.html">Scenarios and the Result API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../extending.html">Extending the simulator</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cli.html">CLI reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../configuration.html">Deployment configuration reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../validation.html">Validation and correctness checks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../performance.html">Performance and scaling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hybrid-packet.html">Use case: hybrid HTTP and NER packet</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">API reference</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="facade.html">Scenario facade and registry</a></li>
+<li class="toctree-l2"><a class="reference internal" href="core.html">Core kernel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quantum.html">Quantum links</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quantum-noise.html">Quantum noise</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Quantum mathematical primitives</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#module-quam.quantum.primitives.qds_math">quam.quantum.primitives.qds_math</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#module-quam.quantum.primitives.qss_math">quam.quantum.primitives.qss_math</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#module-quam.quantum.primitives.qcka_math">quam.quantum.primitives.qcka_math</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#module-quam.quantum.primitives.qcka_n_math">quam.quantum.primitives.qcka_n_math</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#module-quam.quantum.primitives.qba_math">quam.quantum.primitives.qba_math</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#module-quam.quantum.primitives.qma_math">quam.quantum.primitives.qma_math</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#module-quam.quantum.primitives.qstt_math">quam.quantum.primitives.qstt_math</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#module-quam.quantum.primitives.qcsn_math">quam.quantum.primitives.qcsn_math</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#module-quam.quantum.primitives.kak_math">quam.quantum.primitives.kak_math</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="protocols.html">Protocol interfaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="protocols-quantum.html">Quantum protocol mechanisms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="comms.html">Communications</a></li>
+<li class="toctree-l2"><a class="reference internal" href="comms-wire.html">Wire formats</a></li>
+<li class="toctree-l2"><a class="reference internal" href="net.html">Network topology</a></li>
+<li class="toctree-l2"><a class="reference internal" href="power.html">Power and control</a></li>
+<li class="toctree-l2"><a class="reference internal" href="threats.html">Threat injection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="defenses.html">Defense gates</a></li>
+<li class="toctree-l2"><a class="reference internal" href="crypto.html">Cryptographic cost models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="privacy.html">Privacy observations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="deploy.html">Deployment specifications</a></li>
+<li class="toctree-l2"><a class="reference internal" href="analysis.html">Statistical analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="verify.html">Verification and benchmarks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="scenarios.html">Scenario runner</a></li>
+<li class="toctree-l2"><a class="reference internal" href="lab.html">Single-layer experiments</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hybrid.html">Hybrid packet interfaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ci.html">Continuous verification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples.html">Provider smoke example</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../citing.html">How to cite</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../changelog.html">Changelog</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Quantum Augmented Microgrid (QuAM) Simulator</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">API reference</a></li>
+      <li class="breadcrumb-item active">Quantum mathematical primitives</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/api/quantum-primitives.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="quantum-mathematical-primitives">
+<h1>Quantum mathematical primitives<a class="headerlink" href="#quantum-mathematical-primitives" title="Link to this heading"></a></h1>
+<p>These modules expose mathematical models used by quantum protocol mechanisms. They do not establish security of a physical implementation.</p>
+<section id="module-quam.quantum.primitives.qds_math">
+<span id="quam-quantum-primitives-qds-math"></span><h2>quam.quantum.primitives.qds_math<a class="headerlink" href="#module-quam.quantum.primitives.qds_math" title="Link to this heading"></a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="quam.quantum.primitives.qds_math.qds_key_bits_required">
+<span class="sig-prename descclassname"><span class="pre">quam.quantum.primitives.qds_math.</span></span><span class="sig-name descname"><span class="pre">qds_key_bits_required</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">n_bits</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">128</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="headerlink" href="#quam.quantum.primitives.qds_math.qds_key_bits_required" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="quam.quantum.primitives.qds_math.irreducible_polynomial">
+<span class="sig-prename descclassname"><span class="pre">quam.quantum.primitives.qds_math.</span></span><span class="sig-name descname"><span class="pre">irreducible_polynomial</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">degree</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rng</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Random</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="headerlink" href="#quam.quantum.primitives.qds_math.irreducible_polynomial" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="quam.quantum.primitives.qds_math.toeplitz_hash">
+<span class="sig-prename descclassname"><span class="pre">quam.quantum.primitives.qds_math.</span></span><span class="sig-name descname"><span class="pre">toeplitz_hash</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">doc</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bytes</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">key_x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bytes</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">poly</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_bits</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">128</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bytes</span></span></span><a class="headerlink" href="#quam.quantum.primitives.qds_math.toeplitz_hash" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="quam.quantum.primitives.qds_math.QDSKeyShare">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">quam.quantum.primitives.qds_math.</span></span><span class="sig-name descname"><span class="pre">QDSKeyShare</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bytes</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bytes</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#quam.quantum.primitives.qds_math.QDSKeyShare" title="Link to this definition"></a></dt>
+<dd><dl class="py attribute">
+<dt class="sig sig-object py" id="quam.quantum.primitives.qds_math.QDSKeyShare.x">
+<span class="sig-name descname"><span class="pre">x</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bytes</span></em><a class="headerlink" href="#quam.quantum.primitives.qds_math.QDSKeyShare.x" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="quam.quantum.primitives.qds_math.QDSKeyShare.y">
+<span class="sig-name descname"><span class="pre">y</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bytes</span></em><a class="headerlink" href="#quam.quantum.primitives.qds_math.QDSKeyShare.y" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="quam.quantum.primitives.qds_math.QDSSignature">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">quam.quantum.primitives.qds_math.</span></span><span class="sig-name descname"><span class="pre">QDSSignature</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sig</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bytes</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">p_masked</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bytes</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">doc</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bytes</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_bits</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">128</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#quam.quantum.primitives.qds_math.QDSSignature" title="Link to this definition"></a></dt>
+<dd><dl class="py attribute">
+<dt class="sig sig-object py" id="quam.quantum.primitives.qds_math.QDSSignature.sig">
+<span class="sig-name descname"><span class="pre">sig</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bytes</span></em><a class="headerlink" href="#quam.quantum.primitives.qds_math.QDSSignature.sig" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="quam.quantum.primitives.qds_math.QDSSignature.p_masked">
+<span class="sig-name descname"><span class="pre">p_masked</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bytes</span></em><a class="headerlink" href="#quam.quantum.primitives.qds_math.QDSSignature.p_masked" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="quam.quantum.primitives.qds_math.QDSSignature.doc">
+<span class="sig-name descname"><span class="pre">doc</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bytes</span></em><a class="headerlink" href="#quam.quantum.primitives.qds_math.QDSSignature.doc" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="quam.quantum.primitives.qds_math.QDSSignature.n_bits">
+<span class="sig-name descname"><span class="pre">n_bits</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">128</span></em><a class="headerlink" href="#quam.quantum.primitives.qds_math.QDSSignature.n_bits" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="quam.quantum.primitives.qds_math.qds_sign">
+<span class="sig-prename descclassname"><span class="pre">quam.quantum.primitives.qds_math.</span></span><span class="sig-name descname"><span class="pre">qds_sign</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">doc</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bytes</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">key_a</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#quam.quantum.primitives.qds_math.QDSKeyShare" title="quam.quantum.primitives.qds_math.QDSKeyShare"><span class="pre">QDSKeyShare</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">rng</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Random</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_bits</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">128</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#quam.quantum.primitives.qds_math.QDSSignature" title="quam.quantum.primitives.qds_math.QDSSignature"><span class="pre">QDSSignature</span></a></span></span><a class="headerlink" href="#quam.quantum.primitives.qds_math.qds_sign" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="quam.quantum.primitives.qds_math.qds_verify">
+<span class="sig-prename descclassname"><span class="pre">quam.quantum.primitives.qds_math.</span></span><span class="sig-name descname"><span class="pre">qds_verify</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">signature</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#quam.quantum.primitives.qds_math.QDSSignature" title="quam.quantum.primitives.qds_math.QDSSignature"><span class="pre">QDSSignature</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">doc</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bytes</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">key_share_x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bytes</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">key_share_y</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bytes</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_bits</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#quam.quantum.primitives.qds_math.qds_verify" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="quam.quantum.primitives.qds_math.combine_shares">
+<span class="sig-prename descclassname"><span class="pre">quam.quantum.primitives.qds_math.</span></span><span class="sig-name descname"><span class="pre">combine_shares</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">share_b</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bytes</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">share_c</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bytes</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bytes</span></span></span><a class="headerlink" href="#quam.quantum.primitives.qds_math.combine_shares" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="quam.quantum.primitives.qds_math.derive_key_shares">
+<span class="sig-prename descclassname"><span class="pre">quam.quantum.primitives.qds_math.</span></span><span class="sig-name descname"><span class="pre">derive_key_shares</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x_a</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bytes</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y_a</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bytes</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rng</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Random</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_bits</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">128</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#quam.quantum.primitives.qds_math.QDSKeyShare" title="quam.quantum.primitives.qds_math.QDSKeyShare"><span class="pre">QDSKeyShare</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="#quam.quantum.primitives.qds_math.QDSKeyShare" title="quam.quantum.primitives.qds_math.QDSKeyShare"><span class="pre">QDSKeyShare</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="#quam.quantum.primitives.qds_math.QDSKeyShare" title="quam.quantum.primitives.qds_math.QDSKeyShare"><span class="pre">QDSKeyShare</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#quam.quantum.primitives.qds_math.derive_key_shares" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</section>
+<section id="module-quam.quantum.primitives.qss_math">
+<span id="quam-quantum-primitives-qss-math"></span><h2>quam.quantum.primitives.qss_math<a class="headerlink" href="#module-quam.quantum.primitives.qss_math" title="Link to this heading"></a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="quam.quantum.primitives.qss_math.shamir_split">
+<span class="sig-prename descclassname"><span class="pre">quam.quantum.primitives.qss_math.</span></span><span class="sig-name descname"><span class="pre">shamir_split</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">secret</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">k</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">prime</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rng</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Random</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#quam.quantum.primitives.qss_math.shamir_split" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="quam.quantum.primitives.qss_math.shamir_reconstruct">
+<span class="sig-prename descclassname"><span class="pre">quam.quantum.primitives.qss_math.</span></span><span class="sig-name descname"><span class="pre">shamir_reconstruct</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">shares</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">k</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">prime</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="headerlink" href="#quam.quantum.primitives.qss_math.shamir_reconstruct" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</section>
+<section id="module-quam.quantum.primitives.qcka_math">
+<span id="quam-quantum-primitives-qcka-math"></span><h2>quam.quantum.primitives.qcka_math<a class="headerlink" href="#module-quam.quantum.primitives.qcka_math" title="Link to this heading"></a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="quam.quantum.primitives.qcka_math.binary_entropy">
+<span class="sig-prename descclassname"><span class="pre">quam.quantum.primitives.qcka_math.</span></span><span class="sig-name descname"><span class="pre">binary_entropy</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span><a class="headerlink" href="#quam.quantum.primitives.qcka_math.binary_entropy" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="quam.quantum.primitives.qcka_math.conference_key_rate">
+<span class="sig-prename descclassname"><span class="pre">quam.quantum.primitives.qcka_math.</span></span><span class="sig-name descname"><span class="pre">conference_key_rate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">q_z</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">q_x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span><a class="headerlink" href="#quam.quantum.primitives.qcka_math.conference_key_rate" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="quam.quantum.primitives.qcka_math.ghz_fidelity_to_errors">
+<span class="sig-prename descclassname"><span class="pre">quam.quantum.primitives.qcka_math.</span></span><span class="sig-name descname"><span class="pre">ghz_fidelity_to_errors</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">f_ghz</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span></span></span><a class="headerlink" href="#quam.quantum.primitives.qcka_math.ghz_fidelity_to_errors" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</section>
+<section id="module-quam.quantum.primitives.qcka_n_math">
+<span id="quam-quantum-primitives-qcka-n-math"></span><h2>quam.quantum.primitives.qcka_n_math<a class="headerlink" href="#module-quam.quantum.primitives.qcka_n_math" title="Link to this heading"></a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="quam.quantum.primitives.qcka_n_math.conf_multicast_key_bits">
+<span class="sig-prename descclassname"><span class="pre">quam.quantum.primitives.qcka_n_math.</span></span><span class="sig-name descname"><span class="pre">conf_multicast_key_bits</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">n_bits</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">128</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="headerlink" href="#quam.quantum.primitives.qcka_n_math.conf_multicast_key_bits" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="quam.quantum.primitives.qcka_n_math.conference_key_rate_n">
+<span class="sig-prename descclassname"><span class="pre">quam.quantum.primitives.qcka_n_math.</span></span><span class="sig-name descname"><span class="pre">conference_key_rate_n</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">q_abs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">q_x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span><a class="headerlink" href="#quam.quantum.primitives.qcka_n_math.conference_key_rate_n" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="quam.quantum.primitives.qcka_n_math.serialize_command">
+<span class="sig-prename descclassname"><span class="pre">quam.quantum.primitives.qcka_n_math.</span></span><span class="sig-name descname"><span class="pre">serialize_command</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">command</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Mapping</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bytes</span></span></span><a class="headerlink" href="#quam.quantum.primitives.qcka_n_math.serialize_command" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="quam.quantum.primitives.qcka_n_math.conf_xor">
+<span class="sig-prename descclassname"><span class="pre">quam.quantum.primitives.qcka_n_math.</span></span><span class="sig-name descname"><span class="pre">conf_xor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bytes</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">keystream</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bytes</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bytes</span></span></span><a class="headerlink" href="#quam.quantum.primitives.qcka_n_math.conf_xor" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="quam.quantum.primitives.qcka_n_math.group_mac_tag">
+<span class="sig-prename descclassname"><span class="pre">quam.quantum.primitives.qcka_n_math.</span></span><span class="sig-name descname"><span class="pre">group_mac_tag</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">command</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Mapping</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">key_x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bytes</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">poly</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">otp</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bytes</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_bits</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">128</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bytes</span></span></span><a class="headerlink" href="#quam.quantum.primitives.qcka_n_math.group_mac_tag" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="quam.quantum.primitives.qcka_n_math.group_mac_verify">
+<span class="sig-prename descclassname"><span class="pre">quam.quantum.primitives.qcka_n_math.</span></span><span class="sig-name descname"><span class="pre">group_mac_verify</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">command</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Mapping</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tag</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bytes</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">key_x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bytes</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">poly</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">otp</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bytes</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_bits</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">128</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#quam.quantum.primitives.qcka_n_math.group_mac_verify" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</section>
+<section id="module-quam.quantum.primitives.qba_math">
+<span id="quam-quantum-primitives-qba-math"></span><h2>quam.quantum.primitives.qba_math<a class="headerlink" href="#module-quam.quantum.primitives.qba_math" title="Link to this heading"></a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="quam.quantum.primitives.qba_math.fault_tolerance_ok">
+<span class="sig-prename descclassname"><span class="pre">quam.quantum.primitives.qba_math.</span></span><span class="sig-name descname"><span class="pre">fault_tolerance_ok</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">n</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">f</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#quam.quantum.primitives.qba_math.fault_tolerance_ok" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="quam.quantum.primitives.qba_math.detectable_agree">
+<span class="sig-prename descclassname"><span class="pre">quam.quantum.primitives.qba_math.</span></span><span class="sig-name descname"><span class="pre">detectable_agree</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">verified_decisions</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">default</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">bool</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#quam.quantum.primitives.qba_math.detectable_agree" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</section>
+<section id="module-quam.quantum.primitives.qma_math">
+<span id="quam-quantum-primitives-qma-math"></span><h2>quam.quantum.primitives.qma_math<a class="headerlink" href="#module-quam.quantum.primitives.qma_math" title="Link to this heading"></a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="quam.quantum.primitives.qma_math.qma_key_bits_required">
+<span class="sig-prename descclassname"><span class="pre">quam.quantum.primitives.qma_math.</span></span><span class="sig-name descname"><span class="pre">qma_key_bits_required</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">n_bits</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">128</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="headerlink" href="#quam.quantum.primitives.qma_math.qma_key_bits_required" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="quam.quantum.primitives.qma_math.serialize_measurement">
+<span class="sig-prename descclassname"><span class="pre">quam.quantum.primitives.qma_math.</span></span><span class="sig-name descname"><span class="pre">serialize_measurement</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">z</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scale</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1048576</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bytes</span></span></span><a class="headerlink" href="#quam.quantum.primitives.qma_math.serialize_measurement" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="quam.quantum.primitives.qma_math.const_time_eq">
+<span class="sig-prename descclassname"><span class="pre">quam.quantum.primitives.qma_math.</span></span><span class="sig-name descname"><span class="pre">const_time_eq</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">a</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bytes</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">b</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bytes</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#quam.quantum.primitives.qma_math.const_time_eq" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="quam.quantum.primitives.qma_math.wc_mac_tag">
+<span class="sig-prename descclassname"><span class="pre">quam.quantum.primitives.qma_math.</span></span><span class="sig-name descname"><span class="pre">wc_mac_tag</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">msg</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bytes</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">key_x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bytes</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">poly</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">otp</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bytes</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_bits</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">128</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bytes</span></span></span><a class="headerlink" href="#quam.quantum.primitives.qma_math.wc_mac_tag" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="quam.quantum.primitives.qma_math.wc_mac_verify">
+<span class="sig-prename descclassname"><span class="pre">quam.quantum.primitives.qma_math.</span></span><span class="sig-name descname"><span class="pre">wc_mac_verify</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">msg</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bytes</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tag</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bytes</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">key_x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bytes</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">poly</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">otp</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bytes</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_bits</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">128</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#quam.quantum.primitives.qma_math.wc_mac_verify" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="quam.quantum.primitives.qma_math.default_poly">
+<span class="sig-prename descclassname"><span class="pre">quam.quantum.primitives.qma_math.</span></span><span class="sig-name descname"><span class="pre">default_poly</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rng</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Random</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_bits</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">128</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="headerlink" href="#quam.quantum.primitives.qma_math.default_poly" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</section>
+<section id="module-quam.quantum.primitives.qstt_math">
+<span id="quam-quantum-primitives-qstt-math"></span><h2>quam.quantum.primitives.qstt_math<a class="headerlink" href="#module-quam.quantum.primitives.qstt_math" title="Link to this heading"></a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="quam.quantum.primitives.qstt_math.breakeven_dt_s">
+<span class="sig-prename descclassname"><span class="pre">quam.quantum.primitives.qstt_math.</span></span><span class="sig-name descname"><span class="pre">breakeven_dt_s</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">est</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bus_idx</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">f_hz</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">60.0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span><a class="headerlink" href="#quam.quantum.primitives.qstt_math.breakeven_dt_s" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="quam.quantum.primitives.qstt_math.clock_offset_from_asymmetry">
+<span class="sig-prename descclassname"><span class="pre">quam.quantum.primitives.qstt_math.</span></span><span class="sig-name descname"><span class="pre">clock_offset_from_asymmetry</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">t_fwd_s</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">t_bwd_s</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span><a class="headerlink" href="#quam.quantum.primitives.qstt_math.clock_offset_from_asymmetry" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="quam.quantum.primitives.qstt_math.spoof_detected">
+<span class="sig-prename descclassname"><span class="pre">quam.quantum.primitives.qstt_math.</span></span><span class="sig-name descname"><span class="pre">spoof_detected</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">measured_dt_s</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tolerance_s</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1e-09</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#quam.quantum.primitives.qstt_math.spoof_detected" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</section>
+<section id="module-quam.quantum.primitives.qcsn_math">
+<span id="quam-quantum-primitives-qcsn-math"></span><h2>quam.quantum.primitives.qcsn_math<a class="headerlink" href="#module-quam.quantum.primitives.qcsn_math" title="Link to this heading"></a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="quam.quantum.primitives.qcsn_math.breakeven_dt_s">
+<span class="sig-prename descclassname"><span class="pre">quam.quantum.primitives.qcsn_math.</span></span><span class="sig-name descname"><span class="pre">breakeven_dt_s</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">est</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bus_idx</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">f_hz</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">60.0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span><a class="headerlink" href="#quam.quantum.primitives.qcsn_math.breakeven_dt_s" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="quam.quantum.primitives.qcsn_math.spoof_detected">
+<span class="sig-prename descclassname"><span class="pre">quam.quantum.primitives.qcsn_math.</span></span><span class="sig-name descname"><span class="pre">spoof_detected</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">measured_dt_s</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tolerance_s</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1e-09</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#quam.quantum.primitives.qcsn_math.spoof_detected" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="quam.quantum.primitives.qcsn_math.dphi_from_dt">
+<span class="sig-prename descclassname"><span class="pre">quam.quantum.primitives.qcsn_math.</span></span><span class="sig-name descname"><span class="pre">dphi_from_dt</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dt_s</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">f_hz</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">60.0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span><a class="headerlink" href="#quam.quantum.primitives.qcsn_math.dphi_from_dt" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="quam.quantum.primitives.qcsn_math.aggregate_bias">
+<span class="sig-prename descclassname"><span class="pre">quam.quantum.primitives.qcsn_math.</span></span><span class="sig-name descname"><span class="pre">aggregate_bias</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">est</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bus_dphi</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#quam.quantum.primitives.qcsn_math.aggregate_bias" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="quam.quantum.primitives.qcsn_math.residual_after_coverage">
+<span class="sig-prename descclassname"><span class="pre">quam.quantum.primitives.qcsn_math.</span></span><span class="sig-name descname"><span class="pre">residual_after_coverage</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">est</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">measurement_fdi</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bus_dt</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">covered</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">f_hz</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">60.0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#quam.quantum.primitives.qcsn_math.residual_after_coverage" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</section>
+<section id="module-quam.quantum.primitives.kak_math">
+<span id="quam-quantum-primitives-kak-math"></span><h2>quam.quantum.primitives.kak_math<a class="headerlink" href="#module-quam.quantum.primitives.kak_math" title="Link to this heading"></a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="quam.quantum.primitives.kak_math.compute_effective_qber">
+<span class="sig-prename descclassname"><span class="pre">quam.quantum.primitives.kak_math.</span></span><span class="sig-name descname"><span class="pre">compute_effective_qber</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">single_pass_qber</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span><a class="headerlink" href="#quam.quantum.primitives.kak_math.compute_effective_qber" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="quam.quantum.primitives.kak_math.is_channel_compatible">
+<span class="sig-prename descclassname"><span class="pre">quam.quantum.primitives.kak_math.</span></span><span class="sig-name descname"><span class="pre">is_channel_compatible</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">qber</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">noise_model</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_single_pass_qber</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.038</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">bool</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#quam.quantum.primitives.kak_math.is_channel_compatible" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="quam.quantum.primitives.kak_math.compute_transmission_cost">
+<span class="sig-prename descclassname"><span class="pre">quam.quantum.primitives.kak_math.</span></span><span class="sig-name descname"><span class="pre">compute_transmission_cost</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">message_bits</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#quam.quantum.primitives.kak_math.compute_transmission_cost" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="quam.quantum.primitives.kak_math.estimate_fallback_key_bits">
+<span class="sig-prename descclassname"><span class="pre">quam.quantum.primitives.kak_math.</span></span><span class="sig-name descname"><span class="pre">estimate_fallback_key_bits</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">size_bytes</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="headerlink" href="#quam.quantum.primitives.kak_math.estimate_fallback_key_bits" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="quantum-noise.html" class="btn btn-neutral float-left" title="Quantum noise" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="protocols.html" class="btn btn-neutral float-right" title="Protocol interfaces" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Nitin Jha, Prateek Paudel and Abhishek Parakh.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

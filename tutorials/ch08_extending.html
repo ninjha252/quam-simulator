@@ -1,0 +1,341 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Extending QuAM &mdash; Quantum Augmented Microgrid (QuAM) Simulator 2.1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=20623aea"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Core kernel and orchestrator" href="core.html" />
+    <link rel="prev" title="Defenses on one attack" href="ch07_defenses.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Quantum Augmented Microgrid (QuAM) Simulator
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Research guide</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../overview.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../install.html">Installation and environments</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../quickstart.html">Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../design-principles.html">Design principles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../architecture.html">Architecture</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Tutorials</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="index.html#step-by-step-tutorial">Step-by-step tutorial</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="ch01_quam_in_5_minutes.html">QuAM in 5 minutes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ch02_cosimulation_loop.html">The co-simulation loop</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ch03_power.html">Power layer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ch04_comms.html">Comms layer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ch05_quantum.html">Quantum layer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ch06_attacks.html">Attacks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ch07_defenses.html">Defenses on one attack</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Extending QuAM</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#layer-reference-tutorials">Layer reference tutorials</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../scenarios.html">Scenarios and the Result API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../extending.html">Extending the simulator</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cli.html">CLI reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../configuration.html">Deployment configuration reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../validation.html">Validation and correctness checks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../performance.html">Performance and scaling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hybrid-packet.html">Use case: hybrid HTTP and NER packet</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/index.html">API reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../citing.html">How to cite</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../changelog.html">Changelog</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Quantum Augmented Microgrid (QuAM) Simulator</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Tutorials</a></li>
+      <li class="breadcrumb-item active">Extending QuAM</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/tutorials/ch08_extending.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="extending-quam">
+<h1>Extending QuAM<a class="headerlink" href="#extending-quam" title="Link to this heading"></a></h1>
+<p>QuAM lets you add your own components without editing its source: a provider that acts on the world each tick, an attack that you can arm by name, and a QKD protocol the quantum layer can run. This chapter builds one of each, with small examples.</p>
+<figure class="align-default" id="id1">
+<a class="reference internal image-reference" href="../_images/ch08_sensor_dropout.png"><img alt="EENS and mean control quality against the dropout rate of the custom attack" src="../_images/ch08_sensor_dropout.png" style="width: 80%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">EENS and mean control quality for the custom attack of this chapter at dropout rates from 0 to 0.6 (Step 3 scenario). Generated from real runs with <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">docs/tutorials/snippets/make_figures.py</span> <span class="pre">ch08_sensor_dropout</span></code> (from the repository root).</span><a class="headerlink" href="#id1" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>In this chapter you will:</p>
+<ul class="simple">
+<li><p>Write a <code class="docutils literal notranslate"><span class="pre">Provider</span></code> subclass.</p></li>
+<li><p>Register it as an attack with a <code class="docutils literal notranslate"><span class="pre">ComponentSpec</span></code>.</p></li>
+<li><p>Run it by name and read the statistics it publishes.</p></li>
+<li><p>Register a QKD protocol with a <code class="docutils literal notranslate"><span class="pre">ProtocolSpec</span></code>.</p></li>
+</ul>
+<p>Each snippet runs in a fresh process. Registrations are global and registering the same name twice raises an error, so a name that you register in one script cannot be registered again in the same Python session.</p>
+<section id="step-1-write-a-provider">
+<h2>Step 1: Write a provider<a class="headerlink" href="#step-1-write-a-provider" title="Link to this heading"></a></h2>
+<p>A provider is a class with a <code class="docutils literal notranslate"><span class="pre">name</span></code>, an optional <code class="docutils literal notranslate"><span class="pre">setup(scenario,</span> <span class="pre">rng)</span></code> that runs once, and a <code class="docutils literal notranslate"><span class="pre">step(world)</span></code> that runs every tick. The <code class="docutils literal notranslate"><span class="pre">SensorDropout</span></code> provider below sets the delivered quality of random control links to zero. It reads its options from <code class="docutils literal notranslate"><span class="pre">scenario.params[&quot;sensor_dropout&quot;]</span></code> and publishes a small ledger under <code class="docutils literal notranslate"><span class="pre">world.extra[&quot;threat_stats&quot;]</span></code>, which the result exposes as <code class="docutils literal notranslate"><span class="pre">result.threat_stats</span></code>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">quam</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">quam</span><span class="w"> </span><span class="kn">import</span> <span class="n">Provider</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">SensorDropout</span><span class="p">(</span><span class="n">Provider</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Intermittently zeroes the delivered control quality on random links."""</span>
+
+    <span class="n">name</span> <span class="o">=</span> <span class="s2">"sensor_dropout"</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">setup</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">scenario</span><span class="p">,</span> <span class="n">rng</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">cfg</span> <span class="o">=</span> <span class="p">(</span><span class="nb">getattr</span><span class="p">(</span><span class="n">scenario</span><span class="p">,</span> <span class="s2">"params"</span><span class="p">,</span> <span class="p">{})</span> <span class="ow">or</span> <span class="p">{})</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"sensor_dropout"</span><span class="p">)</span> <span class="ow">or</span> <span class="p">{}</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">rng</span> <span class="o">=</span> <span class="n">rng</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">dropped</span> <span class="o">=</span> <span class="mi">0</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">step</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">world</span><span class="p">):</span>
+        <span class="n">rate</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">cfg</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"rate"</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">))</span>
+        <span class="k">for</span> <span class="n">link</span> <span class="ow">in</span> <span class="nb">list</span><span class="p">(</span><span class="n">world</span><span class="o">.</span><span class="n">comms</span><span class="o">.</span><span class="n">control_quality</span><span class="p">):</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">()</span> <span class="o">&lt;</span> <span class="n">rate</span><span class="p">:</span>
+                <span class="n">world</span><span class="o">.</span><span class="n">comms</span><span class="o">.</span><span class="n">control_quality</span><span class="p">[</span><span class="n">link</span><span class="p">]</span> <span class="o">=</span> <span class="mf">0.0</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">dropped</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="c1"># Publish a ledger that the result exposes as result.threat_stats.</span>
+        <span class="n">world</span><span class="o">.</span><span class="n">extra</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="s2">"threat_stats"</span><span class="p">,</span> <span class="p">{})[</span><span class="s2">"sensor_dropout"</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"dropped"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">dropped</span><span class="p">}</span>
+
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"provider class:"</span><span class="p">,</span> <span class="n">SensorDropout</span><span class="o">.</span><span class="vm">__name__</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"provider name: "</span><span class="p">,</span> <span class="n">SensorDropout</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"methods:       "</span><span class="p">,</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">m</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"setup"</span><span class="p">,</span> <span class="s2">"step"</span><span class="p">,</span> <span class="s2">"teardown"</span><span class="p">)</span> <span class="k">if</span> <span class="n">m</span> <span class="ow">in</span> <span class="nb">vars</span><span class="p">(</span><span class="n">SensorDropout</span><span class="p">)))</span>
+</pre></div>
+</div>
+<p>Output:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>provider class: SensorDropout
+provider name:  sensor_dropout
+methods:        setup, step
+</pre></div>
+</div>
+<p>Nothing has run yet. The script only confirms what the class defines.</p>
+</section>
+<section id="step-2-register-it-as-an-attack">
+<h2>Step 2: Register it as an attack<a class="headerlink" href="#step-2-register-it-as-an-attack" title="Link to this heading"></a></h2>
+<p>A <code class="docutils literal notranslate"><span class="pre">ComponentSpec</span></code> describes the attack: its name, its kind, the key it reads in the scenario parameters, a one-line summary and its options with defaults. <code class="docutils literal notranslate"><span class="pre">register_attack</span></code> makes it visible to <code class="docutils literal notranslate"><span class="pre">list_attacks</span></code> and <code class="docutils literal notranslate"><span class="pre">describe_attack</span></code>, which is what Chapter 6 used. <code class="docutils literal notranslate"><span class="pre">register_provider</span></code> says where the provider sits in the chain, here after the comms layer so that it sees the delivered control quality.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">quam</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">quam</span><span class="w"> </span><span class="kn">import</span> <span class="n">Provider</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">SensorDropout</span><span class="p">(</span><span class="n">Provider</span><span class="p">):</span>
+    <span class="n">name</span> <span class="o">=</span> <span class="s2">"sensor_dropout"</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">step</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">world</span><span class="p">):</span>
+        <span class="k">pass</span>
+
+
+<span class="n">quam</span><span class="o">.</span><span class="n">register_attack</span><span class="p">(</span><span class="n">quam</span><span class="o">.</span><span class="n">ComponentSpec</span><span class="p">(</span>
+    <span class="n">name</span><span class="o">=</span><span class="s2">"sensor_dropout"</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="s2">"attack"</span><span class="p">,</span> <span class="n">params_key</span><span class="o">=</span><span class="s2">"sensor_dropout"</span><span class="p">,</span>
+    <span class="n">summary</span><span class="o">=</span><span class="s2">"Intermittent telemetry dropout on control links."</span><span class="p">,</span>
+    <span class="n">options</span><span class="o">=</span><span class="p">(</span><span class="n">quam</span><span class="o">.</span><span class="n">Option</span><span class="p">(</span><span class="s2">"rate"</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">,</span> <span class="s2">"per-link dropout probability per tick"</span><span class="p">),),</span>
+<span class="p">))</span>
+<span class="c1"># Run it after comms, so it sees the delivered control quality and the power layer still reacts.</span>
+<span class="n">quam</span><span class="o">.</span><span class="n">register_provider</span><span class="p">(</span><span class="s2">"sensor_dropout"</span><span class="p">,</span> <span class="n">SensorDropout</span><span class="p">,</span> <span class="n">after</span><span class="o">=</span><span class="s2">"comms"</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"sensor_dropout"</span> <span class="ow">in</span> <span class="n">quam</span><span class="o">.</span><span class="n">list_attacks</span><span class="p">())</span>
+<span class="n">info</span> <span class="o">=</span> <span class="n">quam</span><span class="o">.</span><span class="n">describe_attack</span><span class="p">(</span><span class="s2">"sensor_dropout"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">info</span><span class="p">[</span><span class="s2">"summary"</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"options:"</span><span class="p">,</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">k</span><span class="si">}</span><span class="s2">=</span><span class="si">{</span><span class="n">v</span><span class="p">[</span><span class="s1">'default'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">info</span><span class="p">[</span><span class="s2">"options"</span><span class="p">]</span><span class="o">.</span><span class="n">items</span><span class="p">()))</span>
+</pre></div>
+</div>
+<p>Output:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>True
+Intermittent telemetry dropout on control links.
+options: rate=0.1
+</pre></div>
+</div>
+</section>
+<section id="step-3-run-it-by-name">
+<h2>Step 3: Run it by name<a class="headerlink" href="#step-3-run-it-by-name" title="Link to this heading"></a></h2>
+<p>Once registered, <code class="docutils literal notranslate"><span class="pre">with_attack(&quot;sensor_dropout&quot;,</span> <span class="pre">rate=...)</span></code> arms the attack and <code class="docutils literal notranslate"><span class="pre">with_provider(&quot;sensor_dropout&quot;)</span></code> attaches the provider by name. The script runs the same scenario with no attack and with three dropout rates.</p>
+<p><strong>Quiz 1:</strong> as the dropout rate goes up, which two numbers move, and in which direction? Answer 1 is at the end of the page.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">quam</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">quam</span><span class="w"> </span><span class="kn">import</span> <span class="n">Provider</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">SensorDropout</span><span class="p">(</span><span class="n">Provider</span><span class="p">):</span>
+    <span class="n">name</span> <span class="o">=</span> <span class="s2">"sensor_dropout"</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">setup</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">scenario</span><span class="p">,</span> <span class="n">rng</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">cfg</span> <span class="o">=</span> <span class="p">(</span><span class="nb">getattr</span><span class="p">(</span><span class="n">scenario</span><span class="p">,</span> <span class="s2">"params"</span><span class="p">,</span> <span class="p">{})</span> <span class="ow">or</span> <span class="p">{})</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"sensor_dropout"</span><span class="p">)</span> <span class="ow">or</span> <span class="p">{}</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">rng</span> <span class="o">=</span> <span class="n">rng</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">dropped</span> <span class="o">=</span> <span class="mi">0</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">step</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">world</span><span class="p">):</span>
+        <span class="n">rate</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">cfg</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"rate"</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">))</span>
+        <span class="k">for</span> <span class="n">link</span> <span class="ow">in</span> <span class="nb">list</span><span class="p">(</span><span class="n">world</span><span class="o">.</span><span class="n">comms</span><span class="o">.</span><span class="n">control_quality</span><span class="p">):</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">()</span> <span class="o">&lt;</span> <span class="n">rate</span><span class="p">:</span>
+                <span class="n">world</span><span class="o">.</span><span class="n">comms</span><span class="o">.</span><span class="n">control_quality</span><span class="p">[</span><span class="n">link</span><span class="p">]</span> <span class="o">=</span> <span class="mf">0.0</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">dropped</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="n">world</span><span class="o">.</span><span class="n">extra</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="s2">"threat_stats"</span><span class="p">,</span> <span class="p">{})[</span><span class="s2">"sensor_dropout"</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"dropped"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">dropped</span><span class="p">}</span>
+
+
+<span class="n">quam</span><span class="o">.</span><span class="n">register_attack</span><span class="p">(</span><span class="n">quam</span><span class="o">.</span><span class="n">ComponentSpec</span><span class="p">(</span>
+    <span class="n">name</span><span class="o">=</span><span class="s2">"sensor_dropout"</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="s2">"attack"</span><span class="p">,</span> <span class="n">params_key</span><span class="o">=</span><span class="s2">"sensor_dropout"</span><span class="p">,</span>
+    <span class="n">summary</span><span class="o">=</span><span class="s2">"Intermittent telemetry dropout on control links."</span><span class="p">,</span>
+    <span class="n">options</span><span class="o">=</span><span class="p">(</span><span class="n">quam</span><span class="o">.</span><span class="n">Option</span><span class="p">(</span><span class="s2">"rate"</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">,</span> <span class="s2">"per-link dropout probability per tick"</span><span class="p">),),</span>
+<span class="p">))</span>
+<span class="n">quam</span><span class="o">.</span><span class="n">register_provider</span><span class="p">(</span><span class="s2">"sensor_dropout"</span><span class="p">,</span> <span class="n">SensorDropout</span><span class="p">,</span> <span class="n">after</span><span class="o">=</span><span class="s2">"comms"</span><span class="p">)</span>
+
+<span class="n">base</span> <span class="o">=</span> <span class="n">quam</span><span class="o">.</span><span class="n">Scenario</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"dropout"</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span> <span class="n">horizon_s</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">n_microgrids</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+<span class="n">clean</span> <span class="o">=</span> <span class="n">base</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"no dropout  EENS=</span><span class="si">{</span><span class="n">clean</span><span class="o">.</span><span class="n">eens_kwh</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2"> kWh  control quality=</span><span class="si">{</span><span class="n">clean</span><span class="o">.</span><span class="n">mean_control_quality</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">rate</span> <span class="ow">in</span> <span class="p">(</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.6</span><span class="p">):</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="n">base</span><span class="o">.</span><span class="n">with_attack</span><span class="p">(</span><span class="s2">"sensor_dropout"</span><span class="p">,</span> <span class="n">rate</span><span class="o">=</span><span class="n">rate</span><span class="p">)</span><span class="o">.</span><span class="n">with_provider</span><span class="p">(</span><span class="s2">"sensor_dropout"</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+    <span class="n">dropped</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">threat_stats</span><span class="p">[</span><span class="s2">"sensor_dropout"</span><span class="p">][</span><span class="s2">"dropped"</span><span class="p">]</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"rate=</span><span class="si">{</span><span class="n">rate</span><span class="si">:</span><span class="s2">&lt;4</span><span class="si">}</span><span class="s2">   EENS=</span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">eens_kwh</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2"> kWh  control quality=</span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">mean_control_quality</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span>
+          <span class="sa">f</span><span class="s2">"  dropped=</span><span class="si">{</span><span class="n">dropped</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Output:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>no dropout  EENS=0.0009 kWh  control quality=0.994
+rate=0.1    EENS=0.0536 kWh  control quality=0.911  dropped=2
+rate=0.3    EENS=0.0994 kWh  control quality=0.663  dropped=8
+rate=0.6    EENS=0.1387 kWh  control quality=0.414  dropped=14
+</pre></div>
+</div>
+<p>The ledger the provider published is available as <code class="docutils literal notranslate"><span class="pre">result.threat_stats[&quot;sensor_dropout&quot;]</span></code>, so the number of dropped links is printed next to the effect.</p>
+</section>
+<section id="step-4-register-a-qkd-protocol">
+<h2>Step 4: Register a QKD protocol<a class="headerlink" href="#step-4-register-a-qkd-protocol" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">register_qkd_protocol</span></code> takes a <code class="docutils literal notranslate"><span class="pre">ProtocolSpec</span></code>. The analytic backend needs only the abort threshold and the sifting efficiency to model the key rate. The values below are made up for this page and do not describe a published protocol. The script runs BB84 and the new protocol on the same link.</p>
+<p><strong>Quiz 2:</strong> the new protocol has a sifting efficiency of 0.40 and BB84 has 0.50. Will its QBER be different from BB84’s? Answer 2 is at the end of the page.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">quam</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">quam.quantum.qkd_protocols</span><span class="w"> </span><span class="kn">import</span> <span class="n">ProtocolSpec</span>
+
+<span class="c1"># Illustrative numbers for a made-up protocol, not a published one.</span>
+<span class="n">quam</span><span class="o">.</span><span class="n">register_qkd_protocol</span><span class="p">(</span><span class="n">ProtocolSpec</span><span class="p">(</span>
+    <span class="n">key</span><span class="o">=</span><span class="s2">"demo_protocol"</span><span class="p">,</span>
+    <span class="n">display</span><span class="o">=</span><span class="s2">"Demo protocol"</span><span class="p">,</span>
+    <span class="n">abort_qber</span><span class="o">=</span><span class="mf">0.08</span><span class="p">,</span>
+    <span class="n">sifting_efficiency</span><span class="o">=</span><span class="mf">0.40</span><span class="p">,</span>
+    <span class="n">family</span><span class="o">=</span><span class="s2">"illustrative prepare-measure"</span><span class="p">,</span>
+    <span class="n">pns_robust</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+    <span class="n">distance_class</span><span class="o">=</span><span class="s2">"standard"</span><span class="p">,</span>
+    <span class="n">citation</span><span class="o">=</span><span class="s2">"illustrative values, not from a paper"</span><span class="p">,</span>
+<span class="p">))</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"registered:"</span><span class="p">,</span> <span class="s2">"demo_protocol"</span> <span class="ow">in</span> <span class="n">quam</span><span class="o">.</span><span class="n">list_qkd_protocols</span><span class="p">())</span>
+
+<span class="n">base</span> <span class="o">=</span> <span class="n">quam</span><span class="o">.</span><span class="n">Scenario</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"custom_qkd"</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span> <span class="n">horizon_s</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"bb84"</span><span class="p">,</span> <span class="s2">"demo_protocol"</span><span class="p">):</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="n">base</span><span class="o">.</span><span class="n">with_quantum</span><span class="p">(</span><span class="s2">"analytic"</span><span class="p">,</span> <span class="n">protocol</span><span class="o">=</span><span class="n">key</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">key</span><span class="si">:</span><span class="s2">&lt;14</span><span class="si">}</span><span class="s2"> qber=</span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">mean_qber</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">  key_rate=</span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">mean_key_rate_bps</span><span class="si">:</span><span class="s2">7.1f</span><span class="si">}</span><span class="s2"> bit/s"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Output:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>registered: True
+bb84           qber=0.0340  key_rate=  663.2 bit/s
+demo_protocol  qber=0.0340  key_rate=  454.0 bit/s
+</pre></div>
+</div>
+</section>
+<section id="step-5-optional-an-executable-protocol">
+<h2>Step 5 (optional): An executable protocol<a class="headerlink" href="#step-5-optional-an-executable-protocol" title="Link to this heading"></a></h2>
+<p>A protocol can also be executable, which means the SeQUeNCe worker runs its actual steps instead of an analytic curve. The example script <code class="docutils literal notranslate"><span class="pre">examples/register_and_run_qkd_protocol.py</span></code> registers one and runs it. It needs the SeQUeNCe worker environment, so the automatic checks skip this step when the worker is missing.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># requires: sequence</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">subprocess</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+
+<span class="c1"># The executable-protocol example registers a protocol the SeQUeNCe worker imports,</span>
+<span class="c1"># runs it on the substrate, and prints the measured QBER and key rate.</span>
+<span class="c1"># Run it from the quam_v2 folder.</span>
+<span class="n">run</span> <span class="o">=</span> <span class="n">subprocess</span><span class="o">.</span><span class="n">run</span><span class="p">([</span><span class="n">sys</span><span class="o">.</span><span class="n">executable</span><span class="p">,</span> <span class="s2">"examples/register_and_run_qkd_protocol.py"</span><span class="p">],</span>
+                     <span class="n">capture_output</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">text</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">run</span><span class="o">.</span><span class="n">stdout</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="answers">
+<h2>Answers<a class="headerlink" href="#answers" title="Link to this heading"></a></h2>
+<p><strong>Answer 1.</strong> The EENS rises (0.0536, 0.0994 and 0.1387 kWh, against 0.0009 kWh with no attack) and the mean control quality falls (0.911, 0.663 and 0.414, against 0.994).</p>
+<p><strong>Answer 2.</strong> No. Both show a QBER of 0.0340. In the analytic model the QBER comes from the hardware, and the protocol changes the abort threshold and the key rate, which falls from 663.2 to 454.0 bit/s.</p>
+</section>
+<section id="where-next">
+<h2>Where next<a class="headerlink" href="#where-next" title="Link to this heading"></a></h2>
+<p>This is the last chapter. The <a class="reference internal" href="../extending.html"><span class="doc">Extending the simulator</span></a> page and the <a class="reference internal" href="../api/index.html"><span class="doc">API reference</span></a> have the full list of extension points.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="ch07_defenses.html" class="btn btn-neutral float-left" title="Defenses on one attack" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="core.html" class="btn btn-neutral float-right" title="Core kernel and orchestrator" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Nitin Jha, Prateek Paudel and Abhishek Parakh.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

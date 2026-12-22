@@ -1,0 +1,406 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cryptographic cost models &mdash; Quantum Augmented Microgrid (QuAM) Simulator 2.1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=20623aea"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Privacy observations" href="privacy.html" />
+    <link rel="prev" title="Defense gates" href="defenses.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Quantum Augmented Microgrid (QuAM) Simulator
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Research guide</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../overview.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../install.html">Installation and environments</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../quickstart.html">Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../design-principles.html">Design principles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../architecture.html">Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/index.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../scenarios.html">Scenarios and the Result API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../extending.html">Extending the simulator</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cli.html">CLI reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../configuration.html">Deployment configuration reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../validation.html">Validation and correctness checks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../performance.html">Performance and scaling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hybrid-packet.html">Use case: hybrid HTTP and NER packet</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">API reference</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="facade.html">Scenario facade and registry</a></li>
+<li class="toctree-l2"><a class="reference internal" href="core.html">Core kernel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quantum.html">Quantum links</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quantum-noise.html">Quantum noise</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quantum-primitives.html">Quantum mathematical primitives</a></li>
+<li class="toctree-l2"><a class="reference internal" href="protocols.html">Protocol interfaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="protocols-quantum.html">Quantum protocol mechanisms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="comms.html">Communications</a></li>
+<li class="toctree-l2"><a class="reference internal" href="comms-wire.html">Wire formats</a></li>
+<li class="toctree-l2"><a class="reference internal" href="net.html">Network topology</a></li>
+<li class="toctree-l2"><a class="reference internal" href="power.html">Power and control</a></li>
+<li class="toctree-l2"><a class="reference internal" href="threats.html">Threat injection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="defenses.html">Defense gates</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Cryptographic cost models</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#module-quam.crypto.pqc">quam.crypto.pqc</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#module-quam.crypto.pqc_math">quam.crypto.pqc_math</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#module-quam.crypto.tls_math">quam.crypto.tls_math</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="privacy.html">Privacy observations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="deploy.html">Deployment specifications</a></li>
+<li class="toctree-l2"><a class="reference internal" href="analysis.html">Statistical analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="verify.html">Verification and benchmarks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="scenarios.html">Scenario runner</a></li>
+<li class="toctree-l2"><a class="reference internal" href="lab.html">Single-layer experiments</a></li>
+<li class="toctree-l2"><a class="reference internal" href="hybrid.html">Hybrid packet interfaces</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ci.html">Continuous verification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples.html">Provider smoke example</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../citing.html">How to cite</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../changelog.html">Changelog</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Quantum Augmented Microgrid (QuAM) Simulator</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">API reference</a></li>
+      <li class="breadcrumb-item active">Cryptographic cost models</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/api/crypto.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="cryptographic-cost-models">
+<h1>Cryptographic cost models<a class="headerlink" href="#cryptographic-cost-models" title="Link to this heading"></a></h1>
+<p>PQC and TLS models provide cost and confidentiality accounting. These interfaces do not implement production lattice cryptography.</p>
+<section id="module-quam.crypto.pqc">
+<span id="quam-crypto-pqc"></span><h2>quam.crypto.pqc<a class="headerlink" href="#module-quam.crypto.pqc" title="Link to this heading"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="quam.crypto.pqc.PQCAuthorizer">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">quam.crypto.pqc.</span></span><span class="sig-name descname"><span class="pre">PQCAuthorizer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">kem_paramset:</span> <span class="pre">str</span> <span class="pre">=</span> <span class="pre">'ML-KEM-768'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sig_paramset:</span> <span class="pre">str</span> <span class="pre">=</span> <span class="pre">'ML-DSA-65'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">handshake_period_s:</span> <span class="pre">float</span> <span class="pre">=</span> <span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">key_exchange:</span> <span class="pre">str</span> <span class="pre">=</span> <span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">_ledger:</span> <span class="pre">~typing.Dict[str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">~typing.Dict[str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">float]]</span> <span class="pre">=</span> <span class="pre">&lt;factory&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">_last_handshake_t_s:</span> <span class="pre">~typing.Dict[str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">float]</span> <span class="pre">=</span> <span class="pre">&lt;factory&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">_sig_key_x:</span> <span class="pre">bytes</span> <span class="pre">|</span> <span class="pre">None</span> <span class="pre">=</span> <span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">_sig_poly:</span> <span class="pre">int</span> <span class="pre">|</span> <span class="pre">None</span> <span class="pre">=</span> <span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stats:</span> <span class="pre">~typing.Dict[str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">~typing.Any]</span> <span class="pre">=</span> <span class="pre">&lt;factory&gt;</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#quam.crypto.pqc.PQCAuthorizer" title="Link to this definition"></a></dt>
+<dd><dl class="py attribute">
+<dt class="sig sig-object py" id="quam.crypto.pqc.PQCAuthorizer.kem_paramset">
+<span class="sig-name descname"><span class="pre">kem_paramset</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'ML-KEM-768'</span></em><a class="headerlink" href="#quam.crypto.pqc.PQCAuthorizer.kem_paramset" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="quam.crypto.pqc.PQCAuthorizer.sig_paramset">
+<span class="sig-name descname"><span class="pre">sig_paramset</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'ML-DSA-65'</span></em><a class="headerlink" href="#quam.crypto.pqc.PQCAuthorizer.sig_paramset" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="quam.crypto.pqc.PQCAuthorizer.handshake_period_s">
+<span class="sig-name descname"><span class="pre">handshake_period_s</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">1.0</span></em><a class="headerlink" href="#quam.crypto.pqc.PQCAuthorizer.handshake_period_s" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="quam.crypto.pqc.PQCAuthorizer.key_exchange">
+<span class="sig-name descname"><span class="pre">key_exchange</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">''</span></em><a class="headerlink" href="#quam.crypto.pqc.PQCAuthorizer.key_exchange" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="quam.crypto.pqc.PQCAuthorizer.stats">
+<span class="sig-name descname"><span class="pre">stats</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#quam.crypto.pqc.PQCAuthorizer.stats" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="quam.crypto.pqc.PQCAuthorizer.setup_keys">
+<span class="sig-name descname"><span class="pre">setup_keys</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rng</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Random</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#quam.crypto.pqc.PQCAuthorizer.setup_keys" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="quam.crypto.pqc.PQCAuthorizer.establish">
+<span class="sig-name descname"><span class="pre">establish</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">link</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#quam.crypto.pqc.PQCAuthorizer.establish" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="quam.crypto.pqc.PQCAuthorizer.maybe_establish">
+<span class="sig-name descname"><span class="pre">maybe_establish</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">link</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">t_s</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#quam.crypto.pqc.PQCAuthorizer.maybe_establish" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="quam.crypto.pqc.PQCAuthorizer.kex_scheme">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">kex_scheme</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><a class="headerlink" href="#quam.crypto.pqc.PQCAuthorizer.kex_scheme" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="quam.crypto.pqc.PQCAuthorizer.ledger_snapshot">
+<span class="sig-name descname"><span class="pre">ledger_snapshot</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#quam.crypto.pqc.PQCAuthorizer.ledger_snapshot" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="quam.crypto.pqc.PQCAuthorizer.sign_command">
+<span class="sig-name descname"><span class="pre">sign_command</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">doc</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bytes</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="headerlink" href="#quam.crypto.pqc.PQCAuthorizer.sign_command" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="quam.crypto.pqc.PQCAuthorizer.verify_command">
+<span class="sig-name descname"><span class="pre">verify_command</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">payload</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">doc</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bytes</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#quam.crypto.pqc.PQCAuthorizer.verify_command" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="quam.crypto.pqc.chain_links">
+<span class="sig-prename descclassname"><span class="pre">quam.crypto.pqc.</span></span><span class="sig-name descname"><span class="pre">chain_links</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">n_microgrids</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">List</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#quam.crypto.pqc.chain_links" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</section>
+<section id="module-quam.crypto.pqc_math">
+<span id="quam-crypto-pqc-math"></span><h2>quam.crypto.pqc_math<a class="headerlink" href="#module-quam.crypto.pqc_math" title="Link to this heading"></a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="quam.crypto.pqc_math.kem_op_latency_s">
+<span class="sig-prename descclassname"><span class="pre">quam.crypto.pqc_math.</span></span><span class="sig-name descname"><span class="pre">kem_op_latency_s</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">op</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">paramset</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'ML-KEM-768'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span><a class="headerlink" href="#quam.crypto.pqc_math.kem_op_latency_s" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="quam.crypto.pqc_math.sig_op_latency_s">
+<span class="sig-prename descclassname"><span class="pre">quam.crypto.pqc_math.</span></span><span class="sig-name descname"><span class="pre">sig_op_latency_s</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">op</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">paramset</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'ML-DSA-65'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span><a class="headerlink" href="#quam.crypto.pqc_math.sig_op_latency_s" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="quam.crypto.pqc_math.kem_handshake_latency_s">
+<span class="sig-prename descclassname"><span class="pre">quam.crypto.pqc_math.</span></span><span class="sig-name descname"><span class="pre">kem_handshake_latency_s</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">paramset</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'ML-KEM-768'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span><a class="headerlink" href="#quam.crypto.pqc_math.kem_handshake_latency_s" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="quam.crypto.pqc_math.kem_handshake_wire_bytes">
+<span class="sig-prename descclassname"><span class="pre">quam.crypto.pqc_math.</span></span><span class="sig-name descname"><span class="pre">kem_handshake_wire_bytes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">paramset</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'ML-KEM-768'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="headerlink" href="#quam.crypto.pqc_math.kem_handshake_wire_bytes" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="quam.crypto.pqc_math.kem_harvestable_ciphertext_bytes">
+<span class="sig-prename descclassname"><span class="pre">quam.crypto.pqc_math.</span></span><span class="sig-name descname"><span class="pre">kem_harvestable_ciphertext_bytes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">paramset</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'ML-KEM-768'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="headerlink" href="#quam.crypto.pqc_math.kem_harvestable_ciphertext_bytes" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="quam.crypto.pqc_math.sig_message_overhead_bytes">
+<span class="sig-prename descclassname"><span class="pre">quam.crypto.pqc_math.</span></span><span class="sig-name descname"><span class="pre">sig_message_overhead_bytes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">paramset</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'ML-DSA-65'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="headerlink" href="#quam.crypto.pqc_math.sig_message_overhead_bytes" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="quam.crypto.pqc_math.sig_public_key_bytes">
+<span class="sig-prename descclassname"><span class="pre">quam.crypto.pqc_math.</span></span><span class="sig-name descname"><span class="pre">sig_public_key_bytes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">paramset</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'ML-DSA-65'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="headerlink" href="#quam.crypto.pqc_math.sig_public_key_bytes" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="quam.crypto.pqc_math.shared_secret_bits">
+<span class="sig-prename descclassname"><span class="pre">quam.crypto.pqc_math.</span></span><span class="sig-name descname"><span class="pre">shared_secret_bits</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">paramset</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'ML-KEM-768'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="headerlink" href="#quam.crypto.pqc_math.shared_secret_bits" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="quam.crypto.pqc_math.pqc_established_bps">
+<span class="sig-prename descclassname"><span class="pre">quam.crypto.pqc_math.</span></span><span class="sig-name descname"><span class="pre">pqc_established_bps</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">paramset</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'ML-KEM-768'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">handshake_period_s</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1.0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span><a class="headerlink" href="#quam.crypto.pqc_math.pqc_established_bps" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="quam.crypto.pqc_math.kex_family">
+<span class="sig-prename descclassname"><span class="pre">quam.crypto.pqc_math.</span></span><span class="sig-name descname"><span class="pre">kex_family</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">scheme</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="headerlink" href="#quam.crypto.pqc_math.kex_family" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="quam.crypto.pqc_math.kex_harvestable_bytes">
+<span class="sig-prename descclassname"><span class="pre">quam.crypto.pqc_math.</span></span><span class="sig-name descname"><span class="pre">kex_harvestable_bytes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">scheme</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="headerlink" href="#quam.crypto.pqc_math.kex_harvestable_bytes" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="quam.crypto.pqc_math.kex_wire_bytes">
+<span class="sig-prename descclassname"><span class="pre">quam.crypto.pqc_math.</span></span><span class="sig-name descname"><span class="pre">kex_wire_bytes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">scheme</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="headerlink" href="#quam.crypto.pqc_math.kex_wire_bytes" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="quam.crypto.pqc_math.kex_secret_bits">
+<span class="sig-prename descclassname"><span class="pre">quam.crypto.pqc_math.</span></span><span class="sig-name descname"><span class="pre">kex_secret_bits</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">scheme</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="headerlink" href="#quam.crypto.pqc_math.kex_secret_bits" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="quam.crypto.pqc_math.kex_handshake_latency_s">
+<span class="sig-prename descclassname"><span class="pre">quam.crypto.pqc_math.</span></span><span class="sig-name descname"><span class="pre">kex_handshake_latency_s</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">scheme</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span><a class="headerlink" href="#quam.crypto.pqc_math.kex_handshake_latency_s" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="quam.crypto.pqc_math.confidentiality_is_computational">
+<span class="sig-prename descclassname"><span class="pre">quam.crypto.pqc_math.</span></span><span class="sig-name descname"><span class="pre">confidentiality_is_computational</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">scheme</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#quam.crypto.pqc_math.confidentiality_is_computational" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="quam.crypto.pqc_math.broken_by_crqc">
+<span class="sig-prename descclassname"><span class="pre">quam.crypto.pqc_math.</span></span><span class="sig-name descname"><span class="pre">broken_by_crqc</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">scheme</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#quam.crypto.pqc_math.broken_by_crqc" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="quam.crypto.pqc_math.broken_by_pqc_cryptanalysis">
+<span class="sig-prename descclassname"><span class="pre">quam.crypto.pqc_math.</span></span><span class="sig-name descname"><span class="pre">broken_by_pqc_cryptanalysis</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">scheme</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#quam.crypto.pqc_math.broken_by_pqc_cryptanalysis" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="quam.crypto.pqc_math.recoverable_bits">
+<span class="sig-prename descclassname"><span class="pre">quam.crypto.pqc_math.</span></span><span class="sig-name descname"><span class="pre">recoverable_bits</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">scheme</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">harvested_secret_bits</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">crqc_active</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pqc_broken</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="headerlink" href="#quam.crypto.pqc_math.recoverable_bits" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="quam.crypto.pqc_math.crqc_recoverable_bits">
+<span class="sig-prename descclassname"><span class="pre">quam.crypto.pqc_math.</span></span><span class="sig-name descname"><span class="pre">crqc_recoverable_bits</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">scheme</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">harvested_secret_bits</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="headerlink" href="#quam.crypto.pqc_math.crqc_recoverable_bits" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="quam.crypto.pqc_math.otp_keystream">
+<span class="sig-prename descclassname"><span class="pre">quam.crypto.pqc_math.</span></span><span class="sig-name descname"><span class="pre">otp_keystream</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">secret</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bytes</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_bytes</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bytes</span></span></span><a class="headerlink" href="#quam.crypto.pqc_math.otp_keystream" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="quam.crypto.pqc_math.otp_encrypt">
+<span class="sig-prename descclassname"><span class="pre">quam.crypto.pqc_math.</span></span><span class="sig-name descname"><span class="pre">otp_encrypt</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">payload</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bytes</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">secret</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bytes</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bytes</span></span></span><a class="headerlink" href="#quam.crypto.pqc_math.otp_encrypt" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="quam.crypto.pqc_math.otp_decrypt">
+<span class="sig-prename descclassname"><span class="pre">quam.crypto.pqc_math.</span></span><span class="sig-name descname"><span class="pre">otp_decrypt</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ciphertext</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bytes</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">secret</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bytes</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bytes</span></span></span><a class="headerlink" href="#quam.crypto.pqc_math.otp_decrypt" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="quam.crypto.pqc_math.kem_ciphertext_seal">
+<span class="sig-prename descclassname"><span class="pre">quam.crypto.pqc_math.</span></span><span class="sig-name descname"><span class="pre">kem_ciphertext_seal</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">secret</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bytes</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bytes</span></span></span><a class="headerlink" href="#quam.crypto.pqc_math.kem_ciphertext_seal" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="quam.crypto.pqc_math.recover_secret_after_break">
+<span class="sig-prename descclassname"><span class="pre">quam.crypto.pqc_math.</span></span><span class="sig-name descname"><span class="pre">recover_secret_after_break</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">kem_ciphertext_token</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bytes</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bytes</span></span></span><a class="headerlink" href="#quam.crypto.pqc_math.recover_secret_after_break" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="quam.crypto.pqc_math.modeled_kem_encapsulate">
+<span class="sig-prename descclassname"><span class="pre">quam.crypto.pqc_math.</span></span><span class="sig-name descname"><span class="pre">modeled_kem_encapsulate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rng</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Random</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">paramset</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'ML-KEM-768'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">bytes</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">bytes</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#quam.crypto.pqc_math.modeled_kem_encapsulate" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="quam.crypto.pqc_math.sizes_consistent_with_kyber_dilithium">
+<span class="sig-prename descclassname"><span class="pre">quam.crypto.pqc_math.</span></span><span class="sig-name descname"><span class="pre">sizes_consistent_with_kyber_dilithium</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">bool</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#quam.crypto.pqc_math.sizes_consistent_with_kyber_dilithium" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</section>
+<section id="module-quam.crypto.tls_math">
+<span id="quam-crypto-tls-math"></span><h2>quam.crypto.tls_math<a class="headerlink" href="#module-quam.crypto.tls_math" title="Link to this heading"></a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="quam.crypto.tls_math.record_overhead_bytes">
+<span class="sig-prename descclassname"><span class="pre">quam.crypto.tls_math.</span></span><span class="sig-name descname"><span class="pre">record_overhead_bytes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cipher_suite</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'TLS_AES_128_GCM_SHA256'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="headerlink" href="#quam.crypto.tls_math.record_overhead_bytes" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="quam.crypto.tls_math.records_for_payload">
+<span class="sig-prename descclassname"><span class="pre">quam.crypto.tls_math.</span></span><span class="sig-name descname"><span class="pre">records_for_payload</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">payload_bytes</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="headerlink" href="#quam.crypto.tls_math.records_for_payload" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="quam.crypto.tls_math.wrap_overhead_bytes">
+<span class="sig-prename descclassname"><span class="pre">quam.crypto.tls_math.</span></span><span class="sig-name descname"><span class="pre">wrap_overhead_bytes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">payload_bytes</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cipher_suite</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'TLS_AES_128_GCM_SHA256'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="headerlink" href="#quam.crypto.tls_math.wrap_overhead_bytes" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="quam.crypto.tls_math.handshake_rtts">
+<span class="sig-prename descclassname"><span class="pre">quam.crypto.tls_math.</span></span><span class="sig-name descname"><span class="pre">handshake_rtts</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">resumption</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">early_data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span><a class="headerlink" href="#quam.crypto.tls_math.handshake_rtts" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="quam.crypto.tls_math.handshake_latency_s">
+<span class="sig-prename descclassname"><span class="pre">quam.crypto.tls_math.</span></span><span class="sig-name descname"><span class="pre">handshake_latency_s</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rtt_s</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">resumption</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">early_data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span><a class="headerlink" href="#quam.crypto.tls_math.handshake_latency_s" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="quam.crypto.tls_math.session_overhead_ratio">
+<span class="sig-prename descclassname"><span class="pre">quam.crypto.tls_math.</span></span><span class="sig-name descname"><span class="pre">session_overhead_ratio</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">payload_bytes</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cipher_suite</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'TLS_AES_128_GCM_SHA256'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span><a class="headerlink" href="#quam.crypto.tls_math.session_overhead_ratio" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="quam.crypto.tls_math.confidentiality_is_computational">
+<span class="sig-prename descclassname"><span class="pre">quam.crypto.tls_math.</span></span><span class="sig-name descname"><span class="pre">confidentiality_is_computational</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">key_exchange</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'ecdhe'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#quam.crypto.tls_math.confidentiality_is_computational" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="quam.crypto.tls_math.harvestable_bytes">
+<span class="sig-prename descclassname"><span class="pre">quam.crypto.tls_math.</span></span><span class="sig-name descname"><span class="pre">harvestable_bytes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">payload_bytes</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_messages</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cipher_suite</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'TLS_AES_128_GCM_SHA256'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="headerlink" href="#quam.crypto.tls_math.harvestable_bytes" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="defenses.html" class="btn btn-neutral float-left" title="Defense gates" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="privacy.html" class="btn btn-neutral float-right" title="Privacy observations" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Nitin Jha, Prateek Paudel and Abhishek Parakh.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,393 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Attacks &mdash; Quantum Augmented Microgrid (QuAM) Simulator 2.1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=20623aea"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Defenses on one attack" href="ch07_defenses.html" />
+    <link rel="prev" title="Quantum layer" href="ch05_quantum.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Quantum Augmented Microgrid (QuAM) Simulator
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Research guide</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../overview.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../install.html">Installation and environments</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../quickstart.html">Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../design-principles.html">Design principles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../architecture.html">Architecture</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Tutorials</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="index.html#step-by-step-tutorial">Step-by-step tutorial</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="ch01_quam_in_5_minutes.html">QuAM in 5 minutes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ch02_cosimulation_loop.html">The co-simulation loop</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ch03_power.html">Power layer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ch04_comms.html">Comms layer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ch05_quantum.html">Quantum layer</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Attacks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ch07_defenses.html">Defenses on one attack</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ch08_extending.html">Extending QuAM</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#layer-reference-tutorials">Layer reference tutorials</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../scenarios.html">Scenarios and the Result API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../extending.html">Extending the simulator</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cli.html">CLI reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../configuration.html">Deployment configuration reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../validation.html">Validation and correctness checks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../performance.html">Performance and scaling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hybrid-packet.html">Use case: hybrid HTTP and NER packet</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/index.html">API reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../citing.html">How to cite</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../changelog.html">Changelog</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Quantum Augmented Microgrid (QuAM) Simulator</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Tutorials</a></li>
+      <li class="breadcrumb-item active">Attacks</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/tutorials/ch06_attacks.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="attacks">
+<h1>Attacks<a class="headerlink" href="#attacks" title="Link to this heading"></a></h1>
+<p>QuAM can arm several attack mechanisms against the same grid and compare each one with a run that has no attack. This chapter covers four mechanisms that are modelled on public incident reports: Industroyer2, FrostyGoop, a Stuxnet-style replay of sensor data, and the 2015 Ukraine campaign. They are models of how each mechanism acts on a microgrid. They are inspired by the public reports, and they are not reproductions of the original malware or of the real events.</p>
+<figure class="align-default" id="id1">
+<a class="reference internal image-reference" href="../_images/ch06_ukraine_timeline.png"><img alt="Extra load shed over time for the hijack-only run and the all-stage Ukraine 2015 run" src="../_images/ch06_ukraine_timeline.png" style="width: 80%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Extra load shed over time, compared with a foothold-only run, for a hijack-only campaign and for all six stages (Steps 5 and 6). Red triangles mark manual breaker closures. Generated from real runs with <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">docs/tutorials/snippets/make_figures.py</span> <span class="pre">ch06_ukraine_timeline</span></code> (from the repository root).</span><a class="headerlink" href="#id1" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>In this chapter you will:</p>
+<ul class="simple">
+<li><p>Read what an attack does and which options it takes with <code class="docutils literal notranslate"><span class="pre">describe_attack</span></code>.</p></li>
+<li><p>Run Industroyer2 against an islanded system and count the breaker commands.</p></li>
+<li><p>Compare FrostyGoop with and without Modbus authentication.</p></li>
+<li><p>Show that a Stuxnet-style replay hides a real frequency excursion from the operator.</p></li>
+<li><p>Build the Ukraine 2015 campaign one stage at a time and read its event timeline.</p></li>
+</ul>
+<p>These four attacks are opt-in. Each module hands you a provider through <code class="docutils literal notranslate"><span class="pre">extension()</span></code>, and you attach it with <code class="docutils literal notranslate"><span class="pre">with_provider(provider,</span> <span class="pre">after=anchor)</span></code>. If you arm the attack without attaching the provider, nothing happens. The snippets do both steps. Each attack leaves a ledger of what it did, which you read with <code class="docutils literal notranslate"><span class="pre">result.stats(name)</span></code>, for example <code class="docutils literal notranslate"><span class="pre">result.stats(&quot;industroyer2&quot;)</span></code>. The same ledger is also in <code class="docutils literal notranslate"><span class="pre">result.threat_stats[name]</span></code>.</p>
+<section id="step-1-read-the-description">
+<h2>Step 1: Read the description<a class="headerlink" href="#step-1-read-the-description" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">quam.describe_attack(name)</span></code> returns a summary, the option names with their defaults, and a citation. Reading it first tells you what an attack needs before you run it.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">textwrap</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">quam</span>
+
+<span class="n">info</span> <span class="o">=</span> <span class="n">quam</span><span class="o">.</span><span class="n">describe_attack</span><span class="p">(</span><span class="s2">"industroyer2"</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">textwrap</span><span class="o">.</span><span class="n">fill</span><span class="p">(</span><span class="n">info</span><span class="p">[</span><span class="s2">"summary"</span><span class="p">],</span> <span class="n">width</span><span class="o">=</span><span class="mi">78</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"options:"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">opt</span> <span class="ow">in</span> <span class="n">info</span><span class="p">[</span><span class="s2">"options"</span><span class="p">]</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  </span><span class="si">{</span><span class="n">name</span><span class="si">:</span><span class="s2">&lt;18</span><span class="si">}</span><span class="s2"> default=</span><span class="si">{</span><span class="n">opt</span><span class="p">[</span><span class="s1">'default'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"citation:"</span><span class="p">,</span> <span class="n">info</span><span class="p">[</span><span class="s2">"citation"</span><span class="p">])</span>
+</pre></div>
+</div>
+<p>Output:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Industroyer2 (2022): IEC-104 only, hardcoded IOAs, direct-execute breaker
+opens, no relay flood. Needs the provider from
+quam.threats.industroyer2.extension(), passed to run_scenario(extensions=...).
+
+options:
+  start_s            default=None
+  end_s              default=None
+  targets            default=None
+  commands_per_tick  default=1
+  gen_loss_frac      default=0.5
+
+citation: ESET, 'Industroyer2' (April 2022); CERT-UA#4435
+</pre></div>
+</div>
+<p>The summary says Industroyer2 uses only IEC-104 and sends direct-execute breaker-open commands. For <code class="docutils literal notranslate"><span class="pre">start_s</span></code> and <code class="docutils literal notranslate"><span class="pre">end_s</span></code>, <code class="docutils literal notranslate"><span class="pre">default=None</span></code> means the attack falls back to the attack window of the scenario. <code class="docutils literal notranslate"><span class="pre">gen_loss_frac</span></code> sets how much generation the attack takes out.</p>
+</section>
+<section id="step-2-industroyer2">
+<h2>Step 2: Industroyer2<a class="headerlink" href="#step-2-industroyer2" title="Link to this heading"></a></h2>
+<p>The attack sends IEC-104 breaker-open commands to the grid. Here the system is 3 microgrids on the queueing comms model, and the first microgrid is islanded at 5 s. The island is needed: an island has to hold frequency with its own generation, so losing generation hurts. Without it, the attack had no visible effect in the runs we tried. The attack runs from 10 s to 50 s with <code class="docutils literal notranslate"><span class="pre">gen_loss_frac=0.6</span></code>.</p>
+<p><strong>Quiz 1:</strong> the run is 60 s long and the grid is small. Will the attacked run lose a few percent more energy than the clean run, or orders of magnitude more? Answer 1 is at the end of the page.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">quam</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">quam.threats</span><span class="w"> </span><span class="kn">import</span> <span class="n">industroyer2</span>
+
+<span class="c1"># A 3-microgrid system on the queueing comms model. The first microgrid is</span>
+<span class="c1"># islanded at 5 s, so it depends on its own generation.</span>
+<span class="n">base</span> <span class="o">=</span> <span class="p">(</span><span class="n">quam</span><span class="o">.</span><span class="n">Scenario</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"industroyer2"</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span> <span class="n">horizon_s</span><span class="o">=</span><span class="mi">60</span><span class="p">,</span> <span class="n">n_microgrids</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+        <span class="o">.</span><span class="n">with_comms</span><span class="p">(</span><span class="s2">"ns3"</span><span class="p">)</span>
+        <span class="o">.</span><span class="n">with_dynamics</span><span class="p">(</span><span class="n">disturbances</span><span class="o">=</span><span class="p">[{</span><span class="s2">"t_s"</span><span class="p">:</span> <span class="mf">5.0</span><span class="p">,</span> <span class="s2">"type"</span><span class="p">:</span> <span class="s2">"island"</span><span class="p">}]))</span>
+
+<span class="c1"># The attack needs its provider, which is spliced in after the slot it names.</span>
+<span class="n">provider</span><span class="p">,</span> <span class="n">anchor</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">industroyer2</span><span class="o">.</span><span class="n">extension</span><span class="p">()</span>
+<span class="n">attacked</span> <span class="o">=</span> <span class="p">(</span><span class="n">base</span><span class="o">.</span><span class="n">with_attack</span><span class="p">(</span><span class="s2">"industroyer2"</span><span class="p">,</span> <span class="n">start_s</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">end_s</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span> <span class="n">gen_loss_frac</span><span class="o">=</span><span class="mf">0.6</span><span class="p">)</span>
+            <span class="o">.</span><span class="n">with_provider</span><span class="p">(</span><span class="n">provider</span><span class="p">,</span> <span class="n">after</span><span class="o">=</span><span class="n">anchor</span><span class="p">))</span>
+
+<span class="n">clean</span> <span class="o">=</span> <span class="n">base</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+<span class="n">hit</span> <span class="o">=</span> <span class="n">attacked</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+<span class="n">stats</span> <span class="o">=</span> <span class="n">hit</span><span class="o">.</span><span class="n">stats</span><span class="p">(</span><span class="s2">"industroyer2"</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"no attack    EENS=</span><span class="si">{</span><span class="n">clean</span><span class="o">.</span><span class="n">eens_kwh</span><span class="si">:</span><span class="s2">8.4f</span><span class="si">}</span><span class="s2"> kWh  collapsed=</span><span class="si">{</span><span class="n">clean</span><span class="o">.</span><span class="n">freq_stats</span><span class="p">[</span><span class="s1">'collapsed'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"industroyer2 EENS=</span><span class="si">{</span><span class="n">hit</span><span class="o">.</span><span class="n">eens_kwh</span><span class="si">:</span><span class="s2">8.4f</span><span class="si">}</span><span class="s2"> kWh  collapsed=</span><span class="si">{</span><span class="n">hit</span><span class="o">.</span><span class="n">freq_stats</span><span class="p">[</span><span class="s1">'collapsed'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"IEC-104 commands sent=</span><span class="si">{</span><span class="n">stats</span><span class="p">[</span><span class="s1">'commands_sent'</span><span class="p">]</span><span class="si">}</span><span class="s2">  rejected=</span><span class="si">{</span><span class="n">stats</span><span class="p">[</span><span class="s1">'commands_rejected'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span>
+      <span class="sa">f</span><span class="s2">"  breakers open at peak=</span><span class="si">{</span><span class="n">stats</span><span class="p">[</span><span class="s1">'breakers_open_peak'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"generation lost: </span><span class="si">{</span><span class="n">stats</span><span class="p">[</span><span class="s1">'gen_loss_kw_total'</span><span class="p">]</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> kW"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Output:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>no attack    EENS=  0.0057 kWh  collapsed=False
+industroyer2 EENS=  5.3679 kWh  collapsed=True
+IEC-104 commands sent=5  rejected=0  breakers open at peak=5
+generation lost: 324 kW
+</pre></div>
+</div>
+<p>Five commands go out and all five are accepted, because nothing in this scenario checks them. Five breakers are open at the peak, 324 kW of generation is lost, and the frequency collapses. Chapter 7 returns to this attack and shows why the command-signing defenses do not stop it.</p>
+</section>
+<section id="step-3-frostygoop">
+<h2>Step 3: FrostyGoop<a class="headerlink" href="#step-3-frostygoop" title="Link to this heading"></a></h2>
+<p>FrostyGoop writes Modbus registers on controllers. The model maps a write to a cut in the load that a controller serves. That mapping is a modelling choice made for this simulator, not something taken from the incident report. The script runs the attack twice, once against an open Modbus link and once with <code class="docutils literal notranslate"><span class="pre">secure_modbus=True</span></code>, which makes the controller reject unauthenticated writes. The attack runs from 10 s to 40 s, and <code class="docutils literal notranslate"><span class="pre">restore_s=20</span></code> is the time an operator needs to restore the controller after a cut.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">quam</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">quam.threats</span><span class="w"> </span><span class="kn">import</span> <span class="n">frostygoop</span>
+
+<span class="n">base</span> <span class="o">=</span> <span class="n">quam</span><span class="o">.</span><span class="n">Scenario</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"frostygoop"</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span> <span class="n">horizon_s</span><span class="o">=</span><span class="mi">60</span><span class="p">,</span> <span class="n">n_microgrids</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">attacked</span><span class="p">(</span><span class="o">**</span><span class="n">options</span><span class="p">):</span>
+    <span class="n">provider</span><span class="p">,</span> <span class="n">anchor</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">frostygoop</span><span class="o">.</span><span class="n">extension</span><span class="p">()</span>
+    <span class="k">return</span> <span class="p">(</span><span class="n">base</span><span class="o">.</span><span class="n">with_attack</span><span class="p">(</span><span class="s2">"frostygoop"</span><span class="p">,</span> <span class="n">start_s</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">end_s</span><span class="o">=</span><span class="mi">40</span><span class="p">,</span> <span class="n">restore_s</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="o">**</span><span class="n">options</span><span class="p">)</span>
+            <span class="o">.</span><span class="n">with_provider</span><span class="p">(</span><span class="n">provider</span><span class="p">,</span> <span class="n">after</span><span class="o">=</span><span class="n">anchor</span><span class="p">))</span>
+
+<span class="n">clean</span> <span class="o">=</span> <span class="n">base</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+<span class="k">for</span> <span class="n">label</span><span class="p">,</span> <span class="n">scenario</span> <span class="ow">in</span> <span class="p">((</span><span class="s2">"open Modbus"</span><span class="p">,</span> <span class="n">attacked</span><span class="p">()),</span> <span class="p">(</span><span class="s2">"secure Modbus"</span><span class="p">,</span> <span class="n">attacked</span><span class="p">(</span><span class="n">secure_modbus</span><span class="o">=</span><span class="kc">True</span><span class="p">))):</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="n">scenario</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+    <span class="n">stats</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">threat_stats</span><span class="p">[</span><span class="s2">"frostygoop"</span><span class="p">]</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">label</span><span class="si">:</span><span class="s2">&lt;14</span><span class="si">}</span><span class="s2"> served=</span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">served_kwh</span><span class="si">:</span><span class="s2">6.3f</span><span class="si">}</span><span class="s2"> kWh  EENS=</span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">eens_kwh</span><span class="si">:</span><span class="s2">6.3f</span><span class="si">}</span><span class="s2"> kWh"</span>
+          <span class="sa">f</span><span class="s2">"  writes sent=</span><span class="si">{</span><span class="n">stats</span><span class="p">[</span><span class="s1">'writes_sent'</span><span class="p">]</span><span class="si">}</span><span class="s2"> rejected=</span><span class="si">{</span><span class="n">stats</span><span class="p">[</span><span class="s1">'writes_rejected'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span>
+          <span class="sa">f</span><span class="s2">"  peak cut=</span><span class="si">{</span><span class="n">stats</span><span class="p">[</span><span class="s1">'load_cut_kw_peak'</span><span class="p">]</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> kW"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="s1">'no attack'</span><span class="si">:</span><span class="s2">&lt;14</span><span class="si">}</span><span class="s2"> served=</span><span class="si">{</span><span class="n">clean</span><span class="o">.</span><span class="n">served_kwh</span><span class="si">:</span><span class="s2">6.3f</span><span class="si">}</span><span class="s2"> kWh  EENS=</span><span class="si">{</span><span class="n">clean</span><span class="o">.</span><span class="n">eens_kwh</span><span class="si">:</span><span class="s2">6.3f</span><span class="si">}</span><span class="s2"> kWh"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Output:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>open Modbus    served= 6.228 kWh  EENS= 0.372 kWh  writes sent=1 rejected=0  peak cut=66 kW
+secure Modbus  served= 6.594 kWh  EENS= 0.006 kWh  writes sent=1 rejected=1  peak cut=0 kW
+no attack      served= 6.594 kWh  EENS= 0.006 kWh
+</pre></div>
+</div>
+<p>On the open link the single write succeeds and cuts 66 kW at the peak, so EENS rises from 0.006 to 0.372 kWh. With secure Modbus the write is rejected and the result is identical to the run with no attack.</p>
+</section>
+<section id="step-4-a-stuxnet-style-replay">
+<h2>Step 4: A Stuxnet-style replay<a class="headerlink" href="#step-4-a-stuxnet-style-replay" title="Link to this heading"></a></h2>
+<p>A replay attack does not damage the grid directly. It makes the operator’s display show old, healthy readings while the real frequency drifts. In <code class="docutils literal notranslate"><span class="pre">governor</span></code> mode, the attacker also changes the governor setting, so the true frequency moves away from nominal. The system is islanded at 1 s so that the governors have to hold the frequency. The attack runs from 60 s to 115 s. The alarm band comes from <code class="docutils literal notranslate"><span class="pre">describe_attack</span></code> rather than being typed into the script.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">quam</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">quam.threats</span><span class="w"> </span><span class="kn">import</span> <span class="n">stuxnet_replay</span>
+
+<span class="c1"># Island the system at 1 s so frequency has to be held by the local governors.</span>
+<span class="n">base</span> <span class="o">=</span> <span class="p">(</span><span class="n">quam</span><span class="o">.</span><span class="n">Scenario</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"replay"</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span> <span class="n">horizon_s</span><span class="o">=</span><span class="mi">120</span><span class="p">,</span> <span class="n">n_microgrids</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
+        <span class="o">.</span><span class="n">with_dynamics</span><span class="p">(</span><span class="n">disturbances</span><span class="o">=</span><span class="p">[{</span><span class="s2">"t_s"</span><span class="p">:</span> <span class="mf">1.0</span><span class="p">,</span> <span class="s2">"type"</span><span class="p">:</span> <span class="s2">"island"</span><span class="p">}]))</span>
+
+<span class="n">provider</span><span class="p">,</span> <span class="n">anchor</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">stuxnet_replay</span><span class="o">.</span><span class="n">extension</span><span class="p">(</span><span class="s2">"governor"</span><span class="p">)</span>
+<span class="n">scenario</span> <span class="o">=</span> <span class="p">(</span><span class="n">base</span><span class="o">.</span><span class="n">with_attack</span><span class="p">(</span><span class="s2">"stuxnet_replay"</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">"governor"</span><span class="p">,</span> <span class="n">start_s</span><span class="o">=</span><span class="mi">60</span><span class="p">,</span> <span class="n">end_s</span><span class="o">=</span><span class="mi">115</span><span class="p">,</span>
+                             <span class="n">gen_loss_frac</span><span class="o">=</span><span class="mf">0.1</span><span class="p">)</span>
+            <span class="o">.</span><span class="n">with_provider</span><span class="p">(</span><span class="n">provider</span><span class="p">,</span> <span class="n">after</span><span class="o">=</span><span class="n">anchor</span><span class="p">))</span>
+<span class="n">stats</span> <span class="o">=</span> <span class="n">scenario</span><span class="o">.</span><span class="n">run</span><span class="p">()</span><span class="o">.</span><span class="n">threat_stats</span><span class="p">[</span><span class="s2">"stuxnet_replay"</span><span class="p">]</span>
+
+<span class="n">band</span> <span class="o">=</span> <span class="n">quam</span><span class="o">.</span><span class="n">describe_attack</span><span class="p">(</span><span class="s2">"stuxnet_replay"</span><span class="p">)[</span><span class="s2">"options"</span><span class="p">][</span><span class="s2">"alarm_band_hz"</span><span class="p">][</span><span class="s2">"default"</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"operator alarm band           </span><span class="si">{</span><span class="n">band</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> Hz"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"physical max deviation        </span><span class="si">{</span><span class="n">stats</span><span class="p">[</span><span class="s1">'max_true_dev_hz'</span><span class="p">]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> Hz"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"operator-view max deviation   </span><span class="si">{</span><span class="n">stats</span><span class="p">[</span><span class="s1">'max_shown_dev_hz'</span><span class="p">]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> Hz"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"ticks in alarm, physical      </span><span class="si">{</span><span class="n">stats</span><span class="p">[</span><span class="s1">'ticks_true_alarm'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"ticks in alarm, operator view </span><span class="si">{</span><span class="n">stats</span><span class="p">[</span><span class="s1">'ticks_shown_alarm'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"first physical alarm at       </span><span class="si">{</span><span class="n">stats</span><span class="p">[</span><span class="s1">'first_true_alarm_s'</span><span class="p">]</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> s"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Output:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>operator alarm band           0.40 Hz
+physical max deviation        0.467 Hz
+operator-view max deviation   0.205 Hz
+ticks in alarm, physical      7
+ticks in alarm, operator view 0
+first physical alarm at       80 s
+</pre></div>
+</div>
+<p>The physical frequency leaves the 0.40 Hz alarm band for 7 ticks and reaches a deviation of 0.467 Hz, with the first true alarm at 80 s. The operator’s view tops out at 0.205 Hz, so it never alarms: 0 alarm ticks. This is the point of the attack. The grid is in trouble and the display says it is not.</p>
+</section>
+<section id="step-5-the-ukraine-2015-campaign">
+<h2>Step 5: The Ukraine 2015 campaign<a class="headerlink" href="#step-5-the-ukraine-2015-campaign" title="Link to this heading"></a></h2>
+<p>The campaign is a sequence of stages: <code class="docutils literal notranslate"><span class="pre">foothold</span></code>, <code class="docutils literal notranslate"><span class="pre">hmi_hijack</span></code>, <code class="docutils literal notranslate"><span class="pre">comms_denial</span></code>, <code class="docutils literal notranslate"><span class="pre">converter_brick</span></code>, <code class="docutils literal notranslate"><span class="pre">wiper</span></code> and <code class="docutils literal notranslate"><span class="pre">ups</span></code>. You can pass any subset of stages. The script adds them cumulatively and prints the extra EENS over a foothold-only run, plus the time of the last manual or remote restoration. The module defaults are hour-scale, which makes slow runs, so the script compresses the timings: a 2700 s horizon with <code class="docutils literal notranslate"><span class="pre">manual_restore_s=1200.0</span></code>. Treat the absolute times as compressed, and compare the rows with each other.</p>
+<p><strong>Quiz 2:</strong> which stage adds the most unserved energy, and which one leaves a substation dark the longest? The rows are cumulative, so a stage’s contribution depends on the stages added before it. Answer 2 is at the end of the page.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">quam</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">quam.threats</span><span class="w"> </span><span class="kn">import</span> <span class="n">ukraine2015</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"stages:"</span><span class="p">,</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">ukraine2015</span><span class="o">.</span><span class="n">STAGES</span><span class="p">))</span>
+
+<span class="c1"># Timings are shortened from the module defaults (hours) to keep the run short.</span>
+<span class="n">base</span> <span class="o">=</span> <span class="n">quam</span><span class="o">.</span><span class="n">Scenario</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"ukraine"</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span> <span class="n">horizon_s</span><span class="o">=</span><span class="mi">2700</span><span class="p">,</span> <span class="n">n_microgrids</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span><span class="o">.</span><span class="n">with_comms</span><span class="p">(</span><span class="s2">"ns3"</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span><span class="n">stages</span><span class="p">):</span>
+    <span class="n">scenario</span> <span class="o">=</span> <span class="n">ukraine2015</span><span class="o">.</span><span class="n">scenario</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="n">stages</span><span class="o">=</span><span class="n">stages</span><span class="p">,</span> <span class="n">manual_restore_s</span><span class="o">=</span><span class="mf">1200.0</span><span class="p">)</span>
+    <span class="n">provider</span><span class="p">,</span> <span class="n">anchor</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">ukraine2015</span><span class="o">.</span><span class="n">extensions</span><span class="p">()[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="k">return</span> <span class="n">scenario</span><span class="o">.</span><span class="n">with_provider</span><span class="p">(</span><span class="n">provider</span><span class="p">,</span> <span class="n">after</span><span class="o">=</span><span class="n">anchor</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+
+<span class="n">reference</span> <span class="o">=</span> <span class="n">run</span><span class="p">([</span><span class="s2">"foothold"</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">foothold only: EENS=</span><span class="si">{</span><span class="n">reference</span><span class="o">.</span><span class="n">eens_kwh</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> kWh</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="n">previous</span> <span class="o">=</span> <span class="mf">0.0</span>
+<span class="n">added</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"foothold"</span><span class="p">,</span> <span class="s2">"hmi_hijack"</span><span class="p">]</span>
+<span class="k">for</span> <span class="n">new</span> <span class="ow">in</span> <span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="s2">"comms_denial"</span><span class="p">,</span> <span class="s2">"converter_brick"</span><span class="p">,</span> <span class="s2">"wiper+ups"</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">new</span> <span class="o">==</span> <span class="s2">"wiper+ups"</span><span class="p">:</span>
+        <span class="n">added</span> <span class="o">+=</span> <span class="p">[</span><span class="s2">"wiper"</span><span class="p">,</span> <span class="s2">"ups"</span><span class="p">]</span>
+    <span class="k">elif</span> <span class="n">new</span><span class="p">:</span>
+        <span class="n">added</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">new</span><span class="p">)</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="n">run</span><span class="p">(</span><span class="n">added</span><span class="p">)</span>
+    <span class="n">extra</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">eens_kwh</span> <span class="o">-</span> <span class="n">reference</span><span class="o">.</span><span class="n">eens_kwh</span>
+    <span class="n">last</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">threat_stats</span><span class="p">[</span><span class="s2">"ukraine2015"</span><span class="p">][</span><span class="s2">"restored_s"</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">())</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">new</span><span class="w"> </span><span class="ow">or</span><span class="w"> </span><span class="s1">'hmi_hijack'</span><span class="si">:</span><span class="s2">&lt;16</span><span class="si">}</span><span class="s2"> extra EENS=</span><span class="si">{</span><span class="n">extra</span><span class="si">:</span><span class="s2">7.2f</span><span class="si">}</span><span class="s2"> kWh  (adds </span><span class="si">{</span><span class="n">extra</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">previous</span><span class="si">:</span><span class="s2">7.2f</span><span class="si">}</span><span class="s2">)"</span>
+          <span class="sa">f</span><span class="s2">"  last restore at </span><span class="si">{</span><span class="n">last</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> s"</span><span class="p">)</span>
+    <span class="n">previous</span> <span class="o">=</span> <span class="n">extra</span>
+</pre></div>
+</div>
+<p>Output:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>stages: foothold, hmi_hijack, comms_denial, converter_brick, wiper, ups
+
+foothold only: EENS=0.64 kWh
+
+hmi_hijack       extra EENS=  24.53 kWh  (adds   24.53)  last restore at 275 s
+comms_denial     extra EENS=  21.98 kWh  (adds   -2.55)  last restore at 1443 s
+converter_brick  extra EENS= 105.23 kWh  (adds   83.25)  last restore at 1443 s
+wiper+ups        extra EENS= 172.59 kWh  (adds   67.37)  last restore at 2042 s
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">comms_denial</span></code> row adds a negative amount: its total is lower than the <code class="docutils literal notranslate"><span class="pre">hmi_hijack</span></code> row even though its last restoration comes much later. The stages interact, so the totals do not simply add. Here the flood delays the operator’s restore messages to 1443 s, but a delivered restore does not itself end an outage in the model: load returns when the attacker’s open command stops being refreshed. The flood also drops some of those refresh commands, so two of the three outages end earlier, and a late refresh reopens one of them for about 100 s. The table should not be read as a ranking of the stages in isolation.</p>
+</section>
+<section id="step-6-the-event-timeline">
+<h2>Step 6: The event timeline<a class="headerlink" href="#step-6-the-event-timeline" title="Link to this heading"></a></h2>
+<p>With all six stages armed, <code class="docutils literal notranslate"><span class="pre">result.stats(&quot;ukraine2015&quot;)[&quot;events&quot;]</span></code> lists what happened and when. The figure at the top of the page plots the load shed over time from runs like these.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">quam</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">quam.threats</span><span class="w"> </span><span class="kn">import</span> <span class="n">ukraine2015</span>
+
+<span class="n">base</span> <span class="o">=</span> <span class="n">quam</span><span class="o">.</span><span class="n">Scenario</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"ukraine"</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span> <span class="n">horizon_s</span><span class="o">=</span><span class="mi">2700</span><span class="p">,</span> <span class="n">n_microgrids</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span><span class="o">.</span><span class="n">with_comms</span><span class="p">(</span><span class="s2">"ns3"</span><span class="p">)</span>
+<span class="n">scenario</span> <span class="o">=</span> <span class="n">ukraine2015</span><span class="o">.</span><span class="n">scenario</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="n">manual_restore_s</span><span class="o">=</span><span class="mf">1200.0</span><span class="p">)</span>   <span class="c1"># all six stages</span>
+<span class="n">provider</span><span class="p">,</span> <span class="n">anchor</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">ukraine2015</span><span class="o">.</span><span class="n">extensions</span><span class="p">()[</span><span class="mi">0</span><span class="p">]</span>
+<span class="n">stats</span> <span class="o">=</span> <span class="n">scenario</span><span class="o">.</span><span class="n">with_provider</span><span class="p">(</span><span class="n">provider</span><span class="p">,</span> <span class="n">after</span><span class="o">=</span><span class="n">anchor</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">()</span><span class="o">.</span><span class="n">stats</span><span class="p">(</span><span class="s2">"ukraine2015"</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"bricked converters:"</span><span class="p">,</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">stats</span><span class="p">[</span><span class="s2">"bricked"</span><span class="p">]))</span>
+<span class="nb">print</span><span class="p">()</span>
+<span class="k">for</span> <span class="n">event</span> <span class="ow">in</span> <span class="n">stats</span><span class="p">[</span><span class="s2">"events"</span><span class="p">]:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">event</span><span class="p">[</span><span class="s1">'t_s'</span><span class="p">]</span><span class="si">:</span><span class="s2">7.0f</span><span class="si">}</span><span class="s2"> s  </span><span class="si">{</span><span class="n">event</span><span class="p">[</span><span class="s1">'stage'</span><span class="p">]</span><span class="si">:</span><span class="s2">&lt;16</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">event</span><span class="p">[</span><span class="s1">'what'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Output:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>bricked converters: mg1, mg2
+
+      0 s  foothold         attacker holds ICS-network credentials (precondition for later stages)
+    150 s  hmi_hijack       breaker-open command to mg1
+    153 s  hmi_hijack       mg1: open command accepted by the gate, load shed
+    153 s  converter_brick  mg1: manual restoration scheduled
+    180 s  hmi_hijack       breaker-open command to mg2
+    183 s  hmi_hijack       mg2: open command accepted by the gate, load shed
+    183 s  converter_brick  mg2: manual restoration scheduled
+    210 s  hmi_hijack       breaker-open command to mg3
+    213 s  hmi_hijack       mg3: open command accepted by the gate, load shed
+    213 s  recovery         mg3: remote restore possible
+    240 s  wiper            operator workstations wiped
+    240 s  ups              control-center UPS disrupted
+    240 s  comms_denial     control-network flood active
+   1413 s  recovery         mg1: breaker closed manually
+   1443 s  recovery         mg2: breaker closed manually
+   2042 s  recovery         mg3: remote restore delivered
+</pre></div>
+</div>
+<p>The attacker opens breakers at three microgrids, 30 s apart, and each open command is accepted by the gate and sheds load. Two converters, mg1 and mg2, are bricked, so they need a manual restoration (1413 s and 1443 s). The third, mg3, could be restored remotely, and that restore is delivered at 2042 s, which matches the last restoration time of the full campaign in Step 5. The remote restore has to wait until <code class="docutils literal notranslate"><span class="pre">wiper_delay_s</span></code> has passed after the wiper runs (2040 s here), so this late restoration only appears in runs that include the <code class="docutils literal notranslate"><span class="pre">wiper</span></code> stage. The fourth microgrid is never targeted.</p>
+</section>
+<section id="answers">
+<h2>Answers<a class="headerlink" href="#answers" title="Link to this heading"></a></h2>
+<p><strong>Answer 1.</strong> Orders of magnitude more. EENS goes from 0.0057 kWh to 5.3679 kWh, a factor of nearly a thousand, and the frequency collapses.</p>
+<p><strong>Answer 2.</strong> <code class="docutils literal notranslate"><span class="pre">converter_brick</span></code> adds the most, 83.25 kWh. <code class="docutils literal notranslate"><span class="pre">wiper+ups</span></code> leaves a substation dark the longest, with the last restoration at 2042 s. The ordering is cumulative: a different order of stages would split the totals differently.</p>
+</section>
+<section id="where-next">
+<h2>Where next<a class="headerlink" href="#where-next" title="Link to this heading"></a></h2>
+<p>Continue with <a class="reference internal" href="ch07_defenses.html"><span class="doc">Defenses on one attack</span></a>. The <a class="reference internal" href="../api/threats.html"><span class="doc">Threat injection</span></a> page lists the attack modules and their options.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="ch05_quantum.html" class="btn btn-neutral float-left" title="Quantum layer" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="ch07_defenses.html" class="btn btn-neutral float-right" title="Defenses on one attack" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Nitin Jha, Prateek Paudel and Abhishek Parakh.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

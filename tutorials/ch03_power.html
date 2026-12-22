@@ -1,0 +1,346 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Power layer &mdash; Quantum Augmented Microgrid (QuAM) Simulator 2.1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=20623aea"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Comms layer" href="ch04_comms.html" />
+    <link rel="prev" title="The co-simulation loop" href="ch02_cosimulation_loop.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Quantum Augmented Microgrid (QuAM) Simulator
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Research guide</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../overview.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../install.html">Installation and environments</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../quickstart.html">Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../design-principles.html">Design principles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../architecture.html">Architecture</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Tutorials</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="index.html#step-by-step-tutorial">Step-by-step tutorial</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="ch01_quam_in_5_minutes.html">QuAM in 5 minutes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ch02_cosimulation_loop.html">The co-simulation loop</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Power layer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ch04_comms.html">Comms layer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ch05_quantum.html">Quantum layer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ch06_attacks.html">Attacks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ch07_defenses.html">Defenses on one attack</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ch08_extending.html">Extending QuAM</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#layer-reference-tutorials">Layer reference tutorials</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../scenarios.html">Scenarios and the Result API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../extending.html">Extending the simulator</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cli.html">CLI reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../configuration.html">Deployment configuration reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../validation.html">Validation and correctness checks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../performance.html">Performance and scaling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hybrid-packet.html">Use case: hybrid HTTP and NER packet</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/index.html">API reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../citing.html">How to cite</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../changelog.html">Changelog</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Quantum Augmented Microgrid (QuAM) Simulator</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Tutorials</a></li>
+      <li class="breadcrumb-item active">Power layer</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/tutorials/ch03_power.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="power-layer">
+<h1>Power layer<a class="headerlink" href="#power-layer" title="Link to this heading"></a></h1>
+<p>The power layer decides how much of each microgrid’s demand gets served at every tick. The default analytic model is a fast energy balance with no network equations. An optional pandapower backend solves an AC power flow and adds bus voltages. In this chapter you will push demand above what the generation can supply and watch where the unserved energy goes.</p>
+<figure class="align-default" id="id1">
+<a class="reference internal image-reference" href="../_images/ch03_load_sweep.png"><img alt="Served and shed power against total demand for three microgrids" src="../_images/ch03_load_sweep.png" style="width: 80%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Mean served and shed power against total demand, from the sweep in Step 2. Generated from a real run with <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">docs/tutorials/snippets/make_figures.py</span> <span class="pre">ch03_load_sweep</span></code> (from the repository root).</span><a class="headerlink" href="#id1" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>In this chapter you will:</p>
+<ul class="simple">
+<li><p>Set the load of a three-microgrid scenario.</p></li>
+<li><p>Sweep the load and compare total EENS with critical-load EENS.</p></li>
+<li><p>Read frequency statistics from the transient model.</p></li>
+<li><p>Read the per-microgrid dispatch (served and shed power) that a run produces.</p></li>
+<li><p>Load a microgrid from a JSON archetype file.</p></li>
+</ul>
+<section id="step-1-three-microgrids-with-explicit-loads">
+<h2>Step 1: Three microgrids with explicit loads<a class="headerlink" href="#step-1-three-microgrids-with-explicit-loads" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">with_power</span></code> selects the backend and sets the load. <code class="docutils literal notranslate"><span class="pre">base_load_kw</span></code> is the load of each microgrid, and <code class="docutils literal notranslate"><span class="pre">critical_load_kw</span></code> is the part of it that must be kept on last. Here each of the 3 microgrids has a 100 kW load of which 30 kW is critical.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">quam</span>
+
+<span class="n">scenario</span> <span class="o">=</span> <span class="n">quam</span><span class="o">.</span><span class="n">Scenario</span><span class="p">(</span><span class="n">seed</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span> <span class="n">horizon_s</span><span class="o">=</span><span class="mi">6</span><span class="p">)</span><span class="o">.</span><span class="n">with_power</span><span class="p">(</span>
+    <span class="s2">"analytic"</span><span class="p">,</span> <span class="n">n_microgrids</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">base_load_kw</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">critical_load_kw</span><span class="o">=</span><span class="mi">30</span><span class="p">)</span>
+<span class="n">result</span> <span class="o">=</span> <span class="n">scenario</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"mean served   </span><span class="si">{</span><span class="n">result</span><span class="p">[</span><span class="s1">'mean_served_kw'</span><span class="p">]</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> kW"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"mean shed     </span><span class="si">{</span><span class="n">result</span><span class="p">[</span><span class="s1">'mean_shed_kw'</span><span class="p">]</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> kW"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"served energy </span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">served_kwh</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2"> kWh"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"EENS          </span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">eens_kwh</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2"> kWh"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"critical EENS </span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">eens_critical_kwh</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2"> kWh"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Output:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>mean served   335.65 kW
+mean shed     0.35 kW
+served energy 0.5594 kWh
+EENS          0.0006 kWh
+critical EENS 0.0000 kWh
+</pre></div>
+</div>
+<p>Mean served power is 335.65 kW, a little more than the 300 kW of base load. The default scenario also carries an AI-compute load of about 36 kW, so the total demand is about 336 kW and 0.35 kW of it is shed. The critical EENS is zero, which means the critical loads were always served.</p>
+</section>
+<section id="step-2-sweep-the-load">
+<h2>Step 2: Sweep the load<a class="headerlink" href="#step-2-sweep-the-load" title="Link to this heading"></a></h2>
+<p>Now raise the base load and watch served energy, EENS and critical EENS. The critical load is kept at 30 percent of the base. The demand column is the sum of mean served and mean shed power, both read from the result.</p>
+<p><strong>Quiz 1:</strong> at what total demand does served power stop growing, and does critical EENS become nonzero before or after that point? Answer 1 is at the end of the page.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">quam</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"base_kW  demand_kW  served_kW  served_kWh  EENS_kWh  critical_EENS_kWh"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">base</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="mi">300</span><span class="p">,</span> <span class="mi">400</span><span class="p">,</span> <span class="mi">500</span><span class="p">,</span> <span class="mi">600</span><span class="p">,</span> <span class="mi">650</span><span class="p">,</span> <span class="mi">700</span><span class="p">,</span> <span class="mi">750</span><span class="p">,</span> <span class="mi">800</span><span class="p">):</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="n">quam</span><span class="o">.</span><span class="n">Scenario</span><span class="p">(</span><span class="n">seed</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span> <span class="n">horizon_s</span><span class="o">=</span><span class="mi">6</span><span class="p">)</span><span class="o">.</span><span class="n">with_power</span><span class="p">(</span>
+        <span class="s2">"analytic"</span><span class="p">,</span> <span class="n">n_microgrids</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">base_load_kw</span><span class="o">=</span><span class="n">base</span><span class="p">,</span> <span class="n">critical_load_kw</span><span class="o">=</span><span class="mf">0.3</span> <span class="o">*</span> <span class="n">base</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+    <span class="n">demand</span> <span class="o">=</span> <span class="n">result</span><span class="p">[</span><span class="s2">"mean_served_kw"</span><span class="p">]</span> <span class="o">+</span> <span class="n">result</span><span class="p">[</span><span class="s2">"mean_shed_kw"</span><span class="p">]</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">base</span><span class="si">:</span><span class="s2">7d</span><span class="si">}</span><span class="s2">  </span><span class="si">{</span><span class="n">demand</span><span class="si">:</span><span class="s2">9.1f</span><span class="si">}</span><span class="s2">  </span><span class="si">{</span><span class="n">result</span><span class="p">[</span><span class="s1">'mean_served_kw'</span><span class="p">]</span><span class="si">:</span><span class="s2">9.1f</span><span class="si">}</span><span class="s2">  </span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">served_kwh</span><span class="si">:</span><span class="s2">10.4f</span><span class="si">}</span><span class="s2">  "</span>
+          <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">eens_kwh</span><span class="si">:</span><span class="s2">8.4f</span><span class="si">}</span><span class="s2">  </span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">eens_critical_kwh</span><span class="si">:</span><span class="s2">17.4f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Output:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>base_kW  demand_kW  served_kW  served_kWh  EENS_kWh  critical_EENS_kWh
+    100      336.0      335.6      0.5594    0.0006             0.0000
+    200      636.0      612.0      1.0199    0.0401             0.0000
+    300      936.0      612.0      1.0199    0.5401             0.0000
+    400     1236.0      612.0      1.0199    1.0401             0.0000
+    500     1536.0      612.0      1.0199    1.5401             0.0000
+    600     1836.0      612.0      1.0199    2.0401             0.0000
+    650     1986.0      612.0      1.0199    2.2901             0.0000
+    700     2136.0      612.0      1.0199    2.5401             0.0301
+    750     2286.0      612.0      1.0199    2.7901             0.1051
+    800     2436.0      612.0      1.0199    3.0401             0.1801
+</pre></div>
+</div>
+<p>Served power rises with demand until it reaches 612 kW, then stays flat. That is the supply limit of the three microgrids in this model. Above it, every extra kilowatt of demand becomes unserved energy, so EENS grows in a straight line. Critical EENS stays at zero for a long stretch because the dispatch sheds ordinary loads first. It becomes nonzero only once the critical load alone (3 x 0.3 x the base load) no longer fits inside 612 kW, which happens between base loads of 650 and 700 kW here.</p>
+</section>
+<section id="step-3-frequency-statistics">
+<h2>Step 3: Frequency statistics<a class="headerlink" href="#step-3-frequency-statistics" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">with_dynamics</span></code> turns on a transient frequency model. It can apply disturbances at chosen times: <code class="docutils literal notranslate"><span class="pre">island</span></code> cuts the microgrids off from the main grid, and <code class="docutils literal notranslate"><span class="pre">gen_trip</span></code> removes generation. The result then carries <code class="docutils literal notranslate"><span class="pre">freq_stats</span></code> (all frequency numbers) and shortcuts such as <code class="docutils literal notranslate"><span class="pre">freq_nadir_hz</span></code>, the lowest frequency reached. <code class="docutils literal notranslate"><span class="pre">freq_nadir_hz</span></code> is <code class="docutils literal notranslate"><span class="pre">None</span></code> when the island collapses. <code class="docutils literal notranslate"><span class="pre">rocof_hz_s</span></code> returns the maximum rate of change of frequency (ROCOF) over the run. The 0.5 s windowed value is in <code class="docutils literal notranslate"><span class="pre">freq_stats[&quot;freq_rocof_05s_hz_s&quot;]</span></code>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">quam</span>
+
+<span class="n">base</span> <span class="o">=</span> <span class="n">quam</span><span class="o">.</span><span class="n">Scenario</span><span class="p">(</span><span class="n">seed</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span> <span class="n">horizon_s</span><span class="o">=</span><span class="mi">12</span><span class="p">)</span><span class="o">.</span><span class="n">with_power</span><span class="p">(</span>
+    <span class="s2">"analytic"</span><span class="p">,</span> <span class="n">n_microgrids</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">base_load_kw</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">critical_load_kw</span><span class="o">=</span><span class="mi">30</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">show</span><span class="p">(</span><span class="n">label</span><span class="p">,</span> <span class="n">disturbances</span><span class="p">):</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="n">base</span><span class="o">.</span><span class="n">with_dynamics</span><span class="p">(</span><span class="n">disturbances</span><span class="o">=</span><span class="n">disturbances</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+    <span class="n">nadir</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">freq_nadir_hz</span>
+    <span class="n">nadir_text</span> <span class="o">=</span> <span class="s2">"none (collapsed)"</span> <span class="k">if</span> <span class="n">nadir</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">nadir</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2"> Hz"</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">label</span><span class="si">:</span><span class="s2">22s</span><span class="si">}</span><span class="s2"> nadir </span><span class="si">{</span><span class="n">nadir_text</span><span class="si">:</span><span class="s2">17s</span><span class="si">}</span><span class="s2"> "</span>
+          <span class="sa">f</span><span class="s2">"max ROCOF </span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">rocof_hz_s</span><span class="si">:</span><span class="s2">7.4f</span><span class="si">}</span><span class="s2"> Hz/s  "</span>
+          <span class="sa">f</span><span class="s2">"UFLS stage </span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">freq_stats</span><span class="p">[</span><span class="s1">'ufls_stage'</span><span class="p">]</span><span class="si">}</span><span class="s2">  collapsed </span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">collapsed</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+
+<span class="n">island</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"t_s"</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="s2">"type"</span><span class="p">:</span> <span class="s2">"island"</span><span class="p">}</span>
+<span class="n">show</span><span class="p">(</span><span class="s2">"grid-tied, lose 200 kW"</span><span class="p">,</span> <span class="p">[{</span><span class="s2">"t_s"</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="s2">"type"</span><span class="p">:</span> <span class="s2">"gen_trip"</span><span class="p">,</span> <span class="s2">"magnitude_kw"</span><span class="p">:</span> <span class="mi">200</span><span class="p">}])</span>
+<span class="k">for</span> <span class="n">lost_kw</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">200</span><span class="p">):</span>
+    <span class="n">trip</span> <span class="o">=</span> <span class="p">[{</span><span class="s2">"t_s"</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="s2">"type"</span><span class="p">:</span> <span class="s2">"gen_trip"</span><span class="p">,</span> <span class="s2">"magnitude_kw"</span><span class="p">:</span> <span class="n">lost_kw</span><span class="p">}]</span> <span class="k">if</span> <span class="n">lost_kw</span> <span class="k">else</span> <span class="p">[]</span>
+    <span class="n">show</span><span class="p">(</span><span class="sa">f</span><span class="s2">"islanded, lose </span><span class="si">{</span><span class="n">lost_kw</span><span class="si">}</span><span class="s2"> kW"</span><span class="p">,</span> <span class="p">[</span><span class="n">island</span><span class="p">]</span> <span class="o">+</span> <span class="n">trip</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Output:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>grid-tied, lose 200 kW nadir 59.9387 Hz        max ROCOF  0.1243 Hz/s  UFLS stage 0  collapsed False
+islanded, lose 0 kW    nadir 59.0583 Hz        max ROCOF  2.5532 Hz/s  UFLS stage 1  collapsed False
+islanded, lose 50 kW   nadir 58.4695 Hz        max ROCOF  4.8701 Hz/s  UFLS stage 3  collapsed False
+islanded, lose 100 kW  nadir 57.4856 Hz        max ROCOF  7.1869 Hz/s  UFLS stage 3  collapsed False
+islanded, lose 200 kW  nadir none (collapsed)  max ROCOF 11.8206 Hz/s  UFLS stage 1  collapsed True
+</pre></div>
+</div>
+<p>While the microgrids stay connected to the main grid, losing 200 kW of generation barely moves the frequency: the nadir is 59.9387 Hz, the same as with no disturbance. Once the microgrids are islanded the same kind of event matters. Islanding alone drops the frequency to 59.06 Hz and takes the model to stage 1 of its under-frequency load shedding (UFLS). Losing 100 kW as well pushes the nadir to 57.49 Hz, and losing 200 kW collapses the island.</p>
+</section>
+<section id="step-4-per-microgrid-dispatch">
+<h2>Step 4: Per-microgrid dispatch<a class="headerlink" href="#step-4-per-microgrid-dispatch" title="Link to this heading"></a></h2>
+<p>The result holds only run-wide averages for dispatch (<code class="docutils literal notranslate"><span class="pre">mean_served_kw</span></code> and <code class="docutils literal notranslate"><span class="pre">mean_shed_kw</span></code>). The per-microgrid numbers live in the world state, in <code class="docutils literal notranslate"><span class="pre">world.grid.served_kw</span></code>, <code class="docutils literal notranslate"><span class="pre">shed_kw</span></code> and <code class="docutils literal notranslate"><span class="pre">shed_critical_kw</span></code>. You can read them with a small provider placed after <code class="docutils literal notranslate"><span class="pre">power</span></code>, the same technique as chapter 2. This run uses 800 kW per microgrid, well above supply.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">quam</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">quam.core.interfaces</span><span class="w"> </span><span class="kn">import</span> <span class="n">Provider</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">DispatchProbe</span><span class="p">(</span><span class="n">Provider</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Copy the per-microgrid dispatch that the power layer wrote this tick."""</span>
+    <span class="n">name</span> <span class="o">=</span> <span class="s2">"dispatch_probe"</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">setup</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">scenario</span><span class="p">,</span> <span class="n">rng</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">rows</span> <span class="o">=</span> <span class="p">[]</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">step</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">world</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">world</span><span class="o">.</span><span class="n">clock</span><span class="o">.</span><span class="n">t_s</span><span class="p">,</span> <span class="nb">dict</span><span class="p">(</span><span class="n">world</span><span class="o">.</span><span class="n">grid</span><span class="o">.</span><span class="n">served_kw</span><span class="p">),</span>
+                          <span class="nb">dict</span><span class="p">(</span><span class="n">world</span><span class="o">.</span><span class="n">grid</span><span class="o">.</span><span class="n">shed_kw</span><span class="p">),</span> <span class="nb">dict</span><span class="p">(</span><span class="n">world</span><span class="o">.</span><span class="n">grid</span><span class="o">.</span><span class="n">shed_critical_kw</span><span class="p">)))</span>
+
+
+<span class="n">probe</span> <span class="o">=</span> <span class="n">DispatchProbe</span><span class="p">()</span>
+<span class="p">(</span><span class="n">quam</span><span class="o">.</span><span class="n">Scenario</span><span class="p">(</span><span class="n">seed</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span> <span class="n">horizon_s</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+ <span class="o">.</span><span class="n">with_power</span><span class="p">(</span><span class="s2">"analytic"</span><span class="p">,</span> <span class="n">n_microgrids</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">base_load_kw</span><span class="o">=</span><span class="mi">800</span><span class="p">,</span> <span class="n">critical_load_kw</span><span class="o">=</span><span class="mi">240</span><span class="p">)</span>
+ <span class="o">.</span><span class="n">with_provider</span><span class="p">(</span><span class="n">probe</span><span class="p">,</span> <span class="n">after</span><span class="o">=</span><span class="s2">"power"</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">())</span>
+
+<span class="n">t_s</span><span class="p">,</span> <span class="n">served</span><span class="p">,</span> <span class="n">shed</span><span class="p">,</span> <span class="n">shed_critical</span> <span class="o">=</span> <span class="n">probe</span><span class="o">.</span><span class="n">rows</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"t=</span><span class="si">{</span><span class="n">t_s</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> s"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">mg</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">served</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  </span><span class="si">{</span><span class="n">mg</span><span class="si">}</span><span class="s2">: served </span><span class="si">{</span><span class="n">served</span><span class="p">[</span><span class="n">mg</span><span class="p">]</span><span class="si">:</span><span class="s2">7.2f</span><span class="si">}</span><span class="s2"> kW  shed </span><span class="si">{</span><span class="n">shed</span><span class="p">[</span><span class="n">mg</span><span class="p">]</span><span class="si">:</span><span class="s2">7.2f</span><span class="si">}</span><span class="s2"> kW  "</span>
+          <span class="sa">f</span><span class="s2">"critical shed </span><span class="si">{</span><span class="n">shed_critical</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">mg</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0</span><span class="p">)</span><span class="si">:</span><span class="s2">6.2f</span><span class="si">}</span><span class="s2"> kW"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Output:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>t=0 s
+  mg0: served  202.53 kW  shed  609.47 kW  critical shed  37.47 kW
+  mg1: served  205.24 kW  shed  606.76 kW  critical shed  34.76 kW
+  mg2: served  205.04 kW  shed  606.96 kW  critical shed  34.96 kW
+</pre></div>
+</div>
+<p>Each microgrid serves between 203 and 205 kW and sheds between 607 and 609 kW. The critical shed column is not zero, because 3 x 240 kW of critical load is more than the total supply, so all three microgrids lose some critical load. The three microgrids share the shortage almost evenly.</p>
+</section>
+<section id="step-5-load-an-archetype-from-json">
+<h2>Step 5: Load an archetype from JSON<a class="headerlink" href="#step-5-load-an-archetype-from-json" title="Link to this heading"></a></h2>
+<p>A scenario can be stored as a JSON file and loaded with <code class="docutils literal notranslate"><span class="pre">Scenario.from_dict</span></code>. The repository includes archetypes in <code class="docutils literal notranslate"><span class="pre">examples/configs</span></code>. The campus archetype describes 3 microgrids with a spoofed-command attack and quantum-signed commands. Run this script from the repository root so the relative path resolves.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">quam</span>
+
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"examples/configs/campus.json"</span><span class="p">)</span> <span class="k">as</span> <span class="n">handle</span><span class="p">:</span>
+    <span class="n">config</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">handle</span><span class="p">)</span>
+
+<span class="n">scenario</span> <span class="o">=</span> <span class="n">quam</span><span class="o">.</span><span class="n">Scenario</span><span class="o">.</span><span class="n">from_dict</span><span class="p">(</span><span class="n">config</span><span class="p">)</span>
+<span class="n">result</span> <span class="o">=</span> <span class="n">scenario</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"config keys:"</span><span class="p">,</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">config</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">scenario</span><span class="o">.</span><span class="n">fields</span><span class="p">[</span><span class="s1">'n_microgrids'</span><span class="p">]</span><span class="si">}</span><span class="s2"> microgrids, "</span>
+      <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">result</span><span class="p">[</span><span class="s1">'n_ticks'</span><span class="p">]</span><span class="si">}</span><span class="s2"> ticks, backend </span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">backend</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"served </span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">served_kwh</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2"> kWh, EENS </span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">eens_kwh</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2"> kWh"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Output:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>config keys: name, seed, horizon_s, n_microgrids, params
+campus_qds: 3 microgrids, 8 ticks, backend analytic
+served 0.8791 kWh, EENS 0.000926 kWh
+</pre></div>
+</div>
+<p>The file holds a name, seed, horizon, microgrid count and a <code class="docutils literal notranslate"><span class="pre">params</span></code> block that switches on the attack and the defense. Loading it gives the same kind of <code class="docutils literal notranslate"><span class="pre">Scenario</span></code> you built by hand, so you can change it with <code class="docutils literal notranslate"><span class="pre">with_...</span></code> methods before running.</p>
+</section>
+<section id="step-6-the-pandapower-solver-optional">
+<h2>Step 6: The pandapower solver (optional)<a class="headerlink" href="#step-6-the-pandapower-solver-optional" title="Link to this heading"></a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">solver</span></code> backend runs an AC power flow with pandapower. The next script is skipped automatically when pandapower is not installed. It runs the same scenario on both backends.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># requires: pandapower</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">quam</span>
+
+<span class="n">base</span> <span class="o">=</span> <span class="n">quam</span><span class="o">.</span><span class="n">Scenario</span><span class="p">(</span><span class="n">seed</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span> <span class="n">horizon_s</span><span class="o">=</span><span class="mi">6</span><span class="p">)</span><span class="o">.</span><span class="n">with_power</span><span class="p">(</span>
+    <span class="n">n_microgrids</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">base_load_kw</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">critical_load_kw</span><span class="o">=</span><span class="mi">30</span><span class="p">)</span>
+
+<span class="k">for</span> <span class="n">backend</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"analytic"</span><span class="p">,</span> <span class="s2">"solver"</span><span class="p">):</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="n">base</span><span class="o">.</span><span class="n">with_power</span><span class="p">(</span><span class="n">backend</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+    <span class="n">v</span> <span class="o">=</span> <span class="n">result</span><span class="p">[</span><span class="s1">'bus_voltage_min'</span><span class="p">]</span>
+    <span class="n">v_text</span> <span class="o">=</span> <span class="s2">"None"</span> <span class="k">if</span> <span class="n">v</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">v</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">"</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">backend</span><span class="si">:</span><span class="s2">9s</span><span class="si">}</span><span class="s2"> ran as </span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">backend</span><span class="si">:</span><span class="s2">10s</span><span class="si">}</span><span class="s2"> served </span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">served_kwh</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2"> kWh  "</span>
+          <span class="sa">f</span><span class="s2">"EENS </span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">eens_kwh</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2"> kWh  bus voltage min </span><span class="si">{</span><span class="n">v_text</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Output:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>analytic  ran as analytic   served 0.5594 kWh  EENS 0.0006 kWh  bus voltage min None
+solver    ran as pandapower served 0.5594 kWh  EENS 0.0006 kWh  bus voltage min 1.0160
+</pre></div>
+</div>
+<p>The solver run reports <code class="docutils literal notranslate"><span class="pre">pandapower</span></code> as the backend that actually ran. Served and unserved energy agree with the analytic run, and the solver adds bus voltages. The analytic backend does not compute them, so its voltage entry is <code class="docutils literal notranslate"><span class="pre">None</span></code>. The minimum bus voltage is 1.016 per unit.</p>
+</section>
+<section id="answers">
+<h2>Answers<a class="headerlink" href="#answers" title="Link to this heading"></a></h2>
+<p><strong>Answer 1.</strong> Served power stops growing once it reaches its 612 kW limit. The sweep shows 335.6 kW served at a demand of 336 kW, and 612.0 kW served at 636 kW, so the limit is reached somewhere between those two demands. Critical EENS becomes nonzero well after that, between base loads of 650 and 700 kW (total demand about 1990 to 2140 kW): at 650 kW the critical EENS is still 0.0000, and at 700 kW it is 0.0301 kWh. The dispatch sheds non-critical load first, so the critical load is only hurt once it alone exceeds the supply.</p>
+</section>
+<section id="where-next">
+<h2>Where next<a class="headerlink" href="#where-next" title="Link to this heading"></a></h2>
+<p>Continue with <a class="reference internal" href="ch04_comms.html"><span class="doc">Comms layer</span></a>. The <a class="reference internal" href="power.html"><span class="doc">power layer reference</span></a> and the <a class="reference internal" href="../api/power.html"><span class="doc">Power and control</span></a> page cover the models and options in more detail.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="ch02_cosimulation_loop.html" class="btn btn-neutral float-left" title="The co-simulation loop" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="ch04_comms.html" class="btn btn-neutral float-right" title="Comms layer" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Nitin Jha, Prateek Paudel and Abhishek Parakh.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

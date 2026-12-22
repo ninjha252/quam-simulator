@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="900" height="640" viewBox="0 0 900 640" role="img" aria-labelledby="title desc">
+<title id="title">QuAM scenario execution and shared-state architecture</title>
+<desc id="desc">Scenario API and deployment specs produce a common scenario config for the runner. The central kernel advances the simulation clock and calls providers using seeded random streams. Six domain lanes list all 31 built-in slots, numbered in global execution order each tick. Providers exchange boundary values through shared WorldState. User providers can be inserted before or after a named slot. Metrics feed a results summary and analysis, which re-runs the same runner. Optional backends are SeQUeNCe, an ns-3 style packet queue, and an AC solver. Helper bindings are omitted.</desc>
+<defs>
+  <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M1 1 L7 4 L1 7 Z" fill="#56616b"/></marker>
+  <marker id="back" viewBox="0 0 8 8" refX="1" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M7 1 L1 4 L7 7 Z" fill="#56616b"/></marker>
+</defs>
+<style type="text/css"><![CDATA[
+text { font-family: Helvetica, Arial, sans-serif; font-size: 12px; fill: #24313b; }
+.heading { font-size: 13px; font-weight: bold; }
+.small { font-size: 11px; }
+.box { fill: #f3f4f5; stroke: #65717b; stroke-width: 1.25; }
+.link { fill: none; stroke: #56616b; stroke-width: 1.25; stroke-linejoin: miter; }
+]]></style>
+<rect width="900" height="640" fill="white"/>
+
+<rect x="48" y="8" width="192" height="32" rx="4" class="box"/>
+<text x="144" y="28" class="heading" text-anchor="middle">Scenario API</text>
+<rect x="48" y="48" width="192" height="32" rx="4" class="box"/>
+<text x="144" y="68" class="heading" text-anchor="middle">Deployment specs</text>
+<rect x="272" y="28" width="272" height="32" rx="4" class="box"/>
+<text x="408" y="48" class="heading" text-anchor="middle">Common scenario config</text>
+<path class="link" d="M240 24 H256 V64 H240 M256 44 H272" marker-end="url(#arrow)"/>
+<rect x="48" y="88" width="496" height="40" rx="4" class="box"/>
+<text x="64" y="112" class="heading">Scenario runner</text>
+<text x="216" y="112">Build providers; initialize kernel</text>
+<path class="link" d="M408 60 V88" marker-end="url(#arrow)"/>
+<rect x="568" y="88" width="284" height="40" rx="4" class="box"/>
+<text x="584" y="104" class="heading">User providers: before / after slot</text>
+<text x="584" y="120" class="small">with_provider → splice into ordered chain</text>
+<path class="link" d="M568 112 H544" marker-end="url(#arrow)" stroke-dasharray="4 4"/>
+<path class="link" d="M144 128 V160" marker-end="url(#arrow)"/>
+<rect x="48" y="160" width="208" height="376" rx="4" fill="#e9edf0" stroke="#56616b" stroke-width="1.25"/>
+<text x="64" y="184" class="heading">Simulation kernel</text>
+<text x="64" y="208">Orchestrator</text>
+<rect x="64" y="224" width="176" height="88" rx="4" fill="#ffffff" stroke="#56616b" stroke-width="1.25"/>
+<text x="152" y="248" class="heading" text-anchor="middle">Shared WorldState</text>
+<text x="152" y="272" text-anchor="middle">Boundary values</text>
+<text x="152" y="296" text-anchor="middle">Read / write per tick</text>
+<text x="64" y="344" class="heading">Simulation clock</text>
+<text x="64" y="368">Fixed synchronization ticks</text>
+<text x="64" y="400" class="heading">Seeded random streams</text>
+<text x="64" y="424">Named streams from one</text>
+<text x="64" y="440">master seed</text>
+<text x="64" y="464">Call slots 01–31 in order</text>
+<text x="64" y="488">Collect after every tick</text>
+<path class="link" d="M240 280 H280 V520 M280 280 V192"/>
+<text x="312" y="148" class="heading">Provider lanes · numbers give global execution order each tick</text>
+<rect x="312" y="160" width="540" height="64" rx="4" fill="#edf3f8" stroke="#4c7193" stroke-width="1.25"/>
+<text x="328" y="176" class="heading">Quantum</text>
+<text x="836" y="176" class="small" text-anchor="end">SeQUeNCe (optional)</text>
+<text x="328" y="192">01 quantum · 10 qcka · 11 byzantine_agreement</text>
+<text x="328" y="208">16 qstt · 17 qcsn · 18 qma · 27 qcka_multicast</text>
+<path class="link" d="M280 192 H312" marker-end="url(#arrow)" marker-start="url(#back)"/>
+<rect x="312" y="232" width="540" height="48" rx="4" fill="#eaf4f1" stroke="#417e72" stroke-width="1.25"/>
+<text x="328" y="248" class="heading">Communications</text>
+<text x="836" y="248" class="small" text-anchor="end">ns-3 style packet queue (optional)</text>
+<text x="328" y="264">05 comms · 08 legit_traffic · 09 priority_action_transport</text>
+<path class="link" d="M280 264 H312" marker-end="url(#arrow)" marker-start="url(#back)"/>
+<rect x="312" y="288" width="540" height="80" rx="4" fill="#faf1e8" stroke="#a16d3e" stroke-width="1.25"/>
+<text x="328" y="304" class="heading">Threats</text>
+<text x="328" y="320">02 quantum_channel_attack · 07 threat · 13 fdi · 14 gps_spoof</text>
+<text x="328" y="336">15 gps_spoof_multi · 20 hndl · 21 madiot · 22 aurora · 23 industroyer</text>
+<text x="328" y="352">24 der_fleet · 25 protocol_flood · 26 maroochy · 29 triton</text>
+<path class="link" d="M280 320 H312" marker-end="url(#arrow)" marker-start="url(#back)"/>
+<rect x="312" y="376" width="540" height="48" rx="4" fill="#f1eef6" stroke="#7c6595" stroke-width="1.25"/>
+<text x="328" y="392" class="heading">Defenses</text>
+<text x="328" y="408">12 policy_defense · 19 pqc · 28 authority_model · 30 sis</text>
+<path class="link" d="M280 408 H312" marker-end="url(#arrow)" marker-start="url(#back)"/>
+<rect x="312" y="432" width="540" height="48" rx="4" fill="#f1eef6" stroke="#7c6595" stroke-width="1.25" stroke-dasharray="5 3"/>
+<text x="328" y="448" class="heading">Crypto and privacy</text>
+<text x="328" y="464">03 privacy · 06 privacy_observer</text>
+<path class="link" d="M280 464 H312" marker-end="url(#arrow)" marker-start="url(#back)"/>
+<rect x="312" y="488" width="540" height="48" rx="4" fill="#f4f3e7" stroke="#87803d" stroke-width="1.25"/>
+<text x="328" y="504" class="heading">Power and control</text>
+<text x="836" y="504" class="small" text-anchor="end">AC solver (optional)</text>
+<text x="328" y="520">04 secondary_control · 31 power</text>
+<path class="link" d="M280 520 H312" marker-end="url(#arrow)" marker-start="url(#back)"/>
+<text x="312" y="564" class="small">Arrows show boundary exchange; helper bindings omitted. Slots may be inactive by configuration.</text>
+<rect x="48" y="584" width="208" height="40" rx="4" class="box"/>
+<text x="152" y="608" class="heading" text-anchor="middle">Metric collector</text>
+<rect x="312" y="584" width="208" height="40" rx="4" class="box"/>
+<text x="416" y="608" class="heading" text-anchor="middle">Results summary</text>
+<rect x="568" y="584" width="284" height="40" rx="4" class="box"/>
+<text x="584" y="600" class="heading">Analysis / verification</text>
+<text x="584" y="616">Sweeps · regression · figures</text>
+<path class="link" d="M152 536 V584" marker-end="url(#arrow)"/>
+<path class="link" d="M256 604 H312" marker-end="url(#arrow)"/>
+<path class="link" d="M520 604 H568" marker-end="url(#arrow)"/>
+<path class="link" d="M852 604 H884 V80 H504 V88" marker-end="url(#arrow)" stroke-dasharray="4 4"/>
+<text x="868" y="344" transform="rotate(-90 868 344)" text-anchor="middle" class="small">Re-run the same runner</text>
+</svg>

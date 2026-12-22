@@ -1,0 +1,331 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The co-simulation loop &mdash; Quantum Augmented Microgrid (QuAM) Simulator 2.1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=20623aea"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Power layer" href="ch03_power.html" />
+    <link rel="prev" title="QuAM in 5 minutes" href="ch01_quam_in_5_minutes.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Quantum Augmented Microgrid (QuAM) Simulator
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Research guide</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../overview.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../install.html">Installation and environments</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../quickstart.html">Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../design-principles.html">Design principles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../architecture.html">Architecture</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Tutorials</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="index.html#step-by-step-tutorial">Step-by-step tutorial</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="ch01_quam_in_5_minutes.html">QuAM in 5 minutes</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">The co-simulation loop</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ch03_power.html">Power layer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ch04_comms.html">Comms layer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ch05_quantum.html">Quantum layer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ch06_attacks.html">Attacks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ch07_defenses.html">Defenses on one attack</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ch08_extending.html">Extending QuAM</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#layer-reference-tutorials">Layer reference tutorials</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../scenarios.html">Scenarios and the Result API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../extending.html">Extending the simulator</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cli.html">CLI reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../configuration.html">Deployment configuration reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../validation.html">Validation and correctness checks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../performance.html">Performance and scaling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hybrid-packet.html">Use case: hybrid HTTP and NER packet</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/index.html">API reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../citing.html">How to cite</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../changelog.html">Changelog</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Quantum Augmented Microgrid (QuAM) Simulator</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Tutorials</a></li>
+      <li class="breadcrumb-item active">The co-simulation loop</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/tutorials/ch02_cosimulation_loop.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="the-co-simulation-loop">
+<h1>The co-simulation loop<a class="headerlink" href="#the-co-simulation-loop" title="Link to this heading"></a></h1>
+<p>Every QuAM run is a loop. A clock advances in fixed steps, and at each step a chain of providers takes its turn: quantum links, communications, attacks, defenses and power. Each provider reads and writes one shared object called the world state. This chapter opens up that loop.</p>
+<figure class="align-default" id="id1">
+<a class="reference internal image-reference" href="../_images/architecture.svg"><img alt="QuAM compiles scenario inputs into a common configuration, executes 31 ordered provider slots across six domain lanes around a shared-state simulation kernel, and collects results for analysis that re-runs the same runner." src="../_images/architecture.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">The QuAM layers. This is a schematic diagram, not the output of a run.</span><a class="headerlink" href="#id1" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>In this chapter you will:</p>
+<ul class="simple">
+<li><p>Work out how many ticks a run has from its horizon and step.</p></li>
+<li><p>Write a provider that records the clock and run it through the orchestrator.</p></li>
+<li><p>Watch the world state change from an <code class="docutils literal notranslate"><span class="pre">on_step</span></code> callback.</p></li>
+<li><p>List the provider chain of a default scenario.</p></li>
+<li><p>Add your own provider to a full run.</p></li>
+</ul>
+<section id="step-1-horizon-step-and-ticks">
+<h2>Step 1: Horizon, step and ticks<a class="headerlink" href="#step-1-horizon-step-and-ticks" title="Link to this heading"></a></h2>
+<p>A <code class="docutils literal notranslate"><span class="pre">ScenarioConfig</span></code> holds the horizon (how long to simulate) and the step (the time between ticks). The number of ticks, <code class="docutils literal notranslate"><span class="pre">n_steps</span></code>, is <code class="docutils literal notranslate"><span class="pre">int(round(horizon_s</span> <span class="pre">/</span> <span class="pre">step_s))</span></code>.</p>
+<p><strong>Quiz 1:</strong> with a horizon of 3 s and a step of 1 s, how many ticks run, and at which times? Write down your answer, then continue. Answer 1 is at the end of the page.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">quam.core.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">ScenarioConfig</span>
+
+<span class="n">cfg</span> <span class="o">=</span> <span class="n">ScenarioConfig</span><span class="p">(</span><span class="n">horizon_s</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">step_s</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"horizon 10 s, step 2 s -&gt;"</span><span class="p">,</span> <span class="n">cfg</span><span class="o">.</span><span class="n">n_steps</span><span class="p">,</span> <span class="s2">"ticks"</span><span class="p">)</span>
+
+<span class="n">cfg</span> <span class="o">=</span> <span class="n">ScenarioConfig</span><span class="p">(</span><span class="n">horizon_s</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">step_s</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"horizon 10 s, step 4 s -&gt;"</span><span class="p">,</span> <span class="n">cfg</span><span class="o">.</span><span class="n">n_steps</span><span class="p">,</span> <span class="s2">"ticks"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Output:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>horizon 10 s, step 2 s -&gt; 5 ticks
+horizon 10 s, step 4 s -&gt; 2 ticks
+</pre></div>
+</div>
+<p>A horizon of 10 s and a step of 2 s gives 5 ticks, as you would expect. With a step of 4 s the ratio is 2.5, and Python’s <code class="docutils literal notranslate"><span class="pre">round</span></code> sends 2.5 to 2, so you get 2 ticks. Choose a step that divides the horizon evenly if you care about the exact count.</p>
+</section>
+<section id="step-2-a-provider-that-records-the-clock">
+<h2>Step 2: A provider that records the clock<a class="headerlink" href="#step-2-a-provider-that-records-the-clock" title="Link to this heading"></a></h2>
+<p>A provider is any class with a <code class="docutils literal notranslate"><span class="pre">name</span></code>, a <code class="docutils literal notranslate"><span class="pre">setup</span></code> method that runs once, and a <code class="docutils literal notranslate"><span class="pre">step</span></code> method that runs at every tick. The <code class="docutils literal notranslate"><span class="pre">Orchestrator</span></code> calls <code class="docutils literal notranslate"><span class="pre">setup</span></code> for each provider, then runs the tick loop. This provider does nothing except write down the simulation time it sees.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">quam.core.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">ScenarioConfig</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">quam.core.interfaces</span><span class="w"> </span><span class="kn">import</span> <span class="n">Provider</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">quam.core.orchestrator</span><span class="w"> </span><span class="kn">import</span> <span class="n">Orchestrator</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Recorder</span><span class="p">(</span><span class="n">Provider</span><span class="p">):</span>
+    <span class="n">name</span> <span class="o">=</span> <span class="s2">"recorder"</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">setup</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">scenario</span><span class="p">,</span> <span class="n">rng</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">times</span> <span class="o">=</span> <span class="p">[]</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">step</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">world</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">times</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">world</span><span class="o">.</span><span class="n">clock</span><span class="o">.</span><span class="n">t_s</span><span class="p">)</span>
+
+
+<span class="n">recorder</span> <span class="o">=</span> <span class="n">Recorder</span><span class="p">()</span>
+<span class="n">Orchestrator</span><span class="p">(</span><span class="n">ScenarioConfig</span><span class="p">(</span><span class="n">horizon_s</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">step_s</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span> <span class="p">[</span><span class="n">recorder</span><span class="p">])</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">recorder</span><span class="o">.</span><span class="n">times</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Output:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>[0, 1, 2]
+</pre></div>
+</div>
+<p>The recorded times are <code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">1,</span> <span class="pre">2]</span></code>. The clock starts at zero and the provider is called at <code class="docutils literal notranslate"><span class="pre">i</span> <span class="pre">*</span> <span class="pre">step_s</span></code>. The horizon itself is not a tick, so a 3-second run never sees t = 3.</p>
+</section>
+<section id="step-3-watch-the-world-state-with-on-step">
+<h2>Step 3: Watch the world state with <code class="docutils literal notranslate"><span class="pre">on_step</span></code><a class="headerlink" href="#step-3-watch-the-world-state-with-on-step" title="Link to this heading"></a></h2>
+<p>Providers communicate through the <code class="docutils literal notranslate"><span class="pre">WorldState</span></code>. It has a <code class="docutils literal notranslate"><span class="pre">clock</span></code> and one section per layer, such as <code class="docutils literal notranslate"><span class="pre">grid</span></code> for power, <code class="docutils literal notranslate"><span class="pre">comms</span></code> for the network and <code class="docutils literal notranslate"><span class="pre">quantum</span></code> for links. After all providers have run in a tick, the orchestrator calls an optional <code class="docutils literal notranslate"><span class="pre">on_step</span></code> callback. It is the right place to observe the world without changing it. This example has one provider that lowers the grid frequency by 0.02 Hz each tick.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">quam.core.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">ScenarioConfig</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">quam.core.interfaces</span><span class="w"> </span><span class="kn">import</span> <span class="n">Provider</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">quam.core.orchestrator</span><span class="w"> </span><span class="kn">import</span> <span class="n">Orchestrator</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Droop</span><span class="p">(</span><span class="n">Provider</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Lower the grid frequency by 0.02 Hz every tick."""</span>
+    <span class="n">name</span> <span class="o">=</span> <span class="s2">"droop"</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">setup</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">scenario</span><span class="p">,</span> <span class="n">rng</span><span class="p">):</span>
+        <span class="k">pass</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">step</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">world</span><span class="p">):</span>
+        <span class="n">world</span><span class="o">.</span><span class="n">grid</span><span class="o">.</span><span class="n">frequency_hz</span> <span class="o">-=</span> <span class="mf">0.02</span>
+
+
+<span class="n">seen</span> <span class="o">=</span> <span class="p">[]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">on_step</span><span class="p">(</span><span class="n">world</span><span class="p">):</span>
+    <span class="n">seen</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">world</span><span class="o">.</span><span class="n">clock</span><span class="o">.</span><span class="n">t_s</span><span class="p">,</span> <span class="n">world</span><span class="o">.</span><span class="n">grid</span><span class="o">.</span><span class="n">frequency_hz</span><span class="p">))</span>
+
+
+<span class="n">Orchestrator</span><span class="p">(</span><span class="n">ScenarioConfig</span><span class="p">(</span><span class="n">horizon_s</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">step_s</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span> <span class="p">[</span><span class="n">Droop</span><span class="p">()],</span> <span class="n">on_step</span><span class="o">=</span><span class="n">on_step</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+<span class="k">for</span> <span class="n">t_s</span><span class="p">,</span> <span class="n">f_hz</span> <span class="ow">in</span> <span class="n">seen</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"t=</span><span class="si">{</span><span class="n">t_s</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> s  frequency=</span><span class="si">{</span><span class="n">f_hz</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> Hz"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Output:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>t=0 s  frequency=59.98 Hz
+t=1 s  frequency=59.96 Hz
+t=2 s  frequency=59.94 Hz
+t=3 s  frequency=59.92 Hz
+</pre></div>
+</div>
+<p>The callback sees the frequency after the provider has acted, so the first line already shows 59.98 Hz and not the starting 60.00 Hz. If you want to see a value as it was before a provider changed it, read it inside a provider that runs earlier in the chain.</p>
+</section>
+<section id="step-4-the-provider-chain-of-a-real-run">
+<h2>Step 4: The provider chain of a real run<a class="headerlink" href="#step-4-the-provider-chain-of-a-real-run" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">Scenario.run()</span></code> builds the full chain for you. <code class="docutils literal notranslate"><span class="pre">build_providers</span></code> returns that chain, in execution order, for the default backends. Most providers do nothing until you switch on the matching feature, for example an attack.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">quam.scenarios.runner</span><span class="w"> </span><span class="kn">import</span> <span class="n">CHAIN_SLOTS</span><span class="p">,</span> <span class="n">build_providers</span>
+
+<span class="n">names</span> <span class="o">=</span> <span class="p">[</span><span class="n">p</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">build_providers</span><span class="p">()]</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">names</span><span class="p">),</span> <span class="s2">"providers, in execution order:"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">names</span><span class="p">),</span> <span class="mi">4</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"  "</span> <span class="o">+</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">names</span><span class="p">[</span><span class="n">i</span><span class="p">:</span><span class="n">i</span> <span class="o">+</span> <span class="mi">4</span><span class="p">]))</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"anchor names for with_provider:"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">CHAIN_SLOTS</span><span class="p">),</span> <span class="mi">4</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"  "</span> <span class="o">+</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">CHAIN_SLOTS</span><span class="p">[</span><span class="n">i</span><span class="p">:</span><span class="n">i</span> <span class="o">+</span> <span class="mi">4</span><span class="p">]))</span>
+</pre></div>
+</div>
+<p>Output:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>31 providers, in execution order:
+  quantum, quantum_channel_threat, privacy, secondary_control
+  comms, privacy_observer, threat, legit_traffic
+  priority_action_transport, qcka, byzantine_agreement, defense
+  fdi_threat, gps_spoof_threat, gps_spoof_multi_threat, qstt
+  qcsn, qma, pqc, hndl_threat
+  madiot_threat, aurora_threat, industroyer_threat, der_fleet
+  protocol_flood_threat, maroochy_threat, conference_multicast, authority_model
+  triton_threat, sis, power
+anchor names for with_provider:
+  quantum, quantum_channel_attack, privacy, secondary_control
+  comms, privacy_observer, threat, legit_traffic
+  priority_action_transport, qcka, byzantine_agreement, policy_defense
+  fdi, gps_spoof, gps_spoof_multi, qstt
+  qcsn, qma, pqc, hndl
+  madiot, aurora, industroyer, der_fleet
+  protocol_flood, maroochy, qcka_multicast, authority_model
+  triton, sis, power
+</pre></div>
+</div>
+<p>Order matters. <code class="docutils literal notranslate"><span class="pre">quantum</span></code> runs first, so key rates are known before <code class="docutils literal notranslate"><span class="pre">comms</span></code> delivers messages. The threat and defense providers sit between <code class="docutils literal notranslate"><span class="pre">comms</span></code> and <code class="docutils literal notranslate"><span class="pre">power</span></code>, so an accepted or rejected command affects the same tick’s power dispatch. <code class="docutils literal notranslate"><span class="pre">power</span></code> runs last.</p>
+<p>The second list holds the names you pass as <code class="docutils literal notranslate"><span class="pre">after=</span></code> or <code class="docutils literal notranslate"><span class="pre">before=</span></code> when you add a provider. They are close to, but not always the same as, the provider names above (the chain has <code class="docutils literal notranslate"><span class="pre">defense</span></code> where the anchor is <code class="docutils literal notranslate"><span class="pre">policy_defense</span></code>). <code class="docutils literal notranslate"><span class="pre">with_provider</span></code> accepts either spelling, so <code class="docutils literal notranslate"><span class="pre">after=&quot;defense&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">after=&quot;policy_defense&quot;</span></code> place the provider in the same spot. Use the second list when you want the canonical names.</p>
+</section>
+<section id="step-5-add-a-provider-to-a-full-run">
+<h2>Step 5: Add a provider to a full run<a class="headerlink" href="#step-5-add-a-provider-to-a-full-run" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">Scenario.with_provider</span></code> splices your provider into the chain. Without <code class="docutils literal notranslate"><span class="pre">after</span></code> or <code class="docutils literal notranslate"><span class="pre">before</span></code> it runs just before <code class="docutils literal notranslate"><span class="pre">power</span></code>. Here the probe runs right after <code class="docutils literal notranslate"><span class="pre">comms</span></code> and reads the control quality that the network layer just wrote. Control quality is a number between 0 and 1 that says how well a microgrid’s control messages are arriving.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">quam</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">quam.core.interfaces</span><span class="w"> </span><span class="kn">import</span> <span class="n">Provider</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">QualityProbe</span><span class="p">(</span><span class="n">Provider</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Read the delivered control quality that the comms layer wrote this tick."""</span>
+    <span class="n">name</span> <span class="o">=</span> <span class="s2">"quality_probe"</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">setup</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">scenario</span><span class="p">,</span> <span class="n">rng</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">rows</span> <span class="o">=</span> <span class="p">[]</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">step</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">world</span><span class="p">):</span>
+        <span class="n">values</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">world</span><span class="o">.</span><span class="n">comms</span><span class="o">.</span><span class="n">control_quality</span><span class="o">.</span><span class="n">values</span><span class="p">())</span>
+        <span class="n">mean</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">values</span><span class="p">)</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">values</span><span class="p">)</span> <span class="k">if</span> <span class="n">values</span> <span class="k">else</span> <span class="nb">float</span><span class="p">(</span><span class="s2">"nan"</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">world</span><span class="o">.</span><span class="n">clock</span><span class="o">.</span><span class="n">t_s</span><span class="p">,</span> <span class="n">mean</span><span class="p">))</span>
+
+
+<span class="n">probe</span> <span class="o">=</span> <span class="n">QualityProbe</span><span class="p">()</span>
+<span class="n">scenario</span> <span class="o">=</span> <span class="n">quam</span><span class="o">.</span><span class="n">Scenario</span><span class="p">(</span><span class="n">seed</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span> <span class="n">horizon_s</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">n_microgrids</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">with_provider</span><span class="p">(</span><span class="n">probe</span><span class="p">,</span> <span class="n">after</span><span class="o">=</span><span class="s2">"comms"</span><span class="p">)</span>
+<span class="n">result</span> <span class="o">=</span> <span class="n">scenario</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+
+<span class="k">for</span> <span class="n">t_s</span><span class="p">,</span> <span class="n">quality</span> <span class="ow">in</span> <span class="n">probe</span><span class="o">.</span><span class="n">rows</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"t=</span><span class="si">{</span><span class="n">t_s</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> s  mean control quality </span><span class="si">{</span><span class="n">quality</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"ticks in result:"</span><span class="p">,</span> <span class="n">result</span><span class="p">[</span><span class="s2">"n_ticks"</span><span class="p">])</span>
+</pre></div>
+</div>
+<p>Output:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>t=0 s  mean control quality 0.9941
+t=1 s  mean control quality 0.9941
+t=2 s  mean control quality 0.9941
+t=3 s  mean control quality 0.9942
+ticks in result: 4
+</pre></div>
+</div>
+<p>Control quality stays near 0.994 on this healthy network. The probe changed nothing, and the run still reports 4 ticks. Chapter 4 uses the same trick to watch a network under attack, and chapter 8 builds a provider that does more than observe.</p>
+</section>
+<section id="answers">
+<h2>Answers<a class="headerlink" href="#answers" title="Link to this heading"></a></h2>
+<p><strong>Answer 1.</strong> Three ticks, at t = 0, 1 and 2 seconds. Step 2 prints <code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">1,</span> <span class="pre">2]</span></code>. The run ends at the horizon without executing a tick there.</p>
+</section>
+<section id="where-next">
+<h2>Where next<a class="headerlink" href="#where-next" title="Link to this heading"></a></h2>
+<p>Continue with <a class="reference internal" href="ch03_power.html"><span class="doc">Power layer</span></a>. The <a class="reference internal" href="core.html"><span class="doc">core kernel tutorial</span></a> covers the same loop in reference form, and the <a class="reference internal" href="../api/core.html"><span class="doc">Core kernel</span></a> page lists the classes.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="ch01_quam_in_5_minutes.html" class="btn btn-neutral float-left" title="QuAM in 5 minutes" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="ch03_power.html" class="btn btn-neutral float-right" title="Power layer" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Nitin Jha, Prateek Paudel and Abhishek Parakh.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

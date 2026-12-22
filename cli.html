@@ -1,0 +1,204 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CLI reference &mdash; Quantum Augmented Microgrid (QuAM) Simulator 2.1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=20623aea"></script>
+      <script src="_static/doctools.js?v=9bcbadda"></script>
+      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Deployment configuration reference" href="configuration.html" />
+    <link rel="prev" title="Extending the simulator" href="extending.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            Quantum Augmented Microgrid (QuAM) Simulator
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Research guide</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="overview.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="install.html">Installation and environments</a></li>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="design-principles.html">Design principles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="architecture.html">Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tutorials/index.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="scenarios.html">Scenarios and the Result API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="extending.html">Extending the simulator</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">CLI reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#catalog-and-environment">Catalog and environment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#run-and-analyze">Run and analyze</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#checks-and-measurement">Checks and measurement</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#additional-entry-points">Additional entry points</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#executed-examples">Executed examples</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="configuration.html">Deployment configuration reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="validation.html">Validation and correctness checks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="performance.html">Performance and scaling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hybrid-packet.html">Use case: hybrid HTTP and NER packet</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api/index.html">API reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="citing.html">How to cite</a></li>
+<li class="toctree-l1"><a class="reference internal" href="changelog.html">Changelog</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Quantum Augmented Microgrid (QuAM) Simulator</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">CLI reference</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/cli.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="cli-reference">
+<h1>CLI reference<a class="headerlink" href="#cli-reference" title="Link to this heading"></a></h1>
+<p>The installed console entry point is <code class="docutils literal notranslate"><span class="pre">quam</span></code>. From the source directory,
+<code class="docutils literal notranslate"><span class="pre">python3.11</span> <span class="pre">-m</span> <span class="pre">quam.cli</span></code> calls the same parser and handlers. All subcommands are listed below.</p>
+<section id="catalog-and-environment">
+<h2>Catalog and environment<a class="headerlink" href="#catalog-and-environment" title="Link to this heading"></a></h2>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">info</span></code></dt><dd><p>Print version, interpreter, optional-dependency availability, and backend
+availability. Dependency detection is not a completed simulation.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">list</span> <span class="pre">WHAT</span> <span class="pre">[--json]</span></code></dt><dd><p>Targets: <code class="docutils literal notranslate"><span class="pre">attacks</span></code>, <code class="docutils literal notranslate"><span class="pre">defenses</span></code>, <code class="docutils literal notranslate"><span class="pre">protocols</span></code>, <code class="docutils literal notranslate"><span class="pre">feeders</span></code>,
+and <code class="docutils literal notranslate"><span class="pre">slots</span></code>. Slots enumerate extension anchors. The slots and feeders
+handlers support the JSON flag where applicable.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">describe</span> <span class="pre">NAME</span> <span class="pre">[--json]</span></code></dt><dd><p>Print attack or defense summary, options, defaults, requirements, and citation.</p>
+</dd>
+</dl>
+</section>
+<section id="run-and-analyze">
+<h2>Run and analyze<a class="headerlink" href="#run-and-analyze" title="Link to this heading"></a></h2>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">run</span> <span class="pre">[SCENARIO]</span> <span class="pre">[--set</span> <span class="pre">KEY=VALUE]</span> <span class="pre">[--json</span> <span class="pre">[PATH]]</span> <span class="pre">[--describe]</span> <span class="pre">[--no-validate]</span></code></dt><dd><p>Execute one scenario. <code class="docutils literal notranslate"><span class="pre">--json</span></code> without a path prints the full summary;
+a path writes it. <code class="docutils literal notranslate"><span class="pre">--describe</span></code> prints the scenario before execution.
+<code class="docutils literal notranslate"><span class="pre">--no-validate</span></code> bypasses the facade’s blocking preflight.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">batch</span> <span class="pre">[SCENARIO]</span> <span class="pre">[--set</span> <span class="pre">KEY=VALUE]</span> <span class="pre">[--seeds</span> <span class="pre">SEEDS]</span></code></dt><dd><p>Run a seed set and print metric means and confidence intervals. The default
+seeds are <code class="docutils literal notranslate"><span class="pre">1-8</span></code>; comma-separated lists are also accepted.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">sweep</span> <span class="pre">[SCENARIO]</span> <span class="pre">[--set</span> <span class="pre">KEY=VALUE]</span> <span class="pre">--param</span> <span class="pre">PARAM</span> <span class="pre">--values</span> <span class="pre">VALUES</span> <span class="pre">[--seeds</span> <span class="pre">SEEDS]</span></code></dt><dd><p>Evaluate comma-separated parameter values over seeds, defaulting to <code class="docutils literal notranslate"><span class="pre">1-4</span></code>.
+Values are parsed as JSON where possible, otherwise as strings.</p>
+</dd>
+</dl>
+<p>For these three commands, the optional input is scenario YAML, scenario JSON,
+or <code class="docutils literal notranslate"><span class="pre">-</span></code> for JSON from standard input. Omission selects a baseline.
+These inputs are not deployment YAML. Repeated <code class="docutils literal notranslate"><span class="pre">--set</span></code> flags override top-level
+scenario fields or parameter keys. A dotted path nests within <code class="docutils literal notranslate"><span class="pre">params</span></code>;
+<code class="docutils literal notranslate"><span class="pre">--set</span> <span class="pre">industroyer.mode=iec104</span></code> therefore changes that nested block.</p>
+</section>
+<section id="checks-and-measurement">
+<h2>Checks and measurement<a class="headerlink" href="#checks-and-measurement" title="Link to this heading"></a></h2>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">regression</span></code></dt><dd><p>Execute the integrated regression gate and return its exit status.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">verify</span> <span class="pre">[--quick]</span></code></dt><dd><p>Execute correctness checks and write tables and available figures. Quick
+mode shortens workloads; inspect individual verdicts, not only the exit code.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">bench</span> <span class="pre">[--quick]</span></code></dt><dd><p>Measure runtime, provider step shares, scaling, and step-size sensitivity.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">reproduce</span></code></dt><dd><p>Invoke the predefined multi-seed analysis reproduction runner. It has no
+command-specific options.</p>
+</dd>
+</dl>
+</section>
+<section id="additional-entry-points">
+<h2>Additional entry points<a class="headerlink" href="#additional-entry-points" title="Link to this heading"></a></h2>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">figures</span> <span class="pre">[--out</span> <span class="pre">PATH]</span> <span class="pre">[--only</span> <span class="pre">KEYS]</span> <span class="pre">[--quick]</span> <span class="pre">[--no-figures]</span></code></dt><dd><p>Artifact-generation entry point. Default output is <code class="docutils literal notranslate"><span class="pre">artifacts</span></code>. Its
+experiment content is outside this simulator guide.</p>
+</dd>
+</dl>
+<p>Every subcommand accepts <code class="docutils literal notranslate"><span class="pre">--help</span></code>. The top-level parser also accepts
+<code class="docutils literal notranslate"><span class="pre">--version</span></code>. This covers the command names in <code class="docutils literal notranslate"><span class="pre">quam.cli.build_parser</span></code>.</p>
+</section>
+<section id="executed-examples">
+<h2>Executed examples<a class="headerlink" href="#executed-examples" title="Link to this heading"></a></h2>
+<p>Example commands from the repository root:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">/usr/local/bin/python3.11 -m quam.cli list protocols --json</span>
+<span class="go">/usr/local/bin/python3.11 -m quam.cli describe qds --json</span>
+<span class="go">/usr/local/bin/python3.11 -m quam.cli run --set horizon_s=3 --json</span>
+<span class="go">/usr/local/bin/python3.11 -m quam.cli batch --set horizon_s=3 --seeds 1-3</span>
+<span class="go">/usr/local/bin/python3.11 -m quam.cli sweep --set horizon_s=3 --param quantum_base_qber --values 0.01,0.03 --seeds 1-2</span>
+</pre></div>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="extending.html" class="btn btn-neutral float-left" title="Extending the simulator" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="configuration.html" class="btn btn-neutral float-right" title="Deployment configuration reference" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Nitin Jha, Prateek Paudel and Abhishek Parakh.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

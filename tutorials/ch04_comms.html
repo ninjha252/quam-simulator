@@ -1,0 +1,338 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Comms layer &mdash; Quantum Augmented Microgrid (QuAM) Simulator 2.1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=20623aea"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Quantum layer" href="ch05_quantum.html" />
+    <link rel="prev" title="Power layer" href="ch03_power.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Quantum Augmented Microgrid (QuAM) Simulator
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Research guide</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../overview.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../install.html">Installation and environments</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../quickstart.html">Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../design-principles.html">Design principles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../architecture.html">Architecture</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Tutorials</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="index.html#step-by-step-tutorial">Step-by-step tutorial</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="ch01_quam_in_5_minutes.html">QuAM in 5 minutes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ch02_cosimulation_loop.html">The co-simulation loop</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ch03_power.html">Power layer</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Comms layer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ch05_quantum.html">Quantum layer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ch06_attacks.html">Attacks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ch07_defenses.html">Defenses on one attack</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ch08_extending.html">Extending QuAM</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#layer-reference-tutorials">Layer reference tutorials</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../scenarios.html">Scenarios and the Result API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../extending.html">Extending the simulator</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cli.html">CLI reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../configuration.html">Deployment configuration reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../validation.html">Validation and correctness checks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../performance.html">Performance and scaling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hybrid-packet.html">Use case: hybrid HTTP and NER packet</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/index.html">API reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../citing.html">How to cite</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../changelog.html">Changelog</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Quantum Augmented Microgrid (QuAM) Simulator</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Tutorials</a></li>
+      <li class="breadcrumb-item active">Comms layer</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/tutorials/ch04_comms.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="comms-layer">
+<h1>Comms layer<a class="headerlink" href="#comms-layer" title="Link to this heading"></a></h1>
+<p>Microgrid controllers coordinate by exchanging messages, and those messages travel over a network that can be slow, lossy or flooded. The comms layer models that delivery. In this chapter you will compare its two backends, change a delay-related setting, and flood the network to see what breaks first.</p>
+<figure class="align-default" id="id1">
+<a class="reference internal image-reference" href="../_images/ch04_flood_trace.png"><img alt="Cumulative drops and peak queue delay per tick during a protocol flood" src="../_images/ch04_flood_trace.png" style="width: 80%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Congestion drops, random link loss and peak queue delay at each tick of a flood that starts at t = 2 s. Generated from a real run with <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">docs/tutorials/snippets/make_figures.py</span> <span class="pre">ch04_flood_trace</span></code> (from the repository root).</span><a class="headerlink" href="#id1" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>In this chapter you will:</p>
+<ul class="simple">
+<li><p>Read the delivery counters in <code class="docutils literal notranslate"><span class="pre">comms_stats</span></code>.</p></li>
+<li><p>Switch from the default <code class="docutils literal notranslate"><span class="pre">layered</span></code> backend to the <code class="docutils literal notranslate"><span class="pre">ns3</span></code> backend and see what changes.</p></li>
+<li><p>Change a real delay setting (jitter).</p></li>
+<li><p>Add a <code class="docutils literal notranslate"><span class="pre">protocol_flood</span></code> attack and compare on-time delivery, loss and queueing delay.</p></li>
+<li><p>Resize the queue and watch the delay ceiling move.</p></li>
+</ul>
+<section id="step-1-the-default-backend">
+<h2>Step 1: The default backend<a class="headerlink" href="#step-1-the-default-backend" title="Link to this heading"></a></h2>
+<p>The default <code class="docutils literal notranslate"><span class="pre">layered</span></code> backend routes each message over a network built from the microgrid layout. It adds latency and random loss on each hop. <code class="docutils literal notranslate"><span class="pre">comms_stats</span></code> summarizes what happened to the messages.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">quam</span>
+
+<span class="n">scenario</span> <span class="o">=</span> <span class="n">quam</span><span class="o">.</span><span class="n">Scenario</span><span class="p">(</span><span class="n">seed</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span> <span class="n">horizon_s</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">n_microgrids</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+<span class="n">stats</span> <span class="o">=</span> <span class="n">scenario</span><span class="o">.</span><span class="n">run</span><span class="p">()</span><span class="o">.</span><span class="n">comms_stats</span>
+
+<span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">stats</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">key</span><span class="si">:</span><span class="s2">26s</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">value</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">float</span><span class="p">)</span> <span class="k">else</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">key</span><span class="si">:</span><span class="s2">26s</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">value</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Output:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>delivered_on_time          163
+delivered_late             0
+dropped_loss               2
+inflight                   52
+dropped_congestion         0
+delivered_late_congestion  0
+max_link_rho               0.000
+mean_queue_delay_ms        0.000
+mean_jitter_ms             0.000
+delivered_fraction         0.988
+mean_queue_delay_with_drops_ms 0.000
+</pre></div>
+</div>
+<p>Of the messages that finished their trip, 163 arrived on time, none arrived late, and 2 were lost to random link loss. Another 52 were still in flight when the run ended. The congestion and queue counters are all zero, because this backend has no queues: each tick is computed on its own. <code class="docutils literal notranslate"><span class="pre">delivered_fraction</span></code> is the share of resolved messages that arrived (163 of 165, or 0.988). <code class="docutils literal notranslate"><span class="pre">mean_queue_delay_ms</span></code> averages delivered messages only, and <code class="docutils literal notranslate"><span class="pre">mean_queue_delay_with_drops_ms</span></code> also counts congestion-dropped messages at the queue delay they were priced at when dropped. Step 4 shows why the difference matters.</p>
+</section>
+<section id="step-2-the-ns3-backend">
+<h2>Step 2: The ns3 backend<a class="headerlink" href="#step-2-the-ns3-backend" title="Link to this heading"></a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">ns3</span></code> backend keeps a packet queue on every link, and the backlog carries from one tick to the next. It is an in-process model informed by ns-3 queueing defaults. It is not a live ns-3 simulation and does not talk to an ns-3 process. Because it keeps queues, it can show denial effects that a memoryless model cannot.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">quam</span>
+
+<span class="n">base</span> <span class="o">=</span> <span class="n">quam</span><span class="o">.</span><span class="n">Scenario</span><span class="p">(</span><span class="n">seed</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span> <span class="n">horizon_s</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">n_microgrids</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+
+<span class="k">for</span> <span class="n">backend</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"layered"</span><span class="p">,</span> <span class="s2">"ns3"</span><span class="p">):</span>
+    <span class="n">stats</span> <span class="o">=</span> <span class="n">base</span><span class="o">.</span><span class="n">with_comms</span><span class="p">(</span><span class="n">backend</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">()</span><span class="o">.</span><span class="n">comms_stats</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">backend</span><span class="si">:</span><span class="s2">8s</span><span class="si">}</span><span class="s2"> on_time </span><span class="si">{</span><span class="n">stats</span><span class="p">[</span><span class="s1">'delivered_on_time'</span><span class="p">]</span><span class="si">}</span><span class="s2">  late </span><span class="si">{</span><span class="n">stats</span><span class="p">[</span><span class="s1">'delivered_late'</span><span class="p">]</span><span class="si">}</span><span class="s2">  "</span>
+          <span class="sa">f</span><span class="s2">"loss </span><span class="si">{</span><span class="n">stats</span><span class="p">[</span><span class="s1">'dropped_loss'</span><span class="p">]</span><span class="si">}</span><span class="s2">  queue </span><span class="si">{</span><span class="n">stats</span><span class="p">[</span><span class="s1">'mean_queue_delay_ms'</span><span class="p">]</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> ms  "</span>
+          <span class="sa">f</span><span class="s2">"max rho </span><span class="si">{</span><span class="n">stats</span><span class="p">[</span><span class="s1">'max_link_rho'</span><span class="p">]</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="n">ns3</span> <span class="o">=</span> <span class="n">base</span><span class="o">.</span><span class="n">with_comms</span><span class="p">(</span><span class="s2">"ns3"</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">()</span><span class="o">.</span><span class="n">stats</span><span class="p">(</span><span class="s2">"ns3"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"ns3 backlog now </span><span class="si">{</span><span class="n">ns3</span><span class="p">[</span><span class="s1">'cur_backlog_bytes'</span><span class="p">]</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> B on </span><span class="si">{</span><span class="n">ns3</span><span class="p">[</span><span class="s1">'links_backlogged'</span><span class="p">]</span><span class="si">}</span><span class="s2"> links, "</span>
+      <span class="sa">f</span><span class="s2">"peak queue delay </span><span class="si">{</span><span class="n">ns3</span><span class="p">[</span><span class="s1">'peak_queue_delay_ms'</span><span class="p">]</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> ms"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Output:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>layered  on_time 163  late 0  loss 2  queue 0.00 ms  max rho 0.0000
+ns3      on_time 163  late 0  loss 2  queue 20.82 ms  max rho 0.0422
+ns3 backlog now 11260 B on 11 links, peak queue delay 42.24 ms
+</pre></div>
+</div>
+<p>The delivery counts match the layered backend, since the traffic is light. The difference is in the queue figures. Mean queue delay is 20.82 ms, and the busiest link runs at 4.2 percent utilization (<code class="docutils literal notranslate"><span class="pre">max_link_rho</span></code>). The <code class="docutils literal notranslate"><span class="pre">ns3</span></code> ledger from <code class="docutils literal notranslate"><span class="pre">result.stats(&quot;ns3&quot;)</span></code> adds the backlog: 11260 bytes still queued across 11 links, and a peak queue delay of 42.24 ms on the worst link.</p>
+</section>
+<section id="step-3-change-a-delay-setting">
+<h2>Step 3: Change a delay setting<a class="headerlink" href="#step-3-change-a-delay-setting" title="Link to this heading"></a></h2>
+<p>The base latency and loss of each link come from the network layout and the link type, and this scenario interface has no setting for them. What it can set are the jitter and the queue. Jitter adds random delay on every hop, and <code class="docutils literal notranslate"><span class="pre">scale</span></code> multiplies its size. It is switched on through <code class="docutils literal notranslate"><span class="pre">with_params</span></code>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">quam</span>
+
+<span class="n">base</span> <span class="o">=</span> <span class="n">quam</span><span class="o">.</span><span class="n">Scenario</span><span class="p">(</span><span class="n">seed</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span> <span class="n">horizon_s</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">n_microgrids</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">with_comms</span><span class="p">(</span><span class="s2">"ns3"</span><span class="p">)</span>
+
+<span class="k">for</span> <span class="n">label</span><span class="p">,</span> <span class="n">scenario</span> <span class="ow">in</span> <span class="p">((</span><span class="s2">"no jitter"</span><span class="p">,</span> <span class="n">base</span><span class="p">),</span>
+                        <span class="p">(</span><span class="s2">"jitter x1"</span><span class="p">,</span> <span class="n">base</span><span class="o">.</span><span class="n">with_params</span><span class="p">(</span><span class="n">jitter</span><span class="o">=</span><span class="p">{</span><span class="s2">"enabled"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"scale"</span><span class="p">:</span> <span class="mf">1.0</span><span class="p">})),</span>
+                        <span class="p">(</span><span class="s2">"jitter x5"</span><span class="p">,</span> <span class="n">base</span><span class="o">.</span><span class="n">with_params</span><span class="p">(</span><span class="n">jitter</span><span class="o">=</span><span class="p">{</span><span class="s2">"enabled"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"scale"</span><span class="p">:</span> <span class="mf">5.0</span><span class="p">}))):</span>
+    <span class="n">stats</span> <span class="o">=</span> <span class="n">scenario</span><span class="o">.</span><span class="n">run</span><span class="p">()</span><span class="o">.</span><span class="n">comms_stats</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">label</span><span class="si">:</span><span class="s2">10s</span><span class="si">}</span><span class="s2"> mean jitter </span><span class="si">{</span><span class="n">stats</span><span class="p">[</span><span class="s1">'mean_jitter_ms'</span><span class="p">]</span><span class="si">:</span><span class="s2">6.2f</span><span class="si">}</span><span class="s2"> ms  "</span>
+          <span class="sa">f</span><span class="s2">"on_time </span><span class="si">{</span><span class="n">stats</span><span class="p">[</span><span class="s1">'delivered_on_time'</span><span class="p">]</span><span class="si">}</span><span class="s2">  late </span><span class="si">{</span><span class="n">stats</span><span class="p">[</span><span class="s1">'delivered_late'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Output:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>no jitter  mean jitter   0.00 ms  on_time 163  late 0
+jitter x1  mean jitter   5.58 ms  on_time 163  late 0
+jitter x5  mean jitter  27.89 ms  on_time 163  late 0
+</pre></div>
+</div>
+<p>Mean jitter rises from 0 to 5.58 ms at scale 1, and to 27.89 ms at scale 5. Delivery does not change: in this run no message was pushed past its deadline, so all 163 still count as on time. Jitter only shows up in the delivery counts once it does.</p>
+</section>
+<section id="step-4-flood-the-network">
+<h2>Step 4: Flood the network<a class="headerlink" href="#step-4-flood-the-network" title="Link to this heading"></a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">protocol_flood</span></code> attack sends bursts of large messages over the links that carry the controllers’ coordination traffic. The attack models a botnet on the control backbone. Every pair of microgrid control gateways exchanges 20 large flood messages per tick (256 kB each by default) starting at t = 1 s. We compare the calm run with the flooded one on the <code class="docutils literal notranslate"><span class="pre">ns3</span></code> backend.</p>
+<p><strong>Quiz 1:</strong> under the flood, which moves first, loss or queueing delay? Think about both the random loss counter and the drop counter for congestion. Answer 1 is at the end of the page.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">quam</span>
+
+<span class="n">base</span> <span class="o">=</span> <span class="n">quam</span><span class="o">.</span><span class="n">Scenario</span><span class="p">(</span><span class="n">seed</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span> <span class="n">horizon_s</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">n_microgrids</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">with_comms</span><span class="p">(</span><span class="s2">"ns3"</span><span class="p">)</span>
+<span class="n">flooded</span> <span class="o">=</span> <span class="n">base</span><span class="o">.</span><span class="n">with_attack</span><span class="p">(</span><span class="s2">"protocol_flood"</span><span class="p">,</span> <span class="n">start_s</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">msgs_per_pair</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span>
+
+<span class="k">for</span> <span class="n">label</span><span class="p">,</span> <span class="n">scenario</span> <span class="ow">in</span> <span class="p">((</span><span class="s2">"calm"</span><span class="p">,</span> <span class="n">base</span><span class="p">),</span> <span class="p">(</span><span class="s2">"flood"</span><span class="p">,</span> <span class="n">flooded</span><span class="p">)):</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="n">scenario</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+    <span class="n">stats</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">comms_stats</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">label</span><span class="si">:</span><span class="s2">6s</span><span class="si">}</span><span class="s2"> on_time </span><span class="si">{</span><span class="n">stats</span><span class="p">[</span><span class="s1">'delivered_on_time'</span><span class="p">]</span><span class="si">:</span><span class="s2">4d</span><span class="si">}</span><span class="s2">  late </span><span class="si">{</span><span class="n">stats</span><span class="p">[</span><span class="s1">'delivered_late'</span><span class="p">]</span><span class="si">}</span><span class="s2">  "</span>
+          <span class="sa">f</span><span class="s2">"loss </span><span class="si">{</span><span class="n">stats</span><span class="p">[</span><span class="s1">'dropped_loss'</span><span class="p">]</span><span class="si">}</span><span class="s2">  congestion drops </span><span class="si">{</span><span class="n">stats</span><span class="p">[</span><span class="s1">'dropped_congestion'</span><span class="p">]</span><span class="si">:</span><span class="s2">4d</span><span class="si">}</span><span class="s2">  "</span>
+          <span class="sa">f</span><span class="s2">"mean queue </span><span class="si">{</span><span class="n">stats</span><span class="p">[</span><span class="s1">'mean_queue_delay_ms'</span><span class="p">]</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> ms  "</span>
+          <span class="sa">f</span><span class="s2">"peak queue </span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">stats</span><span class="p">(</span><span class="s1">'ns3'</span><span class="p">)[</span><span class="s1">'peak_queue_delay_ms'</span><span class="p">]</span><span class="si">:</span><span class="s2">7.2f</span><span class="si">}</span><span class="s2"> ms"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"       delivered fraction </span><span class="si">{</span><span class="n">stats</span><span class="p">[</span><span class="s1">'delivered_fraction'</span><span class="p">]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">  "</span>
+          <span class="sa">f</span><span class="s2">"mean queue with drops </span><span class="si">{</span><span class="n">stats</span><span class="p">[</span><span class="s1">'mean_queue_delay_with_drops_ms'</span><span class="p">]</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> ms"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Output:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>calm   on_time  163  late 0  loss 2  congestion drops    0  mean queue 20.82 ms  peak queue   42.24 ms
+       delivered fraction 0.988  mean queue with drops 20.82 ms
+flood  on_time   70  late 0  loss 4  congestion drops  372  mean queue 9.38 ms  peak queue 1200.00 ms
+       delivered fraction 0.157  mean queue with drops 1228.63 ms
+</pre></div>
+</div>
+<p>On-time deliveries fall from 163 to 70, and 372 messages are dropped because queues were full. No message arrives late in this run. The excess messages are dropped instead. Random loss moves from 2 to 4, which is small next to the congestion drops. The mean queue delay actually falls from 20.82 ms to 9.38 ms. <code class="docutils literal notranslate"><span class="pre">mean_queue_delay_ms</span></code> is taken only over messages that were delivered, so messages dropped at a full queue never enter it. Two other keys in <code class="docutils literal notranslate"><span class="pre">comms_stats</span></code> show the flood: <code class="docutils literal notranslate"><span class="pre">delivered_fraction</span></code>, the share of resolved messages that arrived, falls from 0.988 to 0.157, and <code class="docutils literal notranslate"><span class="pre">mean_queue_delay_with_drops_ms</span></code> also counts each congestion-dropped message at the queue delay it was priced at when it was dropped, and rises from 20.82 ms to 1228.63 ms. The peak queue delay in the <code class="docutils literal notranslate"><span class="pre">ns3</span></code> ledger jumps from 42.24 ms to 1200 ms.</p>
+</section>
+<section id="step-5-see-it-tick-by-tick">
+<h2>Step 5: See it tick by tick<a class="headerlink" href="#step-5-see-it-tick-by-tick" title="Link to this heading"></a></h2>
+<p>Totals hide the order of events. This script adds a provider after <code class="docutils literal notranslate"><span class="pre">comms</span></code> that records the counters at each tick. The flood now starts at t = 2 s.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">quam</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">quam.core.interfaces</span><span class="w"> </span><span class="kn">import</span> <span class="n">Provider</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">quam.core.loop_keys</span><span class="w"> </span><span class="kn">import</span> <span class="n">COMMS_STATS</span><span class="p">,</span> <span class="n">NS3_STATS</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">CommsTrace</span><span class="p">(</span><span class="n">Provider</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Record cumulative comms counters after each tick's comms step."""</span>
+    <span class="n">name</span> <span class="o">=</span> <span class="s2">"comms_trace"</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">setup</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">scenario</span><span class="p">,</span> <span class="n">rng</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">rows</span> <span class="o">=</span> <span class="p">[]</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">step</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">world</span><span class="p">):</span>
+        <span class="n">stats</span> <span class="o">=</span> <span class="n">world</span><span class="o">.</span><span class="n">extra</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">COMMS_STATS</span><span class="p">,</span> <span class="p">{})</span>
+        <span class="n">ns3</span> <span class="o">=</span> <span class="n">world</span><span class="o">.</span><span class="n">extra</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">NS3_STATS</span><span class="p">,</span> <span class="p">{})</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">world</span><span class="o">.</span><span class="n">clock</span><span class="o">.</span><span class="n">t_s</span><span class="p">,</span> <span class="n">stats</span><span class="p">[</span><span class="s2">"dropped_loss"</span><span class="p">],</span> <span class="n">stats</span><span class="p">[</span><span class="s2">"dropped_congestion"</span><span class="p">],</span>
+                          <span class="n">ns3</span><span class="p">[</span><span class="s2">"peak_queue_delay_ms"</span><span class="p">]))</span>
+
+
+<span class="n">trace</span> <span class="o">=</span> <span class="n">CommsTrace</span><span class="p">()</span>
+<span class="p">(</span><span class="n">quam</span><span class="o">.</span><span class="n">Scenario</span><span class="p">(</span><span class="n">seed</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span> <span class="n">horizon_s</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">n_microgrids</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">with_comms</span><span class="p">(</span><span class="s2">"ns3"</span><span class="p">)</span>
+ <span class="o">.</span><span class="n">with_attack</span><span class="p">(</span><span class="s2">"protocol_flood"</span><span class="p">,</span> <span class="n">start_s</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">msgs_per_pair</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span>
+ <span class="o">.</span><span class="n">with_provider</span><span class="p">(</span><span class="n">trace</span><span class="p">,</span> <span class="n">after</span><span class="o">=</span><span class="s2">"comms"</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">())</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"t_s  loss  congestion_drops  peak_queue_delay_ms"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">t_s</span><span class="p">,</span> <span class="n">loss</span><span class="p">,</span> <span class="n">congestion</span><span class="p">,</span> <span class="n">peak</span> <span class="ow">in</span> <span class="n">trace</span><span class="o">.</span><span class="n">rows</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">t_s</span><span class="si">:</span><span class="s2">3.0f</span><span class="si">}</span><span class="s2">  </span><span class="si">{</span><span class="n">loss</span><span class="si">:</span><span class="s2">4d</span><span class="si">}</span><span class="s2">  </span><span class="si">{</span><span class="n">congestion</span><span class="si">:</span><span class="s2">16d</span><span class="si">}</span><span class="s2">  </span><span class="si">{</span><span class="n">peak</span><span class="si">:</span><span class="s2">19.1f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Output:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>t_s  loss  congestion_drops  peak_queue_delay_ms
+  0     0                 0                  0.2
+  1     1                 0                 26.4
+  2     2                 0                 26.4
+  3     2                94               1200.0
+  4     4               187               1200.0
+  5     4               290               1200.0
+</pre></div>
+</div>
+<p>Through t = 2 s the numbers are the calm baseline: peak delay 26.4 ms and no congestion drops. The attack provider runs after <code class="docutils literal notranslate"><span class="pre">comms</span></code> in the chain, so the messages it injects at t = 2 s only reach the queues in the next tick. At t = 3 s the peak queue delay jumps to 1200 ms and the first 94 congestion drops (messages) appear in the same tick. The delay then stays at 1200 ms and the drops keep growing, while random loss rises only from 2 to 4 over the whole flood.</p>
+</section>
+<section id="step-6-resize-the-queue">
+<h2>Step 6: Resize the queue<a class="headerlink" href="#step-6-resize-the-queue" title="Link to this heading"></a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">ns3</span></code> backend has a drop-tail buffer of 100 packets per link by default. <code class="docutils literal notranslate"><span class="pre">buffer_packets</span></code> changes its size. A smaller buffer cannot hold as many packets, so a packet never waits as long.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">quam</span>
+
+<span class="n">flooded</span> <span class="o">=</span> <span class="p">(</span><span class="n">quam</span><span class="o">.</span><span class="n">Scenario</span><span class="p">(</span><span class="n">seed</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span> <span class="n">horizon_s</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">n_microgrids</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">with_comms</span><span class="p">(</span><span class="s2">"ns3"</span><span class="p">)</span>
+           <span class="o">.</span><span class="n">with_attack</span><span class="p">(</span><span class="s2">"protocol_flood"</span><span class="p">,</span> <span class="n">start_s</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">msgs_per_pair</span><span class="o">=</span><span class="mi">20</span><span class="p">))</span>
+
+<span class="k">for</span> <span class="n">packets</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">10</span><span class="p">):</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="n">flooded</span><span class="o">.</span><span class="n">with_params</span><span class="p">(</span><span class="n">ns3</span><span class="o">=</span><span class="p">{</span><span class="s2">"buffer_packets"</span><span class="p">:</span> <span class="n">packets</span><span class="p">})</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+    <span class="n">ns3</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">stats</span><span class="p">(</span><span class="s2">"ns3"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"buffer </span><span class="si">{</span><span class="n">packets</span><span class="si">:</span><span class="s2">3d</span><span class="si">}</span><span class="s2"> packets (</span><span class="si">{</span><span class="n">ns3</span><span class="p">[</span><span class="s1">'buffer_bytes'</span><span class="p">]</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> B): "</span>
+          <span class="sa">f</span><span class="s2">"peak queue delay </span><span class="si">{</span><span class="n">ns3</span><span class="p">[</span><span class="s1">'peak_queue_delay_ms'</span><span class="p">]</span><span class="si">:</span><span class="s2">7.1f</span><span class="si">}</span><span class="s2"> ms, "</span>
+          <span class="sa">f</span><span class="s2">"congestion drops </span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">comms_stats</span><span class="p">[</span><span class="s1">'dropped_congestion'</span><span class="p">]</span><span class="si">}</span><span class="s2">, "</span>
+          <span class="sa">f</span><span class="s2">"on_time </span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">comms_stats</span><span class="p">[</span><span class="s1">'delivered_on_time'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Output:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>buffer 100 packets (150000 B): peak queue delay  1200.0 ms, congestion drops 372, on_time 70
+buffer  10 packets (15000 B): peak queue delay   120.0 ms, congestion drops 374, on_time 70
+</pre></div>
+</div>
+<p>Shrinking the buffer from 100 to 10 packets cuts the peak queue delay from 1200 ms to 120 ms, and the congestion drops barely change (372 against 374). Under a flood this heavy, a short queue costs almost nothing in deliveries and keeps delay low. A deep queue only lets the delay grow until the buffer is full.</p>
+</section>
+<section id="answers">
+<h2>Answers<a class="headerlink" href="#answers" title="Link to this heading"></a></h2>
+<p><strong>Answer 1.</strong> Queueing delay and congestion loss move together, and random loss barely moves. The tick-by-tick run in Step 5 shows no congestion drops and a peak delay of 26.4 ms at t = 2 s, then 94 congestion drops and a 1200 ms peak delay at t = 3 s. The random link loss counter stays at 2 through that jump. The flood’s loss shows up as congestion drops, which is the <code class="docutils literal notranslate"><span class="pre">dropped_congestion</span></code> counter, not <code class="docutils literal notranslate"><span class="pre">dropped_loss</span></code>. Mean control quality (<code class="docutils literal notranslate"><span class="pre">mean_control_quality</span></code>) also stays flat through the flood, at 0.994 in both runs. It is computed from the network topology, expected latency, link loss and QKD error rate, not from which messages were delivered, so a flood does not move it. Use <code class="docutils literal notranslate"><span class="pre">delivered_fraction</span></code> and the setpoint counters in <code class="docutils literal notranslate"><span class="pre">setpoint_stats</span></code> instead. Do not read <code class="docutils literal notranslate"><span class="pre">mean_queue_delay_ms</span></code> as a flood indicator: it averages delivered messages only and fell, while the peak queue delay in the <code class="docutils literal notranslate"><span class="pre">ns3</span></code> ledger rose from 42.24 to 1200 ms. <code class="docutils literal notranslate"><span class="pre">delivered_fraction</span></code> and <code class="docutils literal notranslate"><span class="pre">mean_queue_delay_with_drops_ms</span></code> do move with the flood.</p>
+</section>
+<section id="where-next">
+<h2>Where next<a class="headerlink" href="#where-next" title="Link to this heading"></a></h2>
+<p>Continue with <a class="reference internal" href="ch05_quantum.html"><span class="doc">Quantum layer</span></a>. The <a class="reference internal" href="comms.html"><span class="doc">comms layer reference</span></a> and the <a class="reference internal" href="../api/comms.html"><span class="doc">Communications</span></a> page describe the providers and the message types.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="ch03_power.html" class="btn btn-neutral float-left" title="Power layer" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="ch05_quantum.html" class="btn btn-neutral float-right" title="Quantum layer" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Nitin Jha, Prateek Paudel and Abhishek Parakh.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

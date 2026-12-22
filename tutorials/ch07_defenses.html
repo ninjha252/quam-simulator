@@ -1,0 +1,375 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Defenses on one attack &mdash; Quantum Augmented Microgrid (QuAM) Simulator 2.1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=20623aea"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Extending QuAM" href="ch08_extending.html" />
+    <link rel="prev" title="Attacks" href="ch06_attacks.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Quantum Augmented Microgrid (QuAM) Simulator
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Research guide</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../overview.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../install.html">Installation and environments</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../quickstart.html">Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../design-principles.html">Design principles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../architecture.html">Architecture</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Tutorials</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="index.html#step-by-step-tutorial">Step-by-step tutorial</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="ch01_quam_in_5_minutes.html">QuAM in 5 minutes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ch02_cosimulation_loop.html">The co-simulation loop</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ch03_power.html">Power layer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ch04_comms.html">Comms layer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ch05_quantum.html">Quantum layer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ch06_attacks.html">Attacks</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">Defenses on one attack</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ch08_extending.html">Extending QuAM</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#layer-reference-tutorials">Layer reference tutorials</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../scenarios.html">Scenarios and the Result API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../extending.html">Extending the simulator</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cli.html">CLI reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../configuration.html">Deployment configuration reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../validation.html">Validation and correctness checks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../performance.html">Performance and scaling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hybrid-packet.html">Use case: hybrid HTTP and NER packet</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/index.html">API reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../citing.html">How to cite</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../changelog.html">Changelog</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Quantum Augmented Microgrid (QuAM) Simulator</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Tutorials</a></li>
+      <li class="breadcrumb-item active">Defenses on one attack</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/tutorials/ch07_defenses.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="defenses-on-one-attack">
+<h1>Defenses on one attack<a class="headerlink" href="#defenses-on-one-attack" title="Link to this heading"></a></h1>
+<p>This chapter takes a single attack and runs it against several defenses, one after another, so the results can be compared directly. The attack is a forged control command. A forger impersonates one microgrid, <code class="docutils literal notranslate"><span class="pre">mg1</span></code>, and tells another, <code class="docutils literal notranslate"><span class="pre">mg2</span></code>, to shed 30 percent of its load. The forger has stolen every long-term key, both classical and post-quantum. That is the case that separates a post-quantum signature from a signature made with fresh quantum-distributed key.</p>
+<figure class="align-default" id="id1">
+<a class="reference internal image-reference" href="../_images/ch07_defense_variants.png"><img alt="Unserved energy and false-allow rate for the four defense variants" src="../_images/ch07_defense_variants.png" style="width: 80%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">EENS and false-allow rate for the four variants in Step 5. Generated from real runs with <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">docs/tutorials/snippets/make_figures.py</span> <span class="pre">ch07_defense_variants</span></code> (from the repository root).</span><a class="headerlink" href="#id1" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>In this chapter you will:</p>
+<ul class="simple">
+<li><p>Run the forgery with no defense and see it succeed.</p></li>
+<li><p>Add the post-quantum signature defense (<code class="docutils literal notranslate"><span class="pre">pqc</span></code>) and see which signature backend ran.</p></li>
+<li><p>Add the quantum digital signature defense (<code class="docutils literal notranslate"><span class="pre">qds</span></code>) and see the forgery rejected.</p></li>
+<li><p>Build the augmented chain explicitly from three defenses.</p></li>
+<li><p>Compare all four variants in one table, including key use.</p></li>
+<li><p>See why QDS does not help against forged commands sent straight to a field relay.</p></li>
+</ul>
+<p>This chapter differs from <code class="docutils literal notranslate"><span class="pre">examples/08_pqc_vs_qkd.py</span></code> in two settings, and both are threat-model choices. First, <code class="docutils literal notranslate"><span class="pre">allowed_sources=[&quot;mg1&quot;]</span></code>: <code class="docutils literal notranslate"><span class="pre">mg1</span></code> is a real controller that legitimately sends commands to <code class="docutils literal notranslate"><span class="pre">mg2</span></code>, so a correctly configured access list has to allow it, and the forger impersonates an allowed source. Second, <code class="docutils literal notranslate"><span class="pre">forced_shed_frac=0.3</span></code>: the forger keeps the command inside normal operating bounds, so it looks like routine dispatch. A blunter forged command, which is the default in <code class="docutils literal notranslate"><span class="pre">examples/08</span></code>, is caught by the classical <code class="docutils literal notranslate"><span class="pre">sl4</span></code> controls alone, so against that attacker classical controls are enough. Run <code class="docutils literal notranslate"><span class="pre">examples/08</span></code> to see that case. Only one forged command is sent, so every rate below is out of a single command. The power layer is the pandapower solver, which the quantum measurement defense needs, so most steps are skipped when pandapower is not installed.</p>
+<section id="step-1-undefended">
+<h2>Step 1: Undefended<a class="headerlink" href="#step-1-undefended" title="Link to this heading"></a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># requires: pandapower</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">quam</span>
+
+<span class="c1"># One forged command: mg1 is impersonated and orders mg2 to shed 30% of its load.</span>
+<span class="c1"># The forger holds every long-term key (classical and post-quantum).</span>
+<span class="n">attack</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">controller</span><span class="o">=</span><span class="s2">"mg1"</span><span class="p">,</span> <span class="n">victim</span><span class="o">=</span><span class="s2">"mg2"</span><span class="p">,</span> <span class="n">start_s</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">rate_per_s</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+              <span class="n">key_compromise</span><span class="o">=</span><span class="s2">"all_long_term"</span><span class="p">,</span> <span class="n">forced_shed_frac</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
+
+<span class="n">base</span> <span class="o">=</span> <span class="p">(</span><span class="n">quam</span><span class="o">.</span><span class="n">Scenario</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"forgery"</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span> <span class="n">horizon_s</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">n_microgrids</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+        <span class="o">.</span><span class="n">with_power</span><span class="p">(</span><span class="s2">"solver"</span><span class="p">)</span>
+        <span class="o">.</span><span class="n">with_attack</span><span class="p">(</span><span class="s2">"spoof"</span><span class="p">,</span> <span class="o">**</span><span class="n">attack</span><span class="p">))</span>
+
+<span class="n">result</span> <span class="o">=</span> <span class="n">base</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+<span class="n">kpis</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">defense_kpis</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"forged commands sent      </span><span class="si">{</span><span class="n">kpis</span><span class="p">[</span><span class="s1">'n_attack_action_msgs'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"forged commands admitted  </span><span class="si">{</span><span class="n">kpis</span><span class="p">[</span><span class="s1">'attack_allowed_count'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"false_allow_rate          </span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">false_allow_rate</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"EENS                      </span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">eens_kwh</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2"> kWh"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Output:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>forged commands sent      1
+forged commands admitted  1
+false_allow_rate          1.00
+EENS                      0.0559 kWh
+</pre></div>
+</div>
+<p>The one forged command is admitted, so the false-allow rate is 1.00 and the victim loses 0.0559 kWh. We use this as the reference for the other steps.</p>
+</section>
+<section id="step-2-post-quantum-signatures">
+<h2>Step 2: Post-quantum signatures<a class="headerlink" href="#step-2-post-quantum-signatures" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">with_defense(&quot;pqc&quot;)</span></code> adds ML-DSA signatures on commands and an ML-KEM key exchange. The result records which signature implementation ran in <code class="docutils literal notranslate"><span class="pre">defense_kpis[&quot;pqc_sig_backend&quot;]</span></code>. It is <code class="docutils literal notranslate"><span class="pre">ml_dsa_65</span></code> when the optional <code class="docutils literal notranslate"><span class="pre">dilithium_py</span></code> package is installed, which is the real ML-DSA algorithm. Without it, a keyed stand-in is used instead, and the field says so. This snippet is skipped when the package is missing.</p>
+<p><strong>Quiz 1:</strong> the forger holds every long-term key. Does the post-quantum signature stop the forged command? Answer 1 is at the end of the page.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># requires: pandapower, mldsa</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">quam</span>
+
+<span class="n">base</span> <span class="o">=</span> <span class="p">(</span><span class="n">quam</span><span class="o">.</span><span class="n">Scenario</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"forgery"</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span> <span class="n">horizon_s</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">n_microgrids</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+        <span class="o">.</span><span class="n">with_power</span><span class="p">(</span><span class="s2">"solver"</span><span class="p">)</span>
+        <span class="o">.</span><span class="n">with_attack</span><span class="p">(</span><span class="s2">"spoof"</span><span class="p">,</span> <span class="n">controller</span><span class="o">=</span><span class="s2">"mg1"</span><span class="p">,</span> <span class="n">victim</span><span class="o">=</span><span class="s2">"mg2"</span><span class="p">,</span> <span class="n">start_s</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">rate_per_s</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+                     <span class="n">key_compromise</span><span class="o">=</span><span class="s2">"all_long_term"</span><span class="p">,</span> <span class="n">forced_shed_frac</span><span class="o">=</span><span class="mf">0.3</span><span class="p">))</span>
+
+<span class="n">result</span> <span class="o">=</span> <span class="n">base</span><span class="o">.</span><span class="n">with_defense</span><span class="p">(</span><span class="s2">"pqc"</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+<span class="n">kpis</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">defense_kpis</span>
+<span class="n">pqc</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">stats</span><span class="p">(</span><span class="s2">"pqc"</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"false_allow_rate       </span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">false_allow_rate</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"EENS                   </span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">eens_kwh</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2"> kWh"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"signature backend      </span><span class="si">{</span><span class="n">kpis</span><span class="p">[</span><span class="s1">'pqc_sig_backend'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"signatures made        </span><span class="si">{</span><span class="n">kpis</span><span class="p">[</span><span class="s1">'pqc_sig_signed'</span><span class="p">]</span><span class="si">}</span><span class="s2">  (</span><span class="si">{</span><span class="n">kpis</span><span class="p">[</span><span class="s1">'pqc_sig_bytes_total'</span><span class="p">]</span><span class="si">}</span><span class="s2"> bytes)"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"key exchange           </span><span class="si">{</span><span class="n">pqc</span><span class="p">[</span><span class="s1">'kex_scheme'</span><span class="p">]</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">pqc</span><span class="p">[</span><span class="s1">'total_established_secret_bits'</span><span class="p">]</span><span class="si">}</span><span class="s2"> secret bits established"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Output:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>false_allow_rate       1.00
+EENS                   0.0559 kWh
+signature backend      ml_dsa_65
+signatures made        1  (3309 bytes)
+key exchange           ML-KEM-768, 4096 secret bits established
+</pre></div>
+</div>
+<p>The backend that ran here is <code class="docutils literal notranslate"><span class="pre">ml_dsa_65</span></code>, with one 3309-byte signature. The false-allow rate is still 1.00. The signature is valid, because it was made with a stolen long-term key.</p>
+</section>
+<section id="step-3-quantum-digital-signatures">
+<h2>Step 3: Quantum digital signatures<a class="headerlink" href="#step-3-quantum-digital-signatures" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">with_defense(&quot;qds&quot;)</span></code> signs a command with fresh key from QKD links instead of a long-term key, so stealing the long-term keys does not help the forger.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># requires: pandapower</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">quam</span>
+
+<span class="n">base</span> <span class="o">=</span> <span class="p">(</span><span class="n">quam</span><span class="o">.</span><span class="n">Scenario</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"forgery"</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span> <span class="n">horizon_s</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">n_microgrids</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+        <span class="o">.</span><span class="n">with_power</span><span class="p">(</span><span class="s2">"solver"</span><span class="p">)</span>
+        <span class="o">.</span><span class="n">with_attack</span><span class="p">(</span><span class="s2">"spoof"</span><span class="p">,</span> <span class="n">controller</span><span class="o">=</span><span class="s2">"mg1"</span><span class="p">,</span> <span class="n">victim</span><span class="o">=</span><span class="s2">"mg2"</span><span class="p">,</span> <span class="n">start_s</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">rate_per_s</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+                     <span class="n">key_compromise</span><span class="o">=</span><span class="s2">"all_long_term"</span><span class="p">,</span> <span class="n">forced_shed_frac</span><span class="o">=</span><span class="mf">0.3</span><span class="p">))</span>
+
+<span class="n">result</span> <span class="o">=</span> <span class="n">base</span><span class="o">.</span><span class="n">with_defense</span><span class="p">(</span><span class="s2">"qds"</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+<span class="n">kpis</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">defense_kpis</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"forged commands admitted  </span><span class="si">{</span><span class="n">kpis</span><span class="p">[</span><span class="s1">'attack_allowed_count'</span><span class="p">]</span><span class="si">}</span><span class="s2"> of </span><span class="si">{</span><span class="n">kpis</span><span class="p">[</span><span class="s1">'n_attack_action_msgs'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"false_allow_rate          </span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">false_allow_rate</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"EENS                      </span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">eens_kwh</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2"> kWh"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Output:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>forged commands admitted  0 of 1
+false_allow_rate          0.00
+EENS                      0.0009 kWh
+</pre></div>
+</div>
+<p>The command is rejected, the false-allow rate falls to 0.00, and EENS drops to 0.0009 kWh.</p>
+</section>
+<section id="step-4-the-augmented-chain">
+<h2>Step 4: The augmented chain<a class="headerlink" href="#step-4-the-augmented-chain" title="Link to this heading"></a></h2>
+<p>There is no single defense called augmented. The combination is written out as a chain: <code class="docutils literal notranslate"><span class="pre">sl4</span></code> first, then <code class="docutils literal notranslate"><span class="pre">qds</span></code>, then <code class="docutils literal notranslate"><span class="pre">qma</span></code>. <code class="docutils literal notranslate"><span class="pre">sl4</span></code> stands for the classical controls at IEC 62443 security level 4, and <code class="docutils literal notranslate"><span class="pre">qma</span></code> authenticates measurements with quantum key.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># requires: pandapower</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">quam</span>
+
+<span class="n">base</span> <span class="o">=</span> <span class="p">(</span><span class="n">quam</span><span class="o">.</span><span class="n">Scenario</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"forgery"</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span> <span class="n">horizon_s</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">n_microgrids</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+        <span class="o">.</span><span class="n">with_power</span><span class="p">(</span><span class="s2">"solver"</span><span class="p">)</span>
+        <span class="o">.</span><span class="n">with_attack</span><span class="p">(</span><span class="s2">"spoof"</span><span class="p">,</span> <span class="n">controller</span><span class="o">=</span><span class="s2">"mg1"</span><span class="p">,</span> <span class="n">victim</span><span class="o">=</span><span class="s2">"mg2"</span><span class="p">,</span> <span class="n">start_s</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">rate_per_s</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+                     <span class="n">key_compromise</span><span class="o">=</span><span class="s2">"all_long_term"</span><span class="p">,</span> <span class="n">forced_shed_frac</span><span class="o">=</span><span class="mf">0.3</span><span class="p">))</span>
+
+<span class="c1"># Classical controls first. The forger impersonates mg1, so mg1 is a permitted source.</span>
+<span class="n">classical</span> <span class="o">=</span> <span class="n">base</span><span class="o">.</span><span class="n">with_defense</span><span class="p">(</span><span class="s2">"sl4"</span><span class="p">,</span> <span class="n">allowed_sources</span><span class="o">=</span><span class="p">[</span><span class="s2">"mg1"</span><span class="p">])</span>
+<span class="c1"># Then the quantum primitives: QDS signs commands with QKD key, QMA does the same for measurements.</span>
+<span class="n">augmented</span> <span class="o">=</span> <span class="n">classical</span><span class="o">.</span><span class="n">with_defense</span><span class="p">(</span><span class="s2">"qds"</span><span class="p">)</span><span class="o">.</span><span class="n">with_defense</span><span class="p">(</span><span class="s2">"qma"</span><span class="p">)</span>
+
+<span class="k">for</span> <span class="n">label</span><span class="p">,</span> <span class="n">scenario</span> <span class="ow">in</span> <span class="p">((</span><span class="s2">"sl4 only"</span><span class="p">,</span> <span class="n">classical</span><span class="p">),</span> <span class="p">(</span><span class="s2">"sl4 + qds + qma"</span><span class="p">,</span> <span class="n">augmented</span><span class="p">)):</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="n">scenario</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">label</span><span class="si">:</span><span class="s2">&lt;16</span><span class="si">}</span><span class="s2"> false_allow_rate=</span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">false_allow_rate</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">  EENS=</span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">eens_kwh</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2"> kWh"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Output:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>sl4 only         false_allow_rate=1.00  EENS=0.0559 kWh
+sl4 + qds + qma  false_allow_rate=0.00  EENS=0.0009 kWh
+</pre></div>
+</div>
+<p>With the classical controls alone, the forged command still gets through, because it stays within normal bounds and comes from a permitted source, so it looks like routine dispatch. Adding QDS and QMA to the chain removes the false allow, with the same EENS as QDS alone.</p>
+</section>
+<section id="step-5-comparing-the-four-variants">
+<h2>Step 5: Comparing the four variants<a class="headerlink" href="#step-5-comparing-the-four-variants" title="Link to this heading"></a></h2>
+<p>The table puts the four variants side by side with the key material each one uses. The pqc row counts the secret bits of the ML-KEM sessions. The QDS rows count the key bits drawn for one signed command: two key pools at 384 bits each.</p>
+<p><strong>Quiz 2:</strong> which variants admit the forged command? Is the answer different for the augmented chain? Answer 2 is at the end of the page.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># requires: pandapower</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">quam</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">quam.quantum.primitives.qds_math</span><span class="w"> </span><span class="kn">import</span> <span class="n">QDS_POOLS_PER_SIGNATURE</span><span class="p">,</span> <span class="n">qds_key_bits_required</span>
+
+<span class="n">base</span> <span class="o">=</span> <span class="p">(</span><span class="n">quam</span><span class="o">.</span><span class="n">Scenario</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"forgery"</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span> <span class="n">horizon_s</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">n_microgrids</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+        <span class="o">.</span><span class="n">with_power</span><span class="p">(</span><span class="s2">"solver"</span><span class="p">)</span>
+        <span class="o">.</span><span class="n">with_attack</span><span class="p">(</span><span class="s2">"spoof"</span><span class="p">,</span> <span class="n">controller</span><span class="o">=</span><span class="s2">"mg1"</span><span class="p">,</span> <span class="n">victim</span><span class="o">=</span><span class="s2">"mg2"</span><span class="p">,</span> <span class="n">start_s</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">rate_per_s</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+                     <span class="n">key_compromise</span><span class="o">=</span><span class="s2">"all_long_term"</span><span class="p">,</span> <span class="n">forced_shed_frac</span><span class="o">=</span><span class="mf">0.3</span><span class="p">))</span>
+<span class="n">classical</span> <span class="o">=</span> <span class="n">base</span><span class="o">.</span><span class="n">with_defense</span><span class="p">(</span><span class="s2">"sl4"</span><span class="p">,</span> <span class="n">allowed_sources</span><span class="o">=</span><span class="p">[</span><span class="s2">"mg1"</span><span class="p">])</span>
+
+<span class="n">variants</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"undefended"</span><span class="p">:</span> <span class="n">base</span><span class="p">,</span>
+    <span class="s2">"pqc"</span><span class="p">:</span> <span class="n">base</span><span class="o">.</span><span class="n">with_defense</span><span class="p">(</span><span class="s2">"pqc"</span><span class="p">),</span>
+    <span class="s2">"qds"</span><span class="p">:</span> <span class="n">base</span><span class="o">.</span><span class="n">with_defense</span><span class="p">(</span><span class="s2">"qds"</span><span class="p">),</span>
+    <span class="s2">"augmented"</span><span class="p">:</span> <span class="n">classical</span><span class="o">.</span><span class="n">with_defense</span><span class="p">(</span><span class="s2">"qds"</span><span class="p">)</span><span class="o">.</span><span class="n">with_defense</span><span class="p">(</span><span class="s2">"qma"</span><span class="p">),</span>
+<span class="p">}</span>
+<span class="c1"># One QDS signature draws key bits from two QKD links.</span>
+<span class="n">qds_bits</span> <span class="o">=</span> <span class="n">QDS_POOLS_PER_SIGNATURE</span> <span class="o">*</span> <span class="n">qds_key_bits_required</span><span class="p">(</span><span class="mi">128</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="s1">'variant'</span><span class="si">:</span><span class="s2">&lt;11</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">'EENS kWh'</span><span class="si">:</span><span class="s2">&gt;9</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="s1">'false_allow'</span><span class="si">:</span><span class="s2">&gt;12</span><span class="si">}</span><span class="s2">  key bits"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">label</span><span class="p">,</span> <span class="n">scenario</span> <span class="ow">in</span> <span class="n">variants</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="n">scenario</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">label</span> <span class="o">==</span> <span class="s2">"pqc"</span><span class="p">:</span>
+        <span class="n">key</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">stats</span><span class="p">(</span><span class="s1">'pqc'</span><span class="p">)[</span><span class="s1">'total_established_secret_bits'</span><span class="p">]</span><span class="si">}</span><span class="s2"> (ML-KEM sessions)"</span>
+    <span class="k">elif</span> <span class="n">label</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"qds"</span><span class="p">,</span> <span class="s2">"augmented"</span><span class="p">):</span>
+        <span class="n">key</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">qds_bits</span><span class="si">}</span><span class="s2"> per signed command"</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">key</span> <span class="o">=</span> <span class="s2">"none"</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">label</span><span class="si">:</span><span class="s2">&lt;11</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">eens_kwh</span><span class="si">:</span><span class="s2">9.4f</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">false_allow_rate</span><span class="si">:</span><span class="s2">12.2f</span><span class="si">}</span><span class="s2">  </span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Output:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>variant      EENS kWh  false_allow  key bits
+undefended     0.0559         1.00  none
+pqc            0.0559         1.00  4096 (ML-KEM sessions)
+qds            0.0009         0.00  768 per signed command
+augmented      0.0009         0.00  768 per signed command
+</pre></div>
+</div>
+<p>Undefended and <code class="docutils literal notranslate"><span class="pre">pqc</span></code> give the same EENS and the same false-allow rate. <code class="docutils literal notranslate"><span class="pre">qds</span></code> and <code class="docutils literal notranslate"><span class="pre">augmented</span></code> both reject the command. In this scenario, the extra <code class="docutils literal notranslate"><span class="pre">sl4</span></code> and <code class="docutils literal notranslate"><span class="pre">qma</span></code> controls add nothing over QDS alone.</p>
+</section>
+<section id="step-6-where-qds-does-not-reach">
+<h2>Step 6: Where QDS does not reach<a class="headerlink" href="#step-6-where-qds-does-not-reach" title="Link to this heading"></a></h2>
+<p>QDS only protects a command where the verifier is reached by QKD links. The Industroyer2 attack from chapter 6 sends IEC-104 commands straight to substation relays, and those relays have no QKD link. The script gives the attacker every long-term key, as before, and then tries five defense settings.</p>
+<p><strong>Quiz 3:</strong> will any of the five settings reject an Industroyer2 command? Answer 3 is at the end of the page.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">quam</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">quam.threats</span><span class="w"> </span><span class="kn">import</span> <span class="n">industroyer2</span>
+
+<span class="c1"># Industroyer2 forges IEC-104 commands straight to substation relays (RTUs).</span>
+<span class="n">base</span> <span class="o">=</span> <span class="p">(</span><span class="n">quam</span><span class="o">.</span><span class="n">Scenario</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"relays"</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span> <span class="n">horizon_s</span><span class="o">=</span><span class="mi">60</span><span class="p">,</span> <span class="n">n_microgrids</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+        <span class="o">.</span><span class="n">with_comms</span><span class="p">(</span><span class="s2">"ns3"</span><span class="p">)</span>
+        <span class="o">.</span><span class="n">with_dynamics</span><span class="p">(</span><span class="n">disturbances</span><span class="o">=</span><span class="p">[{</span><span class="s2">"t_s"</span><span class="p">:</span> <span class="mf">5.0</span><span class="p">,</span> <span class="s2">"type"</span><span class="p">:</span> <span class="s2">"island"</span><span class="p">}])</span>
+        <span class="o">.</span><span class="n">with_attack</span><span class="p">(</span><span class="s2">"industroyer2"</span><span class="p">,</span> <span class="n">start_s</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">end_s</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span> <span class="n">gen_loss_frac</span><span class="o">=</span><span class="mf">0.6</span><span class="p">))</span>
+<span class="n">base</span> <span class="o">=</span> <span class="n">base</span><span class="o">.</span><span class="n">with_params</span><span class="p">(</span><span class="n">industroyer2</span><span class="o">=</span><span class="p">{</span><span class="o">**</span><span class="n">base</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">"industroyer2"</span><span class="p">],</span>
+                                      <span class="s2">"key_compromise"</span><span class="p">:</span> <span class="s2">"all_long_term"</span><span class="p">})</span>
+
+<span class="n">variants</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"undefended"</span><span class="p">:</span> <span class="n">base</span><span class="p">,</span>
+    <span class="s2">"sl4"</span><span class="p">:</span> <span class="n">base</span><span class="o">.</span><span class="n">with_defense</span><span class="p">(</span><span class="s2">"sl4"</span><span class="p">),</span>
+    <span class="s2">"pqc"</span><span class="p">:</span> <span class="n">base</span><span class="o">.</span><span class="n">with_defense</span><span class="p">(</span><span class="s2">"pqc"</span><span class="p">),</span>
+    <span class="s2">"qds"</span><span class="p">:</span> <span class="n">base</span><span class="o">.</span><span class="n">with_defense</span><span class="p">(</span><span class="s2">"qds"</span><span class="p">),</span>
+    <span class="s2">"sl4 + qds"</span><span class="p">:</span> <span class="n">base</span><span class="o">.</span><span class="n">with_defense</span><span class="p">(</span><span class="s2">"sl4"</span><span class="p">)</span><span class="o">.</span><span class="n">with_defense</span><span class="p">(</span><span class="s2">"qds"</span><span class="p">),</span>
+<span class="p">}</span>
+<span class="k">for</span> <span class="n">label</span><span class="p">,</span> <span class="n">scenario</span> <span class="ow">in</span> <span class="n">variants</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="n">provider</span><span class="p">,</span> <span class="n">anchor</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">industroyer2</span><span class="o">.</span><span class="n">extension</span><span class="p">()</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="n">scenario</span><span class="o">.</span><span class="n">with_provider</span><span class="p">(</span><span class="n">provider</span><span class="p">,</span> <span class="n">after</span><span class="o">=</span><span class="n">anchor</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+    <span class="n">stats</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">threat_stats</span><span class="p">[</span><span class="s2">"industroyer2"</span><span class="p">]</span>
+    <span class="n">authenticated</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">stats</span><span class="p">[</span><span class="s2">"auth_by_rtu"</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">())</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">label</span><span class="si">:</span><span class="s2">&lt;11</span><span class="si">}</span><span class="s2"> EENS=</span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">eens_kwh</span><span class="si">:</span><span class="s2">7.3f</span><span class="si">}</span><span class="s2"> kWh  commands rejected "</span>
+          <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">stats</span><span class="p">[</span><span class="s1">'commands_rejected'</span><span class="p">]</span><span class="si">}</span><span class="s2"> of </span><span class="si">{</span><span class="n">stats</span><span class="p">[</span><span class="s1">'commands_sent'</span><span class="p">]</span><span class="si">}</span><span class="s2">  "</span>
+          <span class="sa">f</span><span class="s2">"relays with authenticated commands </span><span class="si">{</span><span class="n">authenticated</span><span class="si">}</span><span class="s2"> of </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">stats</span><span class="p">[</span><span class="s1">'auth_by_rtu'</span><span class="p">])</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Output:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>undefended  EENS=  5.368 kWh  commands rejected 0 of 5  relays with authenticated commands 0 of 2
+sl4         EENS=  5.368 kWh  commands rejected 0 of 5  relays with authenticated commands 0 of 2
+pqc         EENS=  5.368 kWh  commands rejected 0 of 5  relays with authenticated commands 0 of 2
+qds         EENS=  5.368 kWh  commands rejected 0 of 5  relays with authenticated commands 0 of 2
+sl4 + qds   EENS=  5.368 kWh  commands rejected 0 of 5  relays with authenticated commands 0 of 2
+</pre></div>
+</div>
+<p>All five rows are the same: no command is rejected, and EENS is 5.368 kWh. No relay receives an authenticated command in any row. None of these settings authenticates commands at the relays. QDS in particular cannot, because a defense that signs commands with key from QKD links cannot cover a field device that is not on one.</p>
+</section>
+<section id="answers">
+<h2>Answers<a class="headerlink" href="#answers" title="Link to this heading"></a></h2>
+<p><strong>Answer 1.</strong> No. The false-allow rate stays at 1.00. The signature is a valid ML-DSA signature made with a stolen key, so verifying it proves nothing about who sent it.</p>
+<p><strong>Answer 2.</strong> Undefended and <code class="docutils literal notranslate"><span class="pre">pqc</span></code> admit it. <code class="docutils literal notranslate"><span class="pre">qds</span></code> and <code class="docutils literal notranslate"><span class="pre">augmented</span></code> reject it, so the answer is the same for the augmented chain.</p>
+<p><strong>Answer 3.</strong> No. All five settings leave <code class="docutils literal notranslate"><span class="pre">commands</span> <span class="pre">rejected</span> <span class="pre">0</span> <span class="pre">of</span> <span class="pre">5</span></code>.</p>
+</section>
+<section id="where-next">
+<h2>Where next<a class="headerlink" href="#where-next" title="Link to this heading"></a></h2>
+<p>Continue with <a class="reference internal" href="ch08_extending.html"><span class="doc">Extending QuAM</span></a>. The <a class="reference internal" href="../api/defenses.html"><span class="doc">Defense gates</span></a> page lists the registered defenses and their options.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="ch06_attacks.html" class="btn btn-neutral float-left" title="Attacks" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="ch08_extending.html" class="btn btn-neutral float-right" title="Extending QuAM" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Nitin Jha, Prateek Paudel and Abhishek Parakh.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

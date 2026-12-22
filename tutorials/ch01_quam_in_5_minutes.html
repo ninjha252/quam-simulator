@@ -1,0 +1,252 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuAM in 5 minutes &mdash; Quantum Augmented Microgrid (QuAM) Simulator 2.1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=20623aea"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="The co-simulation loop" href="ch02_cosimulation_loop.html" />
+    <link rel="prev" title="Tutorials" href="index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Quantum Augmented Microgrid (QuAM) Simulator
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Research guide</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../overview.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../install.html">Installation and environments</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../quickstart.html">Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../design-principles.html">Design principles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../architecture.html">Architecture</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Tutorials</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="index.html#step-by-step-tutorial">Step-by-step tutorial</a><ul class="current">
+<li class="toctree-l3 current"><a class="current reference internal" href="#">QuAM in 5 minutes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ch02_cosimulation_loop.html">The co-simulation loop</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ch03_power.html">Power layer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ch04_comms.html">Comms layer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ch05_quantum.html">Quantum layer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ch06_attacks.html">Attacks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ch07_defenses.html">Defenses on one attack</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ch08_extending.html">Extending QuAM</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="index.html#layer-reference-tutorials">Layer reference tutorials</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../scenarios.html">Scenarios and the Result API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../extending.html">Extending the simulator</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cli.html">CLI reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../configuration.html">Deployment configuration reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../validation.html">Validation and correctness checks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../performance.html">Performance and scaling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../hybrid-packet.html">Use case: hybrid HTTP and NER packet</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/index.html">API reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../citing.html">How to cite</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../changelog.html">Changelog</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Quantum Augmented Microgrid (QuAM) Simulator</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Tutorials</a></li>
+      <li class="breadcrumb-item active">QuAM in 5 minutes</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/tutorials/ch01_quam_in_5_minutes.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="quam-in-5-minutes">
+<h1>QuAM in 5 minutes<a class="headerlink" href="#quam-in-5-minutes" title="Link to this heading"></a></h1>
+<p>QuAM simulates a small group of microgrids whose controllers talk to each other over a communication network. That network can be protected by quantum key distribution, and it can be attacked. In this chapter you will build one scenario, run it, and read the answer it gives back.</p>
+<p>In this chapter you will:</p>
+<ul class="simple">
+<li><p>Build a <code class="docutils literal notranslate"><span class="pre">quam.Scenario</span></code> and check it for problems.</p></li>
+<li><p>Run it and read the energy results.</p></li>
+<li><p>Tell which simulation backends actually ran.</p></li>
+<li><p>Save a scenario with its seed and confirm that the same seed gives the same result.</p></li>
+</ul>
+<p>Everything here uses the default analytic models. You need no extra packages. Run each script from the the repository root directory, for example <code class="docutils literal notranslate"><span class="pre">PYTHONPATH=.</span> <span class="pre">python3.11</span> <span class="pre">docs/tutorials/snippets/ch01_step1.py</span></code>. The <code class="docutils literal notranslate"><span class="pre">PYTHONPATH=.</span></code> part is not needed if you installed QuAM with <code class="docutils literal notranslate"><span class="pre">pip</span></code> as described in <a class="reference internal" href="../install.html"><span class="doc">Installation and environments</span></a>.</p>
+<section id="step-1-build-a-scenario">
+<h2>Step 1: Build a scenario<a class="headerlink" href="#step-1-build-a-scenario" title="Link to this heading"></a></h2>
+<p>A <code class="docutils literal notranslate"><span class="pre">Scenario</span></code> is a plain description of what to simulate. Nothing runs when you create it. Only the fields you set are stored, and everything else keeps the simulator default. Here we name the scenario, fix the random seed, simulate 5 seconds and use 3 microgrids.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">quam</span>
+
+<span class="n">scenario</span> <span class="o">=</span> <span class="n">quam</span><span class="o">.</span><span class="n">Scenario</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"first"</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span> <span class="n">horizon_s</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">n_microgrids</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">scenario</span><span class="o">.</span><span class="n">to_dict</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"problems found:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">scenario</span><span class="o">.</span><span class="n">validate</span><span class="p">()))</span>
+</pre></div>
+</div>
+<p>Output:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>{'name': 'first', 'seed': 7, 'horizon_s': 5, 'n_microgrids': 3}
+problems found: 0
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">to_dict()</span></code> returns exactly what you set, nothing more. <code class="docutils literal notranslate"><span class="pre">validate()</span></code> returns a list of problems it can find before running. An empty list, shown here as a count of 0, means the model has what it needs. A scenario is immutable, so every <code class="docutils literal notranslate"><span class="pre">with_...</span></code> method you meet later returns a new scenario and leaves the old one unchanged.</p>
+</section>
+<section id="step-2-run-it">
+<h2>Step 2: Run it<a class="headerlink" href="#step-2-run-it" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">run()</span></code> steps the whole simulation and returns a <code class="docutils literal notranslate"><span class="pre">Result</span></code>. Printing a result gives a one-line summary.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">quam</span>
+
+<span class="n">scenario</span> <span class="o">=</span> <span class="n">quam</span><span class="o">.</span><span class="n">Scenario</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"first"</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span> <span class="n">horizon_s</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">n_microgrids</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+<span class="n">result</span> <span class="o">=</span> <span class="n">scenario</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Output:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Result(name='first', eens_kwh=0.0005798, served_kwh=0.5494, backend='analytic')
+</pre></div>
+</div>
+<p>The summary shows the two headline energy numbers. <code class="docutils literal notranslate"><span class="pre">served_kwh</span></code> is the energy delivered to loads over the 5 simulated seconds. <code class="docutils literal notranslate"><span class="pre">eens_kwh</span></code> is the expected energy not served, the energy that loads asked for and did not get. Both are tiny here because 5 seconds is a very short horizon. The default horizon is 600 seconds.</p>
+</section>
+<section id="step-3-read-the-result">
+<h2>Step 3: Read the result<a class="headerlink" href="#step-3-read-the-result" title="Link to this heading"></a></h2>
+<p>A <code class="docutils literal notranslate"><span class="pre">Result</span></code> works like a dictionary and also has named properties for the common metrics. Both routes read the same data.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">quam</span>
+
+<span class="n">result</span> <span class="o">=</span> <span class="n">quam</span><span class="o">.</span><span class="n">Scenario</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"first"</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span> <span class="n">horizon_s</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">n_microgrids</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"eens_kwh       </span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">eens_kwh</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"served_kwh     </span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">served_kwh</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"n_ticks        </span><span class="si">{</span><span class="n">result</span><span class="p">[</span><span class="s1">'n_ticks'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"backend        </span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">backend</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"quantum_backend </span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">quantum_backend</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Output:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>eens_kwh       0.000580
+served_kwh     0.549420
+n_ticks        5
+backend        analytic
+quantum_backend analytic
+</pre></div>
+</div>
+<p>Each line answers a different question:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">eens_kwh</span></code> is the energy not served (about 0.00058 kWh here).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">served_kwh</span></code> is the energy served.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">n_ticks</span></code> counts the simulation steps. A 5-second horizon with a 1-second step gives 5. Chapter 2 explains why.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">backend</span></code> names the power model that really ran, either <code class="docutils literal notranslate"><span class="pre">analytic</span></code> or <code class="docutils literal notranslate"><span class="pre">pandapower</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">quantum_backend</span></code> names the quantum model that really ran, either <code class="docutils literal notranslate"><span class="pre">analytic</span></code> or <code class="docutils literal notranslate"><span class="pre">sequence</span></code>.</p></li>
+</ul>
+<p>The last two report what ran, not what you asked for. Record them next to any number you publish, so a reader knows which model produced it.</p>
+</section>
+<section id="step-4-save-the-scenario-with-its-seed">
+<h2>Step 4: Save the scenario with its seed<a class="headerlink" href="#step-4-save-the-scenario-with-its-seed" title="Link to this heading"></a></h2>
+<p>QuAM draws every random number from the scenario seed. To make a result reproducible, store the scenario’s <code class="docutils literal notranslate"><span class="pre">to_dict()</span></code> with the result. <strong>Quiz:</strong> before you run the next script, predict whether running the same scenario twice gives identical results, and whether changing the seed from 7 to 8 changes the EENS. The answer is at the end of the page (Answer 1).</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">quam</span>
+
+<span class="n">scenario</span> <span class="o">=</span> <span class="n">quam</span><span class="o">.</span><span class="n">Scenario</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"first"</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span> <span class="n">horizon_s</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">n_microgrids</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+<span class="n">first</span> <span class="o">=</span> <span class="n">scenario</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+<span class="n">second</span> <span class="o">=</span> <span class="n">scenario</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+<span class="n">other_seed</span> <span class="o">=</span> <span class="n">scenario</span><span class="o">.</span><span class="n">with_</span><span class="p">(</span><span class="n">seed</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+
+<span class="n">record</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"scenario"</span><span class="p">:</span> <span class="n">scenario</span><span class="o">.</span><span class="n">to_dict</span><span class="p">(),</span> <span class="s2">"eens_kwh"</span><span class="p">:</span> <span class="n">first</span><span class="o">.</span><span class="n">eens_kwh</span><span class="p">}</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">record</span><span class="p">))</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"same seed, same result:"</span><span class="p">,</span> <span class="n">first</span><span class="o">.</span><span class="n">to_dict</span><span class="p">()</span> <span class="o">==</span> <span class="n">second</span><span class="o">.</span><span class="n">to_dict</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"seed 8, same result:   "</span><span class="p">,</span> <span class="n">first</span><span class="o">.</span><span class="n">to_dict</span><span class="p">()</span> <span class="o">==</span> <span class="n">other_seed</span><span class="o">.</span><span class="n">to_dict</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"EENS seed 7: </span><span class="si">{</span><span class="n">first</span><span class="o">.</span><span class="n">eens_kwh</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2">  seed 8: </span><span class="si">{</span><span class="n">other_seed</span><span class="o">.</span><span class="n">eens_kwh</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Output:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>{"scenario": {"name": "first", "seed": 7, "horizon_s": 5, "n_microgrids": 3}, "eens_kwh": 0.0005798169837435314}
+same seed, same result: True
+seed 8, same result:    False
+EENS seed 7: 0.000580  seed 8: 0.000148
+</pre></div>
+</div>
+<p>The first output line is a small record you could write to disk. It holds the scenario, including its seed, and one result. Anyone with that line can rebuild the scenario and rerun it. Quantities that are undefined, such as a defense rate when no commands were forged, appear in <code class="docutils literal notranslate"><span class="pre">to_dict()</span></code> as <code class="docutils literal notranslate"><span class="pre">None</span></code>. That keeps the dictionary JSON-safe, and it means two results can be compared with <code class="docutils literal notranslate"><span class="pre">==</span></code>.</p>
+</section>
+<section id="answers">
+<h2>Answers<a class="headerlink" href="#answers" title="Link to this heading"></a></h2>
+<p><strong>Answer 1.</strong> The same seed gives an identical result: the script prints <code class="docutils literal notranslate"><span class="pre">True</span></code> for the repeat run, and the EENS is the same on both runs. Seed 8 gives a different result. The script prints <code class="docutils literal notranslate"><span class="pre">False</span></code>, with EENS 0.000580 kWh for seed 7 and 0.000148 kWh for seed 8. The seed controls the random draws inside the models, so a single seed is one sample. For a statistical claim, repeat over several seeds with <code class="docutils literal notranslate"><span class="pre">Scenario.batch</span></code>.</p>
+</section>
+<section id="where-next">
+<h2>Where next<a class="headerlink" href="#where-next" title="Link to this heading"></a></h2>
+<p>Continue with <a class="reference internal" href="ch02_cosimulation_loop.html"><span class="doc">The co-simulation loop</span></a> to see what happens inside <code class="docutils literal notranslate"><span class="pre">run()</span></code>. The <a class="reference internal" href="../quickstart.html"><span class="doc">Quickstart</span></a>, <a class="reference internal" href="../scenarios.html"><span class="doc">Scenarios and the Result API</span></a> and the <a class="reference internal" href="../api/facade.html"><span class="doc">Scenario facade and registry</span></a> page describe the <code class="docutils literal notranslate"><span class="pre">Scenario</span></code> and <code class="docutils literal notranslate"><span class="pre">Result</span></code> classes in full.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="index.html" class="btn btn-neutral float-left" title="Tutorials" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="ch02_cosimulation_loop.html" class="btn btn-neutral float-right" title="The co-simulation loop" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Nitin Jha, Prateek Paudel and Abhishek Parakh.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

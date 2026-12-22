@@ -1,0 +1,168 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Architecture &mdash; Quantum Augmented Microgrid (QuAM) Simulator 2.1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=20623aea"></script>
+      <script src="_static/doctools.js?v=9bcbadda"></script>
+      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Tutorials" href="tutorials/index.html" />
+    <link rel="prev" title="Design principles" href="design-principles.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            Quantum Augmented Microgrid (QuAM) Simulator
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Research guide</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="overview.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="install.html">Installation and environments</a></li>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="design-principles.html">Design principles</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Architecture</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#layers-and-responsibilities">Layers and responsibilities</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="tutorials/index.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="scenarios.html">Scenarios and the Result API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="extending.html">Extending the simulator</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cli.html">CLI reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="configuration.html">Deployment configuration reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="validation.html">Validation and correctness checks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="performance.html">Performance and scaling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hybrid-packet.html">Use case: hybrid HTTP and NER packet</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api/index.html">API reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="citing.html">How to cite</a></li>
+<li class="toctree-l1"><a class="reference internal" href="changelog.html">Changelog</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Quantum Augmented Microgrid (QuAM) Simulator</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Architecture</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/architecture.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="architecture">
+<h1>Architecture<a class="headerlink" href="#architecture" title="Link to this heading"></a></h1>
+<p>The facade translates a research configuration into a provider chain. The
+kernel synchronizes that chain; providers exchange boundary values through
+<code class="docutils literal notranslate"><span class="pre">WorldState</span></code>; the metric collector summarizes the resulting trajectory.
+Deployment specs compile into the same scenario configuration contract.
+Analysis calls the runners repeatedly rather than defining a second simulator.</p>
+<a class="reference internal image-reference" href="_images/architecture.svg"><img alt="QuAM compiles scenario inputs into a common configuration, executes 31 ordered provider slots across six domain lanes around a shared-state simulation kernel, and collects results for analysis that re-runs the same runner." src="_images/architecture.svg" style="width: 100%;" />
+</a>
+<section id="layers-and-responsibilities">
+<h2>Layers and responsibilities<a class="headerlink" href="#layers-and-responsibilities" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><strong>Core kernel and orchestrator:</strong> configuration, clocks, seeded random streams,
+ordered execution, and shared state.</p></li>
+<li><p><strong>Quantum:</strong> link error, fidelity, key generation and pools, with analytic and
+optional SeQUeNCe providers.</p></li>
+<li><p><strong>Protocol primitives:</strong> message classes and protocol hooks, quantum command
+signatures, threshold and measurement authentication mechanisms.</p></li>
+<li><p><strong>Communications:</strong> topology, routing and message delivery, latency classes,
+congestion, and optional persistent packet queues. <code class="docutils literal notranslate"><span class="pre">quam.net</span></code> builds the
+composable graph; <code class="docutils literal notranslate"><span class="pre">quam.comms</span></code> models its communication behavior.</p></li>
+<li><p><strong>Power:</strong> dispatch, energy accounting, optional AC solver and estimation,
+primary and secondary control, frequency dynamics, and safety trips.</p></li>
+<li><p><strong>Threats:</strong> configured perturbations to messages, measurements, quantum links,
+and physical supply or demand.</p></li>
+<li><p><strong>Defenses:</strong> admission, authentication, accepted control intent, and separate
+counters for legitimate and attack traffic.</p></li>
+<li><p><strong>Crypto and privacy:</strong> costed classical protection and confidentiality ledgers;
+traffic observation scopes and inference on visible metadata.</p></li>
+<li><p><strong>Deployment specs:</strong> structured feeders, microgrids, DER portfolios, and
+communication architecture compiled into a scenario.</p></li>
+<li><p><strong>Analysis and verification:</strong> multi-seed summaries, sweeps, scale fixtures,
+correctness checks, and runtime measurement.</p></li>
+</ul>
+<p>The diagram numbers the built-in execution order and groups the slots into domain lanes, so the lanes are not contiguous stages. Inspect
+<code class="docutils literal notranslate"><span class="pre">quam.scenarios.runner.CHAIN_SLOTS</span></code> for insertion anchors and
+<code class="docutils literal notranslate"><span class="pre">build_providers</span></code> for construction. The default provider chain is
+in-process. The SeQUeNCe provider communicates with its separate worker; the
+<code class="docutils literal notranslate"><span class="pre">ns3</span></code> communication backend remains in-process.</p>
+<p>The corresponding <a class="reference internal" href="tutorials/index.html"><span class="doc">Tutorials</span></a> chapters end with small executable
+examples. The <a class="reference internal" href="api/index.html"><span class="doc">API reference</span></a> pages expose module and callable signatures.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="design-principles.html" class="btn btn-neutral float-left" title="Design principles" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="tutorials/index.html" class="btn btn-neutral float-right" title="Tutorials" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Nitin Jha, Prateek Paudel and Abhishek Parakh.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
