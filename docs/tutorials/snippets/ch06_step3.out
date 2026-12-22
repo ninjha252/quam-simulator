@@ -1,0 +1,3 @@
+open Modbus    served= 6.228 kWh  EENS= 0.372 kWh  writes sent=1 rejected=0  peak cut=66 kW
+secure Modbus  served= 6.594 kWh  EENS= 0.006 kWh  writes sent=1 rejected=1  peak cut=0 kW
+no attack      served= 6.594 kWh  EENS= 0.006 kWh

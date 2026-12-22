@@ -1,0 +1,11 @@
+from quam.proto import get_message_class, available_protocols
+from quam.proto.quantum.qds import canonical_doc_bytes
+from quam.comms import Message, MsgType
+message_class = get_message_class("GOOSE")
+assert message_class.max_latency_ms == 3.0
+message = Message(1, 0, "mg0", "mg1", MsgType.PRIORITY_ACTION, 100, 3, 64,
+                  payload={"action": "shed", "forced_shed_frac": 0.1})
+before = canonical_doc_bytes(message)
+message.payload["forced_shed_frac"] = 0.5
+assert before != canonical_doc_bytes(message)
+print(message_class.max_latency_ms, sorted(available_protocols()))

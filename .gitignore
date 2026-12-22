@@ -1,34 +1,16 @@
-# Python
 __pycache__/
 *.py[cod]
-*.egg-info/
-dist/
-build/
-*.egg
-.eggs/
-
-# Virtual environments
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
 venv/
 env/
-.venv/
-
-# Outputs & results
-outputs/
-outputs_finalrun/
-protocol_experiment_results/
-*.json
-!package.json
-
-# IDE & editor
-.vscode/
-.idea/
-*.swp
-*.swo
-.DS_Store
-
-# Claude Code
-.claude/
-
-# Logs
-*.log
-monitor_log.txt
+quam/quantum/sequence_worker/env/
+docs/_build/
+build/
+dist/
+*.egg-info/
+artifacts/
+reports/
+results/

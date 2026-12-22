@@ -1,0 +1,6 @@
+operator alarm band           0.40 Hz
+physical max deviation        0.467 Hz
+operator-view max deviation   0.205 Hz
+ticks in alarm, physical      7
+ticks in alarm, operator view 0
+first physical alarm at       80 s

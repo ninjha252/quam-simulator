@@ -1,0 +1,5 @@
+from quam import Scenario
+for backend in ("layered", "ns3"):
+    result = Scenario(seed=7, horizon_s=3).with_comms(backend).run()
+    assert isinstance(result.comms_stats, dict)
+    print(backend, sorted(result.comms_stats))

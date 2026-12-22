@@ -1,0 +1,11 @@
+delivered_on_time          163
+delivered_late             0
+dropped_loss               2
+inflight                   52
+dropped_congestion         0
+delivered_late_congestion  0
+max_link_rho               0.000
+mean_queue_delay_ms        0.000
+mean_jitter_ms             0.000
+delivered_fraction         0.988
+mean_queue_delay_with_drops_ms 0.000

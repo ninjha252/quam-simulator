@@ -1,0 +1,48 @@
+# Commercial & Industrial (C&I) microgrid archetype —
+# realistic-but-generic, NOT a specific vendor's system. Class-anchored to the
+# common C&I resilience config (NREL/EPA REopt behind-the-meter PV + Li-ion
+# BESS + diesel standby): a single site sustaining a business-critical load
+# through outages, plus on-site EV charging. One microgrid on a small custom
+# LV/MV feeder.
+#
+# Run it:  python3 -c "from quam.deploy import run_deployment; \
+# print(run_deployment('quam/deploy/examples/ci.yaml'))"
+#
+# HONEST FRAMING: pre-feasibility first-pass model (steady-state AC snapshot +
+# energy balance), not a digital twin / dynamic / protection study. A single
+# microgrid has no inter-MGCC layer, so the multi-party quantum defenses
+# (QSS/Q-BA) do not apply here — the campus archetype is their vehicle. This
+# site demonstrates the energy dispatch (renewables + storage + a dispatchable
+# diesel follower) and a controllable EV load.
+
+name: ci_archetype
+seed: 7
+horizon_s: 120.0
+step_s: 1.0
+power_backend: solver
+quantum_backend: analytic
+
+feeder:                        # custom feeder: PCC + one site bus
+  buses:
+    - {name: pcc, vn_kv: 20.0}
+    - {name: site, vn_kv: 20.0}
+  lines:
+    - {name: l0, from_bus: pcc, to_bus: site, length_km: 0.5, r: 0.4, x: 0.3, c_nf: 0.0, max_i_ka: 1.0}
+  pcc: pcc
+  injection_scale: 10.0
+
+microgrids:
+  - name: mg0
+    bus: site
+    load: {base_load_kw: 600, critical_load_kw: 300, flexible_load_kw: 120, import_cap_kw: 150}
+    ders:
+      - {kind: solar,       role: generator, capacity_kw: 500, bus: site}    # ~500 kW rooftop/carport PV
+      - {kind: battery,     role: storage,   capacity_kw: 250, bus: site, params: {capacity_kwh: 500, init_kwh: 250}}
+      - {kind: diesel,      role: generator, capacity_kw: 400, bus: site,
+         params: {ramp_rate_frac_per_s: 0.0167, min_load_frac: 0.30, fuel_tank_kwh: 25000}}
+      - {kind: ev_charging, role: load, bus: site,        # capacity derived: 20 * 7.2 = 144 kW
+         params: {n_ports: 20, port_kw: 7.2, peak_hour: 12, controllable: true, max_defer_frac: 0.2}}
+
+comms:
+  coordination: centralized
+  size_tier: ieee13

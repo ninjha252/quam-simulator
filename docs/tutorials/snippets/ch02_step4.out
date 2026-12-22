@@ -1,0 +1,18 @@
+31 providers, in execution order:
+  quantum, quantum_channel_threat, privacy, secondary_control
+  comms, privacy_observer, threat, legit_traffic
+  priority_action_transport, qcka, byzantine_agreement, defense
+  fdi_threat, gps_spoof_threat, gps_spoof_multi_threat, qstt
+  qcsn, qma, pqc, hndl_threat
+  madiot_threat, aurora_threat, industroyer_threat, der_fleet
+  protocol_flood_threat, maroochy_threat, conference_multicast, authority_model
+  triton_threat, sis, power
+anchor names for with_provider:
+  quantum, quantum_channel_attack, privacy, secondary_control
+  comms, privacy_observer, threat, legit_traffic
+  priority_action_transport, qcka, byzantine_agreement, policy_defense
+  fdi, gps_spoof, gps_spoof_multi, qstt
+  qcsn, qma, pqc, hndl
+  madiot, aurora, industroyer, der_fleet
+  protocol_flood, maroochy, qcka_multicast, authority_model
+  triton, sis, power

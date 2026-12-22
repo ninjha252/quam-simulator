@@ -1,0 +1,15 @@
+name: campus_qds
+seed: 7
+horizon_s: 8
+n_microgrids: 3
+params:
+  power_backend: analytic
+  comms_backend: layered
+  quantum_backend: analytic
+  command_signing: qds
+  spoof:
+    enabled: true
+    controller: mg1
+    victim: mg2
+    start_s: 1
+    rate_per_s: 1

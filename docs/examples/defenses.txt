@@ -1,0 +1,5 @@
+from quam import Scenario, describe_defense
+scenario = Scenario(seed=7, horizon_s=3).with_defense("qds")
+scenario.check()
+result = scenario.run()
+print(describe_defense("qds")["name"], sorted(result.defense_kpis))

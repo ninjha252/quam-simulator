@@ -1,0 +1,7 @@
+from quam.deploy import run_deployment
+from quam.deploy.spec import DeploymentSpec
+from quam.deploy.validate import validate_or_raise
+spec = DeploymentSpec.from_yaml("docs/examples/deployment.yaml")
+validate_or_raise(spec)
+result = run_deployment(spec)
+print(result["name"], result["backend"])

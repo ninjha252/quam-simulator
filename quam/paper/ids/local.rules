@@ -1,0 +1,36 @@
+# QuAM A5 -- ICS app-layer-event rules ENABLED for the IDS-detection experiment.
+#
+# These rules ship COMMENTED-OUT in the ET Open ruleset
+# (/opt/homebrew/var/lib/suricata/rules/suricata.rules): the DNP3 app-layer
+# events (SIDs 2270000-2270007) and the Modbus app-layer events
+# (SIDs 2250001-2250009). They are reproduced here, uncommented, so run_ids.py
+# can load them alongside ET Open without editing the system ruleset in place.
+#
+# They ALSO require the DNP3/Modbus app-layer PARSERS to be enabled (they are
+# `enabled: no` in the stock suricata.yaml). run_ids.py enables them at run time
+# with:  --set app-layer.protocols.{dnp3,modbus,enip}.enabled=yes
+#
+# HONEST NOTE: none of these fire on the QuAM captures, because the reproduced
+# incidents speak IEC-104 / GOOSE / proprietary-UDP, not DNP3 or Modbus. They are
+# enabled here for methodological completeness (to show the ICS app-layer signal
+# path was switched on and still produced nothing on this traffic), not because
+# they are expected to match.
+#
+# --- DNP3 app-layer events (ET Open, uncommented) ---
+alert dnp3 any any -> any any (msg:"SURICATA DNP3 Request flood detected"; app-layer-event:dnp3.flooded; classtype:protocol-command-decode; sid:2270000; rev:2;)
+alert dnp3 any any -> any any (msg:"SURICATA DNP3 Length too small"; app-layer-event:dnp3.len_too_small; classtype:protocol-command-decode; sid:2270001; rev:3;)
+alert dnp3 any any -> any any (msg:"SURICATA DNP3 Bad link CRC"; app-layer-event:dnp3.bad_link_crc; classtype:protocol-command-decode; sid:2270002; rev:2;)
+alert dnp3 any any -> any any (msg:"SURICATA DNP3 Bad transport CRC"; app-layer-event:dnp3.bad_transport_crc; classtype:protocol-command-decode; sid:2270003; rev:2;)
+alert dnp3 any any -> any any (msg:"SURICATA DNP3 Unknown object"; app-layer-event:dnp3.unknown_object; classtype:protocol-command-decode; sid:2270004; rev:2;)
+alert dnp3 any any -> any any (msg:"SURICATA DNP3 Too many points in message"; app-layer-event:dnp3.too_many_points; threshold:type backoff, track by_flow, count 1, multiplier 10; classtype:protocol-command-decode; sid:2270005; rev:1;)
+alert dnp3 any any -> any any (msg:"SURICATA DNP3 Too many objects"; app-layer-event:dnp3.too_many_objects; threshold:type backoff, track by_flow, count 1, multiplier 10; classtype:protocol-command-decode; sid:2270006; rev:1;)
+alert dnp3 any any -> any any (msg:"SURICATA DNP3 Too long reassembly"; app-layer-event:dnp3.too_long_reassembly; classtype:protocol-command-decode; sid:2270007; rev:1;)
+# --- Modbus app-layer events (ET Open, uncommented) ---
+alert modbus any any -> any any (msg:"SURICATA Modbus invalid Protocol version"; app-layer-event:modbus.invalid_protocol_id; classtype:protocol-command-decode; sid:2250001; rev:2;)
+alert modbus any any -> any any (msg:"SURICATA Modbus unsolicited response"; app-layer-event:modbus.unsolicited_response; classtype:protocol-command-decode; sid:2250002; rev:2;)
+alert modbus any any -> any any (msg:"SURICATA Modbus invalid Length"; app-layer-event:modbus.invalid_length; classtype:protocol-command-decode; sid:2250003; rev:2;)
+alert modbus any any -> any any (msg:"SURICATA Modbus invalid Function code"; app-layer-event:modbus.invalid_function_code; classtype:protocol-command-decode; sid:2250005; rev:2;)
+alert modbus any any -> any any (msg:"SURICATA Modbus invalid Value"; app-layer-event:modbus.invalid_value; classtype:protocol-command-decode; sid:2250006; rev:2;)
+alert modbus any any -> any any (msg:"SURICATA Modbus Exception code invalid"; flow:to_client; app-layer-event:modbus.invalid_exception_code; classtype:protocol-command-decode; sid:2250007; rev:2;)
+alert modbus any any -> any any (msg:"SURICATA Modbus Data mismatch"; flow:to_client; app-layer-event:modbus.value_mismatch; classtype:protocol-command-decode; sid:2250008; rev:2;)
+alert modbus any any -> any any (msg:"SURICATA Modbus Request flood detected"; flow:to_server; app-layer-event:modbus.flooded; classtype:protocol-command-decode; sid:2250009; rev:2;)

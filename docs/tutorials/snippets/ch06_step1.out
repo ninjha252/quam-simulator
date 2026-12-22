@@ -1,0 +1,12 @@
+Industroyer2 (2022): IEC-104 only, hardcoded IOAs, direct-execute breaker
+opens, no relay flood. Needs the provider from
+quam.threats.industroyer2.extension(), passed to run_scenario(extensions=...).
+
+options:
+  start_s            default=None
+  end_s              default=None
+  targets            default=None
+  commands_per_tick  default=1
+  gen_loss_frac      default=0.5
+
+citation: ESET, 'Industroyer2' (April 2022); CERT-UA#4435

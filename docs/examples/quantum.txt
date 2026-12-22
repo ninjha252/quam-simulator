@@ -1,0 +1,6 @@
+from quam.quantum.analytic import secret_fraction_bb84
+from quam import Scenario
+assert secret_fraction_bb84(0.01) > secret_fraction_bb84(0.08)
+result = (Scenario(seed=7, horizon_s=3)
+          .with_quantum("analytic", protocol="bb84", base_qber=0.01).run())
+print(result.quantum_backend, result.qkd_protocol, round(result.mean_qber, 6))

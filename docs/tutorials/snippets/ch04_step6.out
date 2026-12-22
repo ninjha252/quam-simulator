@@ -1,0 +1,2 @@
+buffer 100 packets (150000 B): peak queue delay  1200.0 ms, congestion drops 372, on_time 70
+buffer  10 packets (15000 B): peak queue delay   120.0 ms, congestion drops 374, on_time 70

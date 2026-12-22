@@ -1,0 +1,3 @@
+mean_qber          0.0340
+mean_key_rate_bps  663.2
+quantum_backend    analytic

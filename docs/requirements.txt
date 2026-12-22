@@ -1,0 +1,3 @@
+Sphinx>=7,<9
+sphinx-rtd-theme>=2,<4
+numpy>=1.21

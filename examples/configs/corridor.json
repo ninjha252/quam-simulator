@@ -1,0 +1,16 @@
+{
+  "name": "corridor_pqc",
+  "seed": 7,
+  "horizon_s": 8,
+  "n_microgrids": 4,
+  "params": {
+    "power_backend": "analytic",
+    "comms_backend": "layered",
+    "quantum_backend": "analytic",
+    "pqc": {
+      "enabled": true,
+      "kem_paramset": "ML-KEM-768",
+      "sig_paramset": "ML-DSA-65"
+    }
+  }
+}

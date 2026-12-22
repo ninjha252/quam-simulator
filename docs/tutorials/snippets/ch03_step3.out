@@ -1,0 +1,5 @@
+grid-tied, lose 200 kW nadir 59.9387 Hz        max ROCOF  0.1243 Hz/s  UFLS stage 0  collapsed False
+islanded, lose 0 kW    nadir 59.0583 Hz        max ROCOF  2.5532 Hz/s  UFLS stage 1  collapsed False
+islanded, lose 50 kW   nadir 58.4695 Hz        max ROCOF  4.8701 Hz/s  UFLS stage 3  collapsed False
+islanded, lose 100 kW  nadir 57.4856 Hz        max ROCOF  7.1869 Hz/s  UFLS stage 3  collapsed False
+islanded, lose 200 kW  nadir none (collapsed)  max ROCOF 11.8206 Hz/s  UFLS stage 1  collapsed True

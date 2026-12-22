@@ -1,0 +1,6 @@
+from quam import Scenario
+scenario = Scenario(seed=7, horizon_s=3).with_power("analytic")
+batch = scenario.batch(seeds=[1, 2, 3])
+metric = batch.metrics["eens_kwh"]
+assert metric.ci_low <= metric.mean <= metric.ci_high
+print(round(metric.mean, 6), round(metric.ci_low, 6), round(metric.ci_high, 6))

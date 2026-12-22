@@ -1,0 +1,5 @@
+registered: b92, bb84, cow, e91, sarg04, six_state
+
+BB84       abort_qber=0.110  sifting=0.50  key_rate=  663.2 bit/s
+Six-state  abort_qber=0.126  sifting=0.33  key_rate=  509.0 bit/s
+B92        abort_qber=0.065  sifting=0.25  key_rate=  227.9 bit/s

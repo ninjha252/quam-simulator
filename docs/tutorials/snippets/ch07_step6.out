@@ -1,0 +1,5 @@
+undefended  EENS=  5.368 kWh  commands rejected 0 of 5  relays with authenticated commands 0 of 2
+sl4         EENS=  5.368 kWh  commands rejected 0 of 5  relays with authenticated commands 0 of 2
+pqc         EENS=  5.368 kWh  commands rejected 0 of 5  relays with authenticated commands 0 of 2
+qds         EENS=  5.368 kWh  commands rejected 0 of 5  relays with authenticated commands 0 of 2
+sl4 + qds   EENS=  5.368 kWh  commands rejected 0 of 5  relays with authenticated commands 0 of 2

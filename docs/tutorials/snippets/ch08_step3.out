@@ -1,0 +1,4 @@
+no dropout  EENS=0.0009 kWh  control quality=0.994
+rate=0.1    EENS=0.0536 kWh  control quality=0.911  dropped=2
+rate=0.3    EENS=0.0994 kWh  control quality=0.663  dropped=8
+rate=0.6    EENS=0.1387 kWh  control quality=0.414  dropped=14

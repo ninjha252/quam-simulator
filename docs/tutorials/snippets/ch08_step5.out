@@ -1,0 +1,10 @@
+Registered 'toy_b92_variant' (analytic curve + executable substrate definition).
+
+1) Running the user protocol on the live SeQUeNCe substrate:
+  backend=sequence  pm_links=['mg1-mg2']
+  executable definition registered: True
+  measured on mg1-mg2: QBER=0.03125  key_rate=79.4 bps  (real prepared/measured/sifted bits, sifting ~1/4 like B92)
+
+2) Fail-loud on a broken user import:
+  fail-loud OK: setup raised RuntimeError and did NOT fall back to analytic.
+

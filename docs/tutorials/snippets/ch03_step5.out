@@ -1,0 +1,3 @@
+config keys: name, seed, horizon_s, n_microgrids, params
+campus_qds: 3 microgrids, 8 ticks, backend analytic
+served 0.8791 kWh, EENS 0.000926 kWh

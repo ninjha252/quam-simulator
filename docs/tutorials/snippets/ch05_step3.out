@@ -1,0 +1,2 @@
+env=ideal, no parameter       qber=0.0110  key_rate= 1024.7
+env=ideal, parameter=realistic qber=0.0340  key_rate=  663.2

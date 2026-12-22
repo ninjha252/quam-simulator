@@ -1,0 +1,4 @@
+no attack    EENS=  0.0057 kWh  collapsed=False
+industroyer2 EENS=  5.3679 kWh  collapsed=True
+IEC-104 commands sent=5  rejected=0  breakers open at peak=5
+generation lost: 324 kW

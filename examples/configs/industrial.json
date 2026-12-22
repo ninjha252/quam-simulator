@@ -1,0 +1,16 @@
+{
+  "name": "industrial_network",
+  "seed": 7,
+  "horizon_s": 6,
+  "n_microgrids": 4,
+  "params": {
+    "power_backend": "analytic",
+    "comms_backend": "ns3",
+    "quantum_backend": "analytic",
+    "protocol_flood": {
+      "enabled": true,
+      "start_s": 1,
+      "msgs_per_pair": 20
+    }
+  }
+}

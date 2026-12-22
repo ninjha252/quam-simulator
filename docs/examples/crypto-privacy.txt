@@ -1,0 +1,9 @@
+from quam.privacy import Observation, ObservationScope, AttackerObservationConfig
+from quam.crypto.pqc import PQCAuthorizer
+observer = AttackerObservationConfig(scope=ObservationScope.EDGE_TAP,
+                                    tap_edge=("mg0", "mg1"))
+visible = Observation(0, "mg0", "mg1", "control", 64, link_u="mg0", link_v="mg1")
+hidden = Observation(0, "mg1", "mg2", "control", 64, link_u="mg1", link_v="mg2")
+assert observer.is_observable(visible)
+assert not observer.is_observable(hidden)
+print(PQCAuthorizer.__name__, observer.is_observable(visible), observer.is_observable(hidden))

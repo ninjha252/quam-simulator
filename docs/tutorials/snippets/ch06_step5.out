@@ -1,0 +1,8 @@
+stages: foothold, hmi_hijack, comms_denial, converter_brick, wiper, ups
+
+foothold only: EENS=0.64 kWh
+
+hmi_hijack       extra EENS=  24.53 kWh  (adds   24.53)  last restore at 275 s
+comms_denial     extra EENS=  21.98 kWh  (adds   -2.55)  last restore at 1443 s
+converter_brick  extra EENS= 105.23 kWh  (adds   83.25)  last restore at 1443 s
+wiper+ups        extra EENS= 172.59 kWh  (adds   67.37)  last restore at 2042 s

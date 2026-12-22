@@ -1,0 +1,226 @@
+[
+  {
+    "name": "quickstart",
+    "command": "/usr/local/bin/python3.11 -c \"$(cat docs/examples/quickstart.txt)\"",
+    "returncode": 0,
+    "stdout": "first-run 0.732704 0.000629\n",
+    "stderr": ""
+  },
+  {
+    "name": "core",
+    "command": "/usr/local/bin/python3.11 -c \"$(cat docs/examples/core.txt)\"",
+    "returncode": 0,
+    "stdout": "[0, 1, 2]\n",
+    "stderr": ""
+  },
+  {
+    "name": "quantum",
+    "command": "/usr/local/bin/python3.11 -c \"$(cat docs/examples/quantum.txt)\"",
+    "returncode": 0,
+    "stdout": "analytic bb84 0.010959\n",
+    "stderr": ""
+  },
+  {
+    "name": "protocols",
+    "command": "/usr/local/bin/python3.11 -c \"$(cat docs/examples/protocols.txt)\"",
+    "returncode": 0,
+    "stdout": "3 ['c37118_telemetry', 'congestion', 'goose_trip', 'qds_sign', 'secondary_setpoint']\n",
+    "stderr": ""
+  },
+  {
+    "name": "comms",
+    "command": "/usr/local/bin/python3.11 -c \"$(cat docs/examples/comms.txt)\"",
+    "returncode": 0,
+    "stdout": "layered ['delivered_late', 'delivered_late_congestion', 'delivered_on_time', 'dropped_congestion', 'dropped_loss', 'inflight', 'max_link_rho', 'mean_jitter_ms', 'mean_queue_delay_ms']\nns3 ['delivered_late', 'delivered_late_congestion', 'delivered_on_time', 'dropped_congestion', 'dropped_loss', 'inflight', 'max_link_rho', 'mean_jitter_ms', 'mean_queue_delay_ms']\n",
+    "stderr": ""
+  },
+  {
+    "name": "power",
+    "command": "/usr/local/bin/python3.11 -c \"$(cat docs/examples/power.txt)\"",
+    "returncode": 0,
+    "stdout": "analytic 0.439622 False\n",
+    "stderr": ""
+  },
+  {
+    "name": "threats",
+    "command": "/usr/local/bin/python3.11 -c \"$(cat docs/examples/threats.txt)\"",
+    "returncode": 0,
+    "stdout": "industroyer ['auth_classical', 'auth_pqc', 'auth_quantum', 'breaker_open_ticks', 'command_auth', 'flood_bytes', 'flood_msgs', 'gen_loss_kw', 'ind_ticks', 'key_compromise', 'last_gen_loss_kw', 'mode', 'operates', 'operates_rejected', 'relay', 'selects', 'skip_select']\n",
+    "stderr": ""
+  },
+  {
+    "name": "defenses",
+    "command": "/usr/local/bin/python3.11 -c \"$(cat docs/examples/defenses.txt)\"",
+    "returncode": 0,
+    "stdout": "qds ['attack_allowed_count', 'attack_blocked_count', 'attack_priority_allow_rate', 'attack_priority_block_rate', 'decision_hist', 'false_allow_rate', 'false_block_rate', 'legit_allowed_count', 'legit_blocked_count', 'n_action_msgs', 'n_attack_action_msgs', 'n_attack_priority_msgs', 'n_legit_action_msgs', 'n_legit_priority_msgs', 'true_allow_rate']\n",
+    "stderr": ""
+  },
+  {
+    "name": "crypto-privacy",
+    "command": "/usr/local/bin/python3.11 -c \"$(cat docs/examples/crypto-privacy.txt)\"",
+    "returncode": 0,
+    "stdout": "PQCAuthorizer True False\n",
+    "stderr": ""
+  },
+  {
+    "name": "deployment",
+    "command": "/usr/local/bin/python3.11 -c \"$(cat docs/examples/deployment.txt)\"",
+    "returncode": 0,
+    "stdout": "2 0.518596\n",
+    "stderr": ""
+  },
+  {
+    "name": "analysis",
+    "command": "/usr/local/bin/python3.11 -c \"$(cat docs/examples/analysis.txt)\"",
+    "returncode": 0,
+    "stdout": "0.000119 5.3e-05 0.000184\n",
+    "stderr": ""
+  },
+  {
+    "name": "verification",
+    "command": "/usr/local/bin/python3.11 -c \"$(cat docs/examples/verification.txt)\"",
+    "returncode": 0,
+    "stdout": "entropy, secret-fraction boundary, and repeatability checks passed\n",
+    "stderr": ""
+  },
+  {
+    "name": "extending",
+    "command": "/usr/local/bin/python3.11 -c \"$(cat docs/examples/extending.txt)\"",
+    "returncode": 0,
+    "stdout": "example_qkd\n",
+    "stderr": ""
+  },
+  {
+    "name": "hybrid",
+    "command": "/usr/local/bin/python3.11 -c \"$(cat docs/examples/hybrid.txt)\"",
+    "returncode": 0,
+    "stdout": "['/root[1]/value[1]']\n<root><value>example</value></root>\n",
+    "stderr": ""
+  },
+  {
+    "name": "scale",
+    "command": "/usr/local/bin/python3.11 -c \"$(cat docs/examples/scale.txt)\"",
+    "returncode": 0,
+    "stdout": "1 3 0.1014 analytic\n2 4 0.0027 analytic\n4 6 0.0031 analytic\n",
+    "stderr": ""
+  },
+  {
+    "name": "cli list protocols --json",
+    "command": "/usr/local/bin/python3.11 -m quam.cli list protocols --json",
+    "returncode": 0,
+    "stdout": "{\n  \"bb84\": {\n    \"display\": \"BB84\",\n    \"abort_qber\": 0.11,\n    \"sifting_efficiency\": 0.5,\n    \"family\": \"prepare-measure (4-state, 2-basis)\",\n    \"pns_robust\": false,\n    \"distance_class\": \"standard\",\n    \"citation\": \"Bennett-Brassard 1984; Shor-Preskill 2000\"\n  },\n  \"six_state\": {\n    \"display\": \"Six-state\",\n    \"abort_qber\": 0.126,\n    \"sifting_efficiency\": 0.3333,\n    \"family\": \"prepare-measure (6-state, 3-basis)\",\n    \"pns_robust\": false,\n    \"distance_class\": \"standard\",\n    \"citation\": \"Bruss 1998; Lo 2001\"\n  },\n  \"b92\": {\n    \"display\": \"B92\",\n    \"abort_qber\": 0.065,\n    \"sifting_efficiency\": 0.25,\n    \"family\": \"prepare-measure (2 non-orthogonal states)\",\n    \"pns_robust\": false,\n    \"distance_class\": \"loss-sensitive\",\n    \"citation\": \"Bennett 1992; Tamaki-Koashi-Imoto 2003\"\n  },\n  \"e91\": {\n    \"display\": \"E91\",\n    \"abort_qber\": 0.11,\n    \"sifting_efficiency\": 0.5,\n    \"family\": \"entanglement (CHSH/Bell)\",\n    \"pns_robust\": true,\n    \"distance_class\": \"standard\",\n    \"citation\": \"Ekert 1991\"\n  },\n  \"sarg04\": {\n    \"display\": \"SARG04\",\n    \"abort_qber\": 0.1,\n    \"sifting_efficiency\": 0.25,\n    \"family\": \"prepare-measure (4-state, SARG sifting)\",\n    \"pns_robust\": true,\n    \"distance_class\": \"standard\",\n    \"citation\": \"Scarani-Acin-Ribordy-Gisin 2004\"\n  },\n  \"cow\": {\n    \"display\": \"COW\",\n    \"abort_qber\": 0.1,\n    \"sifting_efficiency\": 0.5,\n    \"family\": \"distributed-phase-reference (coherent one-way)\",\n    \"pns_robust\": true,\n    \"distance_class\": \"distance-robust\",\n    \"citation\": \"Gisin-Ribordy-Stucki 2004; Stucki 2005; Branciard 2008\"\n  }\n}\n",
+    "stderr": ""
+  },
+  {
+    "name": "cli describe qds --json",
+    "command": "/usr/local/bin/python3.11 -m quam.cli describe qds --json",
+    "returncode": 0,
+    "stdout": "{\n  \"name\": \"qds\",\n  \"kind\": \"defense\",\n  \"summary\": \"Quantum digital signatures: one-time universal hashing (Wegman-Carter ITS-MAC) keyed by real QKD bits, signing every control command.\",\n  \"params_key\": null,\n  \"options\": {\n    \"n_bits\": {\n      \"default\": 128,\n      \"doc\": \"tag length; forgery probability <= 2^-n\"\n    }\n  },\n  \"requires\": [],\n  \"conflicts\": [],\n  \"citation\": \"Krawczyk 1994 (universal hashing)\",\n  \"module\": \"quam.proto.quantum.qds\"\n}\n",
+    "stderr": ""
+  },
+  {
+    "name": "cli run --set horizon_s=3 --json",
+    "command": "/usr/local/bin/python3.11 -m quam.cli run --set horizon_s=3 --json",
+    "returncode": 0,
+    "stdout": "{\n  \"n_ticks\": 3,\n  \"mean_served_kw\": 527.5462272307595,\n  \"mean_shed_kw\": 0.45377276924044924,\n  \"served_kwh\": 0.439621856025633,\n  \"eens_kwh\": 0.00037814397436704105,\n  \"eens_critical_kwh\": 0.0,\n  \"mean_freq_hz\": 60.021312400055194,\n  \"mean_control_quality\": 0.9952254548691032,\n  \"mean_qber\": 0.010958851902118589,\n  \"mean_key_rate_bps\": 1024.7434165054813,\n  \"comms_stats\": {\n    \"delivered_on_time\": 52,\n    \"delivered_late\": 0,\n    \"dropped_loss\": 1,\n    \"inflight\": 44,\n    \"dropped_congestion\": 0,\n    \"delivered_late_congestion\": 0,\n    \"max_link_rho\": 0.0,\n    \"mean_queue_delay_ms\": 0.0,\n    \"mean_jitter_ms\": 0.0\n  },\n  \"islanded_tick_fraction\": 0.0,\n  \"bus_voltage_min\": null,\n  \"bus_voltage_max\": null,\n  \"setpoint_stats\": {\n    \"setpoints_issued\": 0,\n    \"setpoints_on_time\": 0,\n    \"setpoints_late\": 0,\n    \"setpoints_dropped\": 0,\n    \"miss_rate\": 0.0,\n    \"fallback_intervals\": 0\n  },\n  \"control_mode_fallback_fraction\": 0.0,\n  \"estimator_stats\": {},\n  \"freq_stats\": {},\n  \"name\": \"baseline\",\n  \"defense_kpis\": {\n    \"n_action_msgs\": 0,\n    \"n_attack_action_msgs\": 0,\n    \"n_legit_action_msgs\": 0,\n    \"false_allow_rate\": NaN,\n    \"false_block_rate\": NaN,\n    \"true_allow_rate\": NaN,\n    \"n_attack_priority_msgs\": 0,\n    \"n_legit_priority_msgs\": 0,\n    \"attack_priority_allow_rate\": NaN,\n    \"attack_priority_block_rate\": NaN,\n    \"attack_allowed_count\": 0,\n    \"attack_blocked_count\": 0,\n    \"legit_allowed_count\": 0,\n    \"legit_blocked_count\": 0,\n    \"decision_hist\": {\n      \"allow\": 0,\n      \"block\": 0,\n      \"ignore\": 0\n    }\n  },\n  \"threat_stats\": {},\n  \"qma_stats\": {},\n  \"qcka_gate_stats\": {},\n  \"qcsn_stats\": {},\n  \"pqc_stats\": {},\n  \"hndl_stats\": {},\n  \"madiot_stats\": {},\n  \"authority_stats\": {},\n  \"aurora_stats\": {},\n  \"industroyer_stats\": {},\n  \"protocol_flood_stats\": {},\n  \"maroochy_stats\": {},\n  \"sis_stats\": {},\n  \"triton_stats\": {},\n  \"quantum_channel_stats\": {},\n  \"ns3_stats\": {},\n  \"backend\": \"analytic\",\n  \"quantum_backend_actual\": \"analytic\",\n  \"qkd_protocol\": \"bb84\"\n}\n",
+    "stderr": ""
+  },
+  {
+    "name": "cli batch --set horizon_s=3 --seeds 1-3",
+    "command": "/usr/local/bin/python3.11 -m quam.cli batch --set horizon_s=3 --seeds 1-3",
+    "returncode": 0,
+    "stdout": "3 seeds\n  control_mode_fallback_fraction   0  [0, 0]\n  eens_critical_kwh                0  [0, 0]\n  eens_kwh                         0.000118529  [5.31265e-05, 0.000183932]\n  islanded_tick_fraction           0  [0, 0]\n  mean_control_quality             0.998503  [0.997678, 0.999329]\n  mean_freq_hz                     60.0078  [59.989, 60.0266]\n  mean_key_rate_bps                1037.98  [966.693, 1109.27]\n  mean_qber                        0.0102392  [0.00633212, 0.0141462]\n  mean_served_kw                   527.858  [527.779, 527.936]\n  mean_shed_kw                     0.142235  [0.0637518, 0.220718]\n  n_ticks                          3  [3, 3]\n  served_kwh                       0.439881  [0.439816, 0.439947]\n",
+    "stderr": ""
+  },
+  {
+    "name": "cli sweep --set horizon_s=3 --param quantum_base_qber --values 0.01,0.03 --seeds 1-2",
+    "command": "/usr/local/bin/python3.11 -m quam.cli sweep --set horizon_s=3 --param quantum_base_qber --values 0.01,0.03 --seeds 1-2",
+    "returncode": 0,
+    "stdout": "{\n  \"0.01\": \"BatchResult(metrics={'control_mode_fallback_fraction': MetricStats(mean=0.0, std=0.0, sem=0.0, ci_low=0.0, ci_high=0.0, ci_halfwidth=0.0, n=2, min=0.0, max=0.0, ci_method='t', confidence=0.95), 'eens_critical_kwh': MetricStats(mean=0.0, std=0.0, sem=0.0, ci_low=0.0, ci_high=0.0, ci_halfwidth=0.0, n=2, min=0.0, max=0.0, ci_method='t', confidence=0.95), 'eens_kwh': MetricStats(mean=0.00010786964835092523, std=2.65442912588495e-05, sem=1.876964835092328e-05, ci_low=-0.000130621346426741, ci_high=0.00034636064312859144, ci_halfwidth=0.00023849099477766622, n=2, min=8.910000000000195e-05, max=0.0001266392967018485, ci_method='t', confidence=0.95), 'islanded_tick_fraction': MetricStats(mean=0.0, std=0.0, sem=0.0, ci_low=0.0, ci_high=0.0, ci_halfwidth=0.0, n=2, min=0.0, max=0.0, ci_method='t', confidence=0.95), 'mean_control_quality': MetricStats(mean=0.9986380094905187, std=0.00033515519266213994, sem=0.00023699050948128295, ci_low=0.9956267595564582, ci_high=1.0016492594245792, ci_halfwidth=0.0030112499340605326, n=2, min=0.9984010189810374, max=0.998875, ci_method='t', confidence=0.95), 'mean_freq_hz': MetricStats(mean=60.003844963404944, std=0.0043509324330896085, sem=0.0030765738279221466, ci_low=59.964753386460615, ci_high=60.042936540349274, ci_halfwidth=0.039091576944327404, n=2, min=60.000768389577026, max=60.00692153723287, ci_method='t', confidence=0.95), 'mean_key_rate_bps': MetricStats(mean=1049.9025637642505, std=28.186839863044995, sem=19.93110560737841, ci_low=796.6538552934508, ci_high=1303.1512722350503, ci_halfwidth=253.24870847079984, n=2, min=1029.9714581568721, max=1069.833669371629, ci_method='t', confidence=0.95), 'mean_qber': MetricStats(mean=0.009579626885041652, std=0.001528834379545433, sem=0.0010810491570877037, ci_low=-0.004156405035062052, ci_high=0.023315658805145356, ci_halfwidth=0.013736031920103704, n=2, min=0.008498577727953949, max=0.010660676042129356, ci_method='t', confidence=0.95), 'mean_served_kw': MetricStats(mean=527.8705564219789, std=0.0318531495106797, sem=0.02252357802115057, ci_low=527.5843672282451, ci_high=528.1567456157127, ci_halfwidth=0.2861891937337412, n=2, min=527.8480328439578, max=527.89308, ci_method='t', confidence=0.95), 'mean_shed_kw': MetricStats(mean=0.12944357802111028, std=0.031853149510619405, sem=0.022523578021107937, ci_low=-0.15674561571208923, ci_high=0.4156327717543098, ci_halfwidth=0.2861891937331995, n=2, min=0.10692000000000235, max=0.15196715604221822, ci_method='t', confidence=0.95), 'n_ticks': MetricStats(mean=3.0, std=0.0, sem=0.0, ci_low=3.0, ci_high=3.0, ci_halfwidth=0.0, n=2, min=3.0, max=3.0, ci_method='t', confidence=0.95), 'served_kwh': MetricStats(mean=0.4398921303516491, std=2.6544291258898698e-05, sem=1.8769648350958068e-05, ci_low=0.43965363935687096, ci_high=0.4401306213464272, ci_halfwidth=0.00023849099477810828, n=2, min=0.43987336070329813, max=0.43991090000000005, ci_method='t', confidence=0.95)}, seeds=[1, 2], raw={'control_mode_fallback_fraction': [0.0, 0.0], 'eens_critical_kwh': [0.0, 0.0], 'eens_kwh': [0.0001266392967018485, 8.910000000000195e-05], 'islanded_tick_fraction': [0.0, 0.0], 'mean_control_quality': [0.9984010189810374, 0.998875], 'mean_freq_hz': [60.000768389577026, 60.00692153723287], 'mean_key_rate_bps': [1029.9714581568721, 1069.833669371629], 'mean_qber': [0.010660676042129356, 0.008498577727953949], 'mean_served_kw': [527.8480328439578, 527.89308], 'mean_shed_kw': [0.15196715604221822, 0.10692000000000235], 'n_ticks': [3.0, 3.0], 'served_kwh': [0.43987336070329813, 0.43991090000000005]}, n=2)\",\n  \"0.03\": \"BatchResult(metrics={'control_mode_fallback_fraction': MetricStats(mean=0.0, std=0.0, sem=0.0, ci_low=0.0, ci_high=0.0, ci_halfwidth=0.0, n=2, min=0.0, max=0.0, ci_method='t', confidence=0.95), 'eens_critical_kwh': MetricStats(mean=0.0, std=0.0, sem=0.0, ci_low=0.0, ci_high=0.0, ci_halfwidth=0.0, n=2, min=0.0, max=0.0, ci_method='t', confidence=0.95), 'eens_kwh': MetricStats(mean=0.0023265886297679592, std=0.0002456130694185438, sem=0.00017367466693389458, ci_low=0.0001198427541742415, ci_high=0.004533334505361677, ci_halfwidth=0.0022067458755937177, n=2, min=0.0021529139628340644, max=0.0025002632967018536, ci_method='t', confidence=0.95), 'islanded_tick_fraction': MetricStats(mean=0.0, std=0.0, sem=0.0, ci_low=0.0, ci_high=0.0, ci_halfwidth=0.0, n=2, min=0.0, max=0.0, ci_method='t', confidence=0.95), 'mean_control_quality': MetricStats(mean=0.9706238809372734, std=0.0031011751189209047, sem=0.0021928619562359697, ci_low=0.9427609279626061, ci_high=0.9984868339119406, ci_halfwidth=0.02786295297466723, n=2, min=0.9684310189810373, max=0.9728167428935093, ci_method='t', confidence=0.95), 'mean_freq_hz': MetricStats(mean=60.003844963404944, std=0.0043509324330896085, sem=0.0030765738279221466, ci_low=59.964753386460615, ci_high=60.042936540349274, ci_halfwidth=0.039091576944327404, n=2, min=60.000768389577026, max=60.00692153723287, ci_method='t', confidence=0.95), 'mean_key_rate_bps': MetricStats(mean=737.9993874595523, std=21.072418178511313, sem=14.900449790024025, ci_low=548.6712217625804, ci_high=927.3275531565241, ci_halfwidth=189.3281656969719, n=2, min=723.0989376695283, max=752.8998372495763, ci_method='t', confidence=0.95), 'mean_qber': MetricStats(mean=0.029579626885041652, std=0.0015288343795454343, sem=0.0010810491570877045, ci_low=0.015843594964937938, ci_high=0.04331565880514537, ci_halfwidth=0.013736031920103716, n=2, min=0.028498577727953948, max=0.030660676042129357, ci_method='t', confidence=0.95), 'mean_served_kw': MetricStats(mean=525.2080936442784, std=0.2947356833022792, sem=0.2084096003206923, ci_low=522.5599985935656, ci_high=527.8561886949911, ci_halfwidth=2.6480950507127003, n=2, min=524.9996840439577, max=525.4165032445991, ci_method='t', confidence=0.95), 'mean_shed_kw': MetricStats(mean=2.791906355721551, std=0.29473568330225225, sem=0.20840960032067324, ci_low=0.14381130500909256, ci_high=5.440001406434009, ci_halfwidth=2.6480950507124583, n=2, min=2.5834967554008776, max=3.000315956042224, ci_method='t', confidence=0.95), 'n_ticks': MetricStats(mean=3.0, std=0.0, sem=0.0, ci_low=3.0, ci_high=3.0, ci_halfwidth=0.0, n=2, min=3.0, max=3.0, ci_method='t', confidence=0.95), 'served_kwh': MetricStats(mean=0.437673411370232, std=0.00024561306941856497, sem=0.0001736746669339095, ci_low=0.43546666549463814, ci_high=0.4398801572458259, ci_halfwidth=0.0022067458755939077, n=2, min=0.4374997367032981, max=0.43784708603716593, ci_method='t', confidence=0.95)}, seeds=[1, 2], raw={'control_mode_fallback_fraction': [0.0, 0.0], 'eens_critical_kwh': [0.0, 0.0], 'eens_kwh': [0.0025002632967018536, 0.0021529139628340644], 'islanded_tick_fraction': [0.0, 0.0], 'mean_control_quality': [0.9684310189810373, 0.9728167428935093], 'mean_freq_hz': [60.000768389577026, 60.00692153723287], 'mean_key_rate_bps': [723.0989376695283, 752.8998372495763], 'mean_qber': [0.030660676042129357, 0.028498577727953948], 'mean_served_kw': [524.9996840439577, 525.4165032445991], 'mean_shed_kw': [3.000315956042224, 2.5834967554008776], 'n_ticks': [3.0, 3.0], 'served_kwh': [0.4374997367032981, 0.43784708603716593]}, n=2)\"\n}\n",
+    "stderr": ""
+  },
+  {
+    "name": "cli info --help",
+    "command": "/usr/local/bin/python3.11 -m quam.cli info --help",
+    "returncode": 0,
+    "stdout": "usage: quam info [-h]\n\noptions:\n  -h, --help  show this help message and exit\n",
+    "stderr": ""
+  },
+  {
+    "name": "cli list --help",
+    "command": "/usr/local/bin/python3.11 -m quam.cli list --help",
+    "returncode": 0,
+    "stdout": "usage: quam list [-h] [--json]\n                 {attacks,defenses,protocols,feeders,archetypes,slots}\n\npositional arguments:\n  {attacks,defenses,protocols,feeders,archetypes,slots}\n\noptions:\n  -h, --help            show this help message and exit\n  --json                machine-readable output\n",
+    "stderr": ""
+  },
+  {
+    "name": "cli describe --help",
+    "command": "/usr/local/bin/python3.11 -m quam.cli describe --help",
+    "returncode": 0,
+    "stdout": "usage: quam describe [-h] [--json] name\n\npositional arguments:\n  name\n\noptions:\n  -h, --help  show this help message and exit\n  --json\n",
+    "stderr": ""
+  },
+  {
+    "name": "cli run --help",
+    "command": "/usr/local/bin/python3.11 -m quam.cli run --help",
+    "returncode": 0,
+    "stdout": "usage: quam run [-h] [--set KEY=VALUE] [--json [PATH]] [--describe]\n                [--no-validate]\n                [scenario]\n\npositional arguments:\n  scenario         scenario .yaml/.json, or '-' for JSON on stdin (default:\n                   baseline)\n\noptions:\n  -h, --help       show this help message and exit\n  --set KEY=VALUE  override a field or param; dotted paths nest into params\n                   (e.g. --set industroyer.mode=flood)\n  --json [PATH]    write the full summary as JSON ('-' for stdout)\n  --describe       print the scenario before running\n  --no-validate    run even if the preflight finds blocking issues\n",
+    "stderr": ""
+  },
+  {
+    "name": "cli batch --help",
+    "command": "/usr/local/bin/python3.11 -m quam.cli batch --help",
+    "returncode": 0,
+    "stdout": "usage: quam batch [-h] [--set KEY=VALUE] [--seeds SEEDS] [scenario]\n\npositional arguments:\n  scenario         scenario .yaml/.json, or '-' for JSON on stdin (default:\n                   baseline)\n\noptions:\n  -h, --help       show this help message and exit\n  --set KEY=VALUE  override a field or param; dotted paths nest into params\n                   (e.g. --set industroyer.mode=flood)\n  --seeds SEEDS    e.g. 1-8 or 1,3,7 (default: 1-8)\n",
+    "stderr": ""
+  },
+  {
+    "name": "cli sweep --help",
+    "command": "/usr/local/bin/python3.11 -m quam.cli sweep --help",
+    "returncode": 0,
+    "stdout": "usage: quam sweep [-h] [--set KEY=VALUE] --param PARAM --values VALUES\n                  [--seeds SEEDS]\n                  [scenario]\n\npositional arguments:\n  scenario         scenario .yaml/.json, or '-' for JSON on stdin (default:\n                   baseline)\n\noptions:\n  -h, --help       show this help message and exit\n  --set KEY=VALUE  override a field or param; dotted paths nest into params\n                   (e.g. --set industroyer.mode=flood)\n  --param PARAM    param path, e.g. quantum_base_qber\n  --values VALUES  comma-separated values\n  --seeds SEEDS\n",
+    "stderr": ""
+  },
+  {
+    "name": "cli regression --help",
+    "command": "/usr/local/bin/python3.11 -m quam.cli regression --help",
+    "returncode": 0,
+    "stdout": "usage: quam regression [-h]\n\noptions:\n  -h, --help  show this help message and exit\n",
+    "stderr": ""
+  },
+  {
+    "name": "cli verify --help",
+    "command": "/usr/local/bin/python3.11 -m quam.cli verify --help",
+    "returncode": 0,
+    "stdout": "usage: quam verify [-h] [--quick]\n\noptions:\n  -h, --help  show this help message and exit\n  --quick     short smoke run\n",
+    "stderr": ""
+  },
+  {
+    "name": "cli bench --help",
+    "command": "/usr/local/bin/python3.11 -m quam.cli bench --help",
+    "returncode": 0,
+    "stdout": "usage: quam bench [-h] [--quick]\n\noptions:\n  -h, --help  show this help message and exit\n  --quick     short smoke run\n",
+    "stderr": ""
+  },
+  {
+    "name": "cli reproduce --help",
+    "command": "/usr/local/bin/python3.11 -m quam.cli reproduce --help",
+    "returncode": 0,
+    "stdout": "usage: quam reproduce [-h]\n\noptions:\n  -h, --help  show this help message and exit\n",
+    "stderr": ""
+  },
+  {
+    "name": "cli figures --help",
+    "command": "/usr/local/bin/python3.11 -m quam.cli figures --help",
+    "returncode": 0,
+    "stdout": "usage: quam figures [-h] [--out OUT] [--only E1,E3] [--quick] [--no-figures]\n\noptions:\n  -h, --help    show this help message and exit\n  --out OUT     output directory (default: artifacts)\n  --only E1,E3  comma-separated experiment keys (default: all)\n  --quick       shortened horizons for a smoke run\n  --no-figures  tables only, skip matplotlib\n",
+    "stderr": ""
+  },
+  {
+    "name": "configuration",
+    "command": "/usr/local/bin/python3.11 -c \"$(cat docs/examples/configuration.txt)\"",
+    "returncode": 0,
+    "stdout": "small_site analytic\n",
+    "stderr": ""
+  }
+]

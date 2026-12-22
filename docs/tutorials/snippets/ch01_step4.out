@@ -1,0 +1,4 @@
+{"scenario": {"name": "first", "seed": 7, "horizon_s": 5, "n_microgrids": 3}, "eens_kwh": 0.0005798169837435314}
+same seed, same result: True
+seed 8, same result:    False
+EENS seed 7: 0.000580  seed 8: 0.000148

@@ -1,0 +1,7 @@
+t_s  loss  congestion_drops  peak_queue_delay_ms
+  0     0                 0                  0.2
+  1     1                 0                 26.4
+  2     2                 0                 26.4
+  3     2                94               1200.0
+  4     4               187               1200.0
+  5     4               290               1200.0

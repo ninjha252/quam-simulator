@@ -1,0 +1,3 @@
+True
+Intermittent telemetry dropout on control links.
+options: rate=0.1

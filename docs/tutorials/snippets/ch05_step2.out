@@ -1,0 +1,7 @@
+ideal      qber=0.0110  key_rate= 1024.7 bit/s
+realistic  qber=0.0340  key_rate=  663.2 bit/s
+
+detector efficiency  0.045
+dark count yield     1.7e-06
+detector error       0.033
+fibre loss           0.21 dB/km

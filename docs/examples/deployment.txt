@@ -1,0 +1,8 @@
+from quam.deploy.spec import DeploymentSpec
+from quam.deploy.validate import validate_or_raise
+from quam.deploy import run_deployment
+from quam.analysis.scale import make_large_deployment
+spec = DeploymentSpec.from_dict(make_large_deployment(2, power_backend="analytic", horizon_s=3))
+validate_or_raise(spec)
+result = run_deployment(spec)
+print(len(spec.microgrids), round(result["served_kwh"], 6))

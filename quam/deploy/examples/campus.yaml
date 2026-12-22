@@ -1,0 +1,69 @@
+# Campus microgrid archetype — realistic-but-generic, NOT a specific
+# vendor's system. Class-anchored to NREL REopt campus/DoD-installation
+# microgrids: ~1 MW-class PV + BESS paired with a clean baseload (SOFC fuel
+# cell) + dispatchable gas/diesel backup, sustaining a critical (compute/
+# research) load through outages. 3 campus buildings (microgrids) on a small
+# custom MV feeder, coordinated over a consensus inter-MGCC topology.
+#
+# Run it:  python3 -c "from quam.deploy import run_deployment; \
+# print(run_deployment('quam/deploy/examples/campus.yaml'))"
+#
+# HONEST FRAMING: this is a pre-feasibility, first-pass model (per-tick
+# steady-state AC power flow + energy balance), NOT a digital twin, dynamic/
+# EMT, or protection-coordination study. The quantum defenses model a
+# forward-looking "if these control links were QKD/QDS-secured" upgrade, not
+# what vendors ship today.
+
+name: campus_archetype
+seed: 7
+horizon_s: 120.0
+step_s: 1.0
+power_backend: solver          # AC power flow -> bus voltages
+quantum_backend: analytic
+
+feeder:                        # small custom MV feeder: PCC + 3 building buses
+  buses:
+    - {name: pcc, vn_kv: 20.0}
+    - {name: b0,  vn_kv: 20.0}
+    - {name: b1,  vn_kv: 20.0}
+    - {name: b2,  vn_kv: 20.0}
+  lines:
+    - {name: l0, from_bus: pcc, to_bus: b0, length_km: 0.4, r: 0.4, x: 0.3, c_nf: 0.0, max_i_ka: 1.0}
+    - {name: l1, from_bus: b0,  to_bus: b1, length_km: 0.4, r: 0.4, x: 0.3, c_nf: 0.0, max_i_ka: 1.0}
+    - {name: l2, from_bus: b1,  to_bus: b2, length_km: 0.4, r: 0.4, x: 0.3, c_nf: 0.0, max_i_ka: 1.0}
+  pcc: pcc
+  injection_scale: 10.0
+
+microgrids:
+  - name: mg0                  # main campus + high-performance compute center
+    bus: b0
+    load: {base_load_kw: 1200, critical_load_kw: 700, flexible_load_kw: 300, import_cap_kw: 400}
+    ders:
+      - {kind: solar,     role: generator, capacity_kw: 1000, bus: b0}    # ~1 MW PV (NREL REopt scale)
+      - {kind: battery,   role: storage,   capacity_kw: 1000, bus: b0, params: {capacity_kwh: 1250, init_kwh: 625}}
+      - {kind: fuel_cell, role: generator, capacity_kw: 400,  bus: b0, params: {availability: 0.92}}  # SOFC baseload
+      - {kind: gas,       role: generator, capacity_kw: 600,  bus: b0,
+         params: {ramp_rate_frac_per_s: 0.0167, min_load_frac: 0.30, fuel_tank_kwh: 40000}}
+  - name: mg1                  # secondary campus cluster
+    bus: b1
+    load: {base_load_kw: 500, critical_load_kw: 250, flexible_load_kw: 150, import_cap_kw: 200}
+    ders:
+      - {kind: solar,   role: generator, capacity_kw: 400, bus: b1}
+      - {kind: battery, role: storage,   capacity_kw: 400, bus: b1, params: {capacity_kwh: 800, init_kwh: 400}}
+      - {kind: diesel,  role: generator, capacity_kw: 500, bus: b1,
+         params: {ramp_rate_frac_per_s: 0.0167, min_load_frac: 0.30, fuel_tank_kwh: 30000}}
+  - name: mg2                  # research annex + EV fleet charging
+    bus: b2
+    load: {base_load_kw: 350, critical_load_kw: 150, flexible_load_kw: 100, import_cap_kw: 150}
+    ders:
+      - {kind: solar,       role: generator, capacity_kw: 300, bus: b2}
+      - {kind: battery,     role: storage,   capacity_kw: 250, bus: b2, params: {capacity_kwh: 500, init_kwh: 250}}
+      - {kind: diesel,      role: generator, capacity_kw: 300, bus: b2,
+         params: {ramp_rate_frac_per_s: 0.0167, fuel_tank_kwh: 20000}}
+      - {kind: ev_charging, role: load, bus: b2,          # capacity derived: 30 * 7.2 = 216 kW
+         params: {n_ports: 30, port_kw: 7.2, peak_hour: 13, controllable: true, max_defer_frac: 0.2}}
+
+comms:
+  coordination: consensus      # 3 MGCCs -> the inter-MGCC quantum-defense vehicle
+  size_tier: ieee34
+  qkd_links: [mg0-mg1, mg1-mg2]   # forward-looking: these inter-MGCC links are QKD-capable

@@ -1,0 +1,8 @@
+from quam import Scenario
+scenario = (Scenario(name="first-run", seed=7, horizon_s=5, step_s=1)
+            .with_power("analytic").with_quantum("analytic")
+            .with_comms("layered"))
+result = scenario.run()
+assert result.backend == "analytic"
+assert result.quantum_backend == "analytic"
+print(result.name, round(result.served_kwh, 6), round(result.eens_kwh, 6))

@@ -1,0 +1,18 @@
+bricked converters: mg1, mg2
+
+      0 s  foothold         attacker holds ICS-network credentials (precondition for later stages)
+    150 s  hmi_hijack       breaker-open command to mg1
+    153 s  hmi_hijack       mg1: open command accepted by the gate, load shed
+    153 s  converter_brick  mg1: manual restoration scheduled
+    180 s  hmi_hijack       breaker-open command to mg2
+    183 s  hmi_hijack       mg2: open command accepted by the gate, load shed
+    183 s  converter_brick  mg2: manual restoration scheduled
+    210 s  hmi_hijack       breaker-open command to mg3
+    213 s  hmi_hijack       mg3: open command accepted by the gate, load shed
+    213 s  recovery         mg3: remote restore possible
+    240 s  wiper            operator workstations wiped
+    240 s  ups              control-center UPS disrupted
+    240 s  comms_denial     control-network flood active
+   1413 s  recovery         mg1: breaker closed manually
+   1443 s  recovery         mg2: breaker closed manually
+   2042 s  recovery         mg3: remote restore delivered

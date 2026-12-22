@@ -1,0 +1,8 @@
+from time import perf_counter
+from quam.analysis.scale import make_large_deployment
+from quam.deploy import run_deployment
+for n in (1, 2, 4):
+    spec = make_large_deployment(n, power_backend="analytic", horizon_s=3, seed=7)
+    start = perf_counter()
+    result = run_deployment(spec)
+    print(n, len(spec["feeder"]["buses"]), round(perf_counter() - start, 4), result["backend"])

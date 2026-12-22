@@ -1,0 +1,18 @@
+from quam import Scenario, ComponentSpec, register_attack, register_defense, register_provider, register_qkd_protocol
+from quam.core.interfaces import Provider
+from quam.quantum.qkd_protocols import ProtocolSpec
+class Observer(Provider):
+    name = "example_observer"
+    def setup(self, scenario, rng):
+        self.ticks = 0
+    def step(self, world):
+        self.ticks += 1
+register_attack(ComponentSpec(name="example_attack", kind="attack", params_key="example_attack", summary="Example configuration only"))
+register_defense(ComponentSpec(name="example_defense", kind="defense", params_key="example_defense", summary="Example configuration only"))
+register_provider("example_observer", Observer, before="power")
+register_qkd_protocol(ProtocolSpec("example_qkd", "Example curve", 0.09, 0.5,
+                                 "example", False, "standard", "Illustrative parameters"))
+scenario = (Scenario(seed=7, horizon_s=3).with_attack("example_attack")
+            .with_defense("example_defense").with_provider("example_observer")
+            .with_quantum("analytic", protocol="example_qkd"))
+print(scenario.run().qkd_protocol)

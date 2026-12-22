@@ -1,0 +1,8 @@
+from quam.quantum.analytic import h2, secret_fraction_bb84
+from quam import Scenario
+import json
+assert abs(h2(0.5) - 1) < 1e-12
+assert secret_fraction_bb84(0.5) == 0
+scenario = Scenario(seed=7, horizon_s=3)
+assert json.dumps(scenario.run().to_dict(), sort_keys=True) == json.dumps(scenario.run().to_dict(), sort_keys=True)
+print("entropy, secret-fraction boundary, and repeatability checks passed")

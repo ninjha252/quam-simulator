@@ -1,0 +1,5 @@
+false_allow_rate       1.00
+EENS                   0.0559 kWh
+signature backend      ml_dsa_65
+signatures made        1  (3309 bytes)
+key exchange           ML-KEM-768, 4096 secret bits established

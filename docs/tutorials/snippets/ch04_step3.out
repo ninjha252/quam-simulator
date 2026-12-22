@@ -1,0 +1,3 @@
+no jitter  mean jitter   0.00 ms  on_time 163  late 0
+jitter x1  mean jitter   5.58 ms  on_time 163  late 0
+jitter x5  mean jitter  27.89 ms  on_time 163  late 0

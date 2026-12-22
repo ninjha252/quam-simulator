@@ -1,0 +1,15 @@
+{
+  "name": "remote_island",
+  "seed": 7,
+  "horizon_s": 8,
+  "n_microgrids": 3,
+  "coordination": "decentralized",
+  "params": {
+    "power_backend": "analytic",
+    "comms_backend": "layered",
+    "quantum_backend": "analytic",
+    "qkd_protocol": "six_state",
+    "quantum_link_distance_km": 60,
+    "quantum_base_qber": 0.04
+  }
+}

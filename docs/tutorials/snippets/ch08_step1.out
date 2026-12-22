@@ -1,0 +1,3 @@
+provider class: SensorDropout
+provider name:  sensor_dropout
+methods:        setup, step

@@ -1,0 +1,5 @@
+variant      EENS kWh  false_allow  key bits
+undefended     0.0559         1.00  none
+pqc            0.0559         1.00  4096 (ML-KEM sessions)
+qds            0.0009         0.00  768 per signed command
+augmented      0.0009         0.00  768 per signed command

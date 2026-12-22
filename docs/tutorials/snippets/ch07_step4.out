@@ -1,0 +1,2 @@
+sl4 only         false_allow_rate=1.00  EENS=0.0559 kWh
+sl4 + qds + qma  false_allow_rate=0.00  EENS=0.0009 kWh

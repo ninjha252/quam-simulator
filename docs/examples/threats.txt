@@ -1,0 +1,7 @@
+from quam import Scenario, describe_attack
+info = describe_attack("industroyer")
+scenario = (Scenario(seed=7, horizon_s=5).with_comms("ns3")
+            .with_dynamics().with_attack("industroyer", mode="iec104", start_s=1))
+scenario.check()
+result = scenario.run()
+print(info["name"], sorted(result.stats("industroyer")))

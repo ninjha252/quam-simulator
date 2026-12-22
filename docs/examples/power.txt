@@ -1,0 +1,6 @@
+from quam import Scenario
+result = (Scenario(seed=7, horizon_s=3)
+          .with_power("analytic", base_load_kw=120)
+          .with_dynamics().run())
+assert result.served_kwh >= 0
+print(result.backend, round(result.served_kwh, 6), result.collapsed)

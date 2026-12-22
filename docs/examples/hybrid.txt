@@ -1,0 +1,13 @@
+from quam.hybrid.packet import encode, decode, TestSealer, ReplayGuard
+from quam.hybrid.types import Mode
+from quam.hybrid.baselines import SchemaBaseline
+xml = "<root><value>example</value></root>"
+print(sorted(SchemaBaseline().detect(xml)))
+sealer = TestSealer(b"example-key")
+packet = encode(xml, {"/root[1]/value[1]": Mode.M1}, method="POST", target="/demo",
+                host="example.invalid", txn_id="demo", counter=1, sealer=sealer,
+                mac_key=b"example-mac", seed=7)
+restored = decode(packet.http_bytes(), {}, {}, sealer=sealer,
+                  mac_key=b"example-mac", replay=ReplayGuard())
+assert restored.xml == xml
+print(restored.xml)
