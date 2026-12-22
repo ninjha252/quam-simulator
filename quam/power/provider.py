@@ -206,7 +206,8 @@ class AnalyticPowerProvider(PowerProvider):
             dcfg = dict(dyn) if isinstance(dyn, dict) else {}
             tcfg = TransientDynamicsConfig()
             for _fld in ("h_smr_s", "h_gfm_inverter_s", "h_gfl_s", "d_pu_per_hz",
-                         "droop_pct", "t_response_s", "ufls_relay_delay_s", "ufls_enabled",
+                         "droop_pct", "t_response_s", "governor_model",
+                         "gov_t1_s", "gov_t2_s", "gov_t3_s", "ufls_relay_delay_s", "ufls_enabled",
                          "normal_band_hz", "ufls_threshold_hz"):
                 if _fld in dcfg:
                     setattr(tcfg, _fld, dcfg[_fld])

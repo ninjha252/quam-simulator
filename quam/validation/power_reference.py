@@ -30,8 +30,9 @@ def derive_quam_params(case: dict) -> dict:
                   lead-lag (1+T2 s)/(1+T3 s):  T1 + T3 - T2, weighted by 1/R_i. A single
                   first-order lag has delay = its time constant, so this is the QuAM
                   ``t_response_s`` whose step response has the same mean delay.
-    The turbine lead-lag (instant partial response) cannot be represented by QuAM's
-    first-order actuator: a known structural difference, reported not tuned.
+    The default first-order actuator cannot represent the turbine lead-lag (instant partial
+    response): a known structural difference, reported not tuned. The optional ``tgov1``
+    governor does represent it, using gov_t{1,2,3}_s = the 1/R-weighted means of T1, T2, T3.
     """
     sb = float(case["sbase_mva"])
     gens = case["generators"]
@@ -47,11 +48,13 @@ def derive_quam_params(case: dict) -> dict:
     r_sys = 1.0 / inv_r
     t_e_i = [float(g["T1"]) + float(g["T3"]) - float(g["T2"]) for g in govs]
     tau = sum(wi * ti for wi, ti in zip(w, t_e_i)) / sum(w)
+    gov_t = [sum(wi * float(g[k]) for wi, g in zip(w, govs)) / sum(w) for k in ("T1", "T2", "T3")]
     p_gen0_mw = sum(case["governor_pout_initial_sysbase"]) * sb
     return {
         "s_base_mva": s_base, "H_sys_s": h_sys, "D_sys_pu": d_sys,
         "R_sys_pu": r_sys, "droop_pct": 100.0 * r_sys,
         "tau_gov_elmore_s": tau, "tau_gov_per_unit_s": t_e_i,
+        "gov_t1_s": gov_t[0], "gov_t2_s": gov_t[1], "gov_t3_s": gov_t[2],
         "p_gen0_mw": p_gen0_mw,
         "fn_hz": float(case["fn_hz"]),
         "step_mw": float(case["disturbance"]["mw"]),
@@ -64,13 +67,23 @@ def derive_quam_params(case: dict) -> dict:
 # 2. QuAM side
 # ---------------------------------------------------------------------------
 
-def run_quam_trace(par: dict, tf_s: float, dt_s: float = 0.02):
-    """Return (t, f_hz, extras) from QuAM's TransientDynamics for the load step."""
+def run_quam_trace(par: dict, tf_s: float, dt_s: float = 0.02, *, governor_model: str = "lag"):
+    """Return (t, f_hz, extras) from QuAM's TransientDynamics for the load step.
+
+    ``governor_model`` "lag" (default) uses the first-order lag with t_response_s; "tgov1"
+    uses the valve lag plus turbine lead-lag with the gov_t{1,2,3}_s constants of ``par``.
+    """
     from quam.power.dynamics import TransientDynamics, TransientDynamicsConfig
     cfg = TransientDynamicsConfig(
         f_nominal_hz=par["fn_hz"], h_smr_s=par["H_sys_s"], d_pu_per_hz=par["D_sys_pu"],
         droop_pct=par["droop_pct"], t_response_s=par["tau_gov_elmore_s"],
         ufls_enabled=False)
+    if governor_model == "tgov1":
+        cfg.governor_model = "tgov1"
+        cfg.gov_t1_s, cfg.gov_t2_s, cfg.gov_t3_s = (
+            par["gov_t1_s"], par["gov_t2_s"], par["gov_t3_s"])
+    elif governor_model != "lag":
+        raise ValueError(f"unknown governor_model {governor_model!r}")
     p_kw = par["s_base_mva"] * 1000.0
     dyn = TransientDynamics(
         cfg=cfg, p_rated_kw=p_kw, seed=0, dt_int_s=0.01,

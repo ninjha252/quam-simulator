@@ -198,6 +198,13 @@ class TransientDynamicsConfig(FrequencyDynamicsConfig):
     # droop arrests it a few seconds later -> a GENUINE frequency nadir + recovery, not a
     # stiff instantaneous relaxation. [CITED IEEE 1547-2018 default Tresponse = 5 s].
     t_response_s: float = 5.0
+    # Optional detailed governor (opt-in). "lag" keeps the first-order lag above; "tgov1"
+    # uses valve lag T1 and turbine lead-lag (1+T2 s)/(1+T3 s). Values are those of the ANDES
+    # IEEE 14-bus case. t_response_s is unused in tgov1 mode.
+    governor_model: str = "lag"   # "lag" (default) or "tgov1"
+    gov_t1_s: float = 0.05
+    gov_t2_s: float = 1.0
+    gov_t3_s: float = 2.1
 
     # --- staged UFLS — (threshold_hz, shed_frac); SEL/Xcel 3-stage [CITED] ---
     ufls_stages: tuple = ((59.3, 0.10), (59.0, 0.10), (58.7, 0.10))
@@ -237,6 +244,12 @@ class TransientDynamics(FrequencyDynamics):
         self.tcfg: TransientDynamicsConfig = (
             self.cfg if isinstance(self.cfg, TransientDynamicsConfig) else TransientDynamicsConfig()
         )
+        gm = self.tcfg.governor_model
+        if gm not in ("lag", "tgov1"):
+            raise ValueError(f"unknown governor_model {gm!r} (use 'lag' or 'tgov1')")
+        if gm == "tgov1" and (self.tcfg.gov_t1_s <= 0 or self.tcfg.gov_t3_s <= 0
+                              or self.tcfg.gov_t2_s < 0):
+            raise ValueError("tgov1 needs gov_t1_s > 0, gov_t3_s > 0 and gov_t2_s >= 0")
         self.disturbances: List[dict] = list(disturbances or [])
         self.der_category = str(der_category).upper()
         self.dt_int_s = max(1e-4, float(dt_int_s))
@@ -254,6 +267,8 @@ class TransientDynamics(FrequencyDynamics):
         self.ufls_shed_frac: float = 0.0
         self._ufls_breach_t: dict = {}       # stage_idx -> internal time f first breached its threshold
         self._droop_state: float = 0.0       # first-order governor/actuator output (pu)
+        self._gov_valve: float = 0.0         # tgov1 valve position (pu)
+        self._gov_lag: float = 0.0           # tgov1 turbine lag state (pu)
         self.der_tripped: bool = False
         self.island_collapsed: bool = False
         self.t_collapse_s: Optional[float] = None
@@ -460,8 +475,14 @@ class TransientDynamics(FrequencyDynamics):
             # first-order actuator lag (Tresponse) -> inertia governs the initial fall,
             # droop ramps in and arrests it a few seconds later (the real nadir mechanism).
             droop_cmd = max(-0.3, min(0.3, -(1.0 / R) * (self.delta_f / f0)))
-            tau_g = max(dt_int, self.tcfg.t_response_s)
-            self._droop_state += (droop_cmd - self._droop_state) * (dt_int / tau_g)
+            if self.tcfg.governor_model == "tgov1":
+                t1, t2, t3 = self.tcfg.gov_t1_s, self.tcfg.gov_t2_s, self.tcfg.gov_t3_s
+                self._gov_valve += (droop_cmd - self._gov_valve) * dt_int / max(dt_int, t1)
+                self._gov_lag += (self._gov_valve - self._gov_lag) * dt_int / max(dt_int, t3)
+                self._droop_state = self._gov_lag + (t2 / t3) * (self._gov_valve - self._gov_lag)
+            else:
+                tau_g = max(dt_int, self.tcfg.t_response_s)
+                self._droop_state += (droop_cmd - self._droop_state) * (dt_int / tau_g)
             damping = D * (self.delta_f / f0)
             accel = (delta_p + self._droop_state - damping) * f0 / (2.0 * H)  # Hz/s (fwd Euler; dt_int<<τ)
 
