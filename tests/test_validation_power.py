@@ -6,7 +6,8 @@ from pathlib import Path
 
 import pytest
 
-from quam.validation import power_reference as pr
+pytest.importorskip("numpy")
+from quam.validation import power_reference as pr  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 

@@ -6,6 +6,8 @@ import builtins
 import sys
 from types import SimpleNamespace
 
+import pytest
+
 from quam.comms.messages import ActionType, ControlAction, Message, MsgType
 from quam.crypto import mldsa
 from quam.defenses.gates import GateConfig, PolicyGate
@@ -35,6 +37,7 @@ def verdict(gate: PolicyGate, msg: Message, now_s: int = 5) -> str:
 
 
 def test_valid_signed_command_and_tampering() -> None:
+    pytest.importorskip("dilithium_py")
     signer, verifier = pair()
     gate = PolicyGate(GateConfig(require_pqc_signature=True), pqc_verifier=verifier)
     msg = command()
@@ -132,6 +135,7 @@ def test_marker_mode_and_missing_library_fallback(monkeypatch) -> None:
 
 
 def test_stolen_key_attack_passes_public_scenario_gate() -> None:
+    pytest.importorskip("dilithium_py")
     from quam.api import Scenario
 
     def run(compromise: str):
@@ -174,6 +178,7 @@ def test_seeded_keys_and_signatures_are_reproducible() -> None:
 
 
 def test_same_seed_produces_identical_result_json() -> None:
+    pytest.importorskip("dilithium_py")
     from quam.api import Scenario
 
     scenario = (Scenario(name="mldsa_seed", horizon_s=12.0, n_microgrids=3,
