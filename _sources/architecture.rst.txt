@@ -36,6 +36,58 @@ Layers and responsibilities
 * **Analysis and verification:** multi-seed summaries, sweeps, scale fixtures,
   correctness checks, and runtime measurement.
 
+Inside the layers
+-----------------
+
+Each diagram below shows one layer: what it reads from the shared state (left),
+the models inside it (middle) and what it writes back (right). Dashed boxes are
+optional models that a scenario switches on.
+
+Power
+~~~~~
+
+.. figure:: _static/layers/layer_power.svg
+   :alt: The power layer reads accepted commands, control quality, lost generation and load surges; runs control and dispatch, frequency dynamics, protection and an optional AC power flow; and writes served and shed load, frequency and its rate of change, bus voltages and line flows.
+   :width: 100%
+
+   The power layer. Attacks reach it only as a power imbalance (lost generation
+   or a load surge), and accepted commands set a floor on the shed load.
+
+Communication
+~~~~~~~~~~~~~
+
+.. figure:: _static/layers/layer_comms.svg
+   :alt: The communication layer reads messages sent and the link error rate; routes each message class over the chosen layout with delay, jitter, queueing and loss, with an optional persistent queue and protocol frames; and writes delivered messages, control quality and link delay and loss.
+   :width: 100%
+
+   The communication layer. A high error rate on a quantum-secured hop lengthens
+   the wait for key material, which is how an attack on a link reaches the
+   control loop.
+
+Quantum
+~~~~~~~
+
+.. figure:: _static/layers/layer_quantum.svg
+   :alt: The quantum layer reads attacks on links and key use; models hardware, protocol, the link and a key pool per link, with an optional SeQUeNCe backend; and writes the error rate, fidelity, key rate and key pool level.
+   :width: 100%
+
+   The quantum layer. BB84 with decoy states is the reference protocol; other
+   protocols can be selected for comparison.
+
+Attacks and defenses
+~~~~~~~~~~~~~~~~~~~~
+
+.. figure:: _static/layers/layer_attdef.svg
+   :alt: The attack layer injects forged, replayed and flooded messages, false readings and GPS spoofing, and disturbs the grid and the quantum links. The defense layer authenticates, checks and, for critical commands, uses shared signing or agreement, and writes accepted commands and allow and block counts.
+   :width: 100%
+
+   The attack and defense layers. Only commands that a defense accepts reach the
+   power layer, and the counts of allowed and blocked messages are kept
+   separately for attack and legitimate traffic.
+
+Execution order
+---------------
+
 The diagram numbers the built-in execution order and groups the slots into domain lanes, so the lanes are not contiguous stages. Inspect
 ``quam.scenarios.runner.CHAIN_SLOTS`` for insertion anchors and
 ``build_providers`` for construction. The default provider chain is

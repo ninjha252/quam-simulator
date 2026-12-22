@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="706" height="352" viewBox="0 0 706 352" role="img" aria-labelledby="title desc">
+<title id="title">QuAM power grid layer</title>
+<desc id="desc">Inside the power grid layer: what it reads from the shared state, its internal blocks, and what it writes back.</desc>
+<defs>
+  <marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1 L7 4 L1 7 Z" fill="#444"/></marker>
+</defs>
+<style type="text/css"><![CDATA[
+text { font-family: Helvetica, Arial, sans-serif; font-size: 13.5px; fill: #1c1c1c; }
+.h { font-size: 15px; font-weight: bold; }
+.n { font-size: 13.5px; font-style: italic; fill: #444; }
+.b { fill: #ffffff; stroke: #444; stroke-width: 1.1; }
+.g { fill: #ececec; stroke: #444; stroke-width: 1.1; }
+.p { fill: #e8f0f8; stroke: #444; stroke-width: 1.1; }
+.s { fill: #f9ede3; stroke: #444; stroke-width: 1.1; }
+.o { fill: #ffffff; stroke: #444; stroke-width: 1.1; stroke-dasharray: 5 3; }
+.l { fill: none; stroke: #444; stroke-width: 1.1; }
+]]></style>
+<rect width="706" height="352" fill="white"/>
+<rect x="172.0" y="24.0" width="362.0" height="321.5" class="p"/>
+<rect x="184.0" y="58.0" width="338.0" height="86.2" class="b"/>
+<rect x="184.0" y="170.2" width="163.0" height="69.7" class="b"/>
+<rect x="359.0" y="170.2" width="163.0" height="86.2" class="b"/>
+<rect x="184.0" y="282.3" width="338.0" height="53.2" class="o"/>
+<path class="l" d="M271.5 144.2 L265.5 170.2" marker-end="url(#a)"/>
+<path class="l" d="M434.5 144.2 L440.5 170.2" marker-end="url(#a)"/>
+<path class="l" d="M347.0 205.0 L359.0 205.0" marker-start="url(#a)" marker-end="url(#a)"/>
+<rect x="0.0" y="43.2" width="148.0" height="37.5" class="b"/>
+<path class="l" d="M148.0 62.0 L172.0 62.0" marker-end="url(#a)"/>
+<rect x="0.0" y="99.2" width="148.0" height="37.5" class="b"/>
+<path class="l" d="M148.0 118.0 L172.0 118.0" marker-end="url(#a)"/>
+<rect x="0.0" y="177.2" width="148.0" height="54.0" class="b"/>
+<path class="l" d="M148.0 204.2 L172.0 204.2" marker-end="url(#a)"/>
+<rect x="558.0" y="74.1" width="148.0" height="54.0" class="b"/>
+<path class="l" d="M534.0 101.1 L558.0 101.1" marker-end="url(#a)"/>
+<rect x="558.0" y="178.0" width="148.0" height="54.0" class="b"/>
+<path class="l" d="M534.0 205.0 L558.0 205.0" marker-end="url(#a)"/>
+<rect x="558.0" y="281.9" width="148.0" height="54.0" class="b"/>
+<path class="l" d="M534.0 308.9 L558.0 308.9" marker-end="url(#a)"/>
+<text x="0" y="12" class="n">Read from shared state</text>
+<text x="558" y="12" class="n">Written to shared state</text>
+<text x="194.0" y="80.8" class="h">Control and dispatch</text>
+<text x="194.0" y="101.2">Droop control and coordinated setpoints</text>
+<text x="194.0" y="117.7">Solar, wind, reactor, battery, load</text>
+<text x="194.0" y="134.2">Load shedding on accepted commands</text>
+<text x="194.0" y="192.9" class="h">Frequency dynamics</text>
+<text x="194.0" y="213.4">Swing equation</text>
+<text x="194.0" y="229.8">Governor droop</text>
+<text x="369.0" y="192.9" class="h">Protection</text>
+<text x="369.0" y="213.4">Under-frequency</text>
+<text x="369.0" y="229.8">load shedding</text>
+<text x="369.0" y="246.3">Ride-through</text>
+<text x="194.0" y="305.1" class="h">AC power flow (optional)</text>
+<text x="194.0" y="325.5">Distribution feeder, state estimator</text>
+<text x="182.0" y="46.8" class="h">Power grid</text>
+<text x="10.0" y="64.7">Accepted commands</text>
+<text x="10.0" y="120.7">Control quality</text>
+<text x="10.0" y="198.7">Lost generation,</text>
+<text x="10.0" y="215.1">load surges</text>
+<text x="568.0" y="95.6">Served and</text>
+<text x="568.0" y="112.0">shed load</text>
+<text x="568.0" y="199.5">Frequency, rate</text>
+<text x="568.0" y="216.0">of change</text>
+<text x="568.0" y="303.4">Bus voltages,</text>
+<text x="568.0" y="319.9">line flows</text>
+</svg>

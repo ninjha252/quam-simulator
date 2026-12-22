@@ -50,6 +50,14 @@
 <li class="toctree-l1"><a class="reference internal" href="design-principles.html">Design principles</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Architecture</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="#layers-and-responsibilities">Layers and responsibilities</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#inside-the-layers">Inside the layers</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#power">Power</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#communication">Communication</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#quantum">Quantum</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#attacks-and-defenses">Attacks and defenses</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#execution-order">Execution order</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="tutorials/index.html">Tutorials</a></li>
@@ -124,6 +132,61 @@ communication architecture compiled into a scenario.</p></li>
 <li><p><strong>Analysis and verification:</strong> multi-seed summaries, sweeps, scale fixtures,
 correctness checks, and runtime measurement.</p></li>
 </ul>
+</section>
+<section id="inside-the-layers">
+<h2>Inside the layers<a class="headerlink" href="#inside-the-layers" title="Link to this heading"></a></h2>
+<p>Each diagram below shows one layer: what it reads from the shared state (left),
+the models inside it (middle) and what it writes back (right). Dashed boxes are
+optional models that a scenario switches on.</p>
+<section id="power">
+<h3>Power<a class="headerlink" href="#power" title="Link to this heading"></a></h3>
+<figure class="align-default" id="id1">
+<a class="reference internal image-reference" href="_images/layer_power.svg"><img alt="The power layer reads accepted commands, control quality, lost generation and load surges; runs control and dispatch, frequency dynamics, protection and an optional AC power flow; and writes served and shed load, frequency and its rate of change, bus voltages and line flows." src="_images/layer_power.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">The power layer. Attacks reach it only as a power imbalance (lost generation
+or a load surge), and accepted commands set a floor on the shed load.</span><a class="headerlink" href="#id1" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="communication">
+<h3>Communication<a class="headerlink" href="#communication" title="Link to this heading"></a></h3>
+<figure class="align-default" id="id2">
+<a class="reference internal image-reference" href="_images/layer_comms.svg"><img alt="The communication layer reads messages sent and the link error rate; routes each message class over the chosen layout with delay, jitter, queueing and loss, with an optional persistent queue and protocol frames; and writes delivered messages, control quality and link delay and loss." src="_images/layer_comms.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">The communication layer. A high error rate on a quantum-secured hop lengthens
+the wait for key material, which is how an attack on a link reaches the
+control loop.</span><a class="headerlink" href="#id2" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="quantum">
+<h3>Quantum<a class="headerlink" href="#quantum" title="Link to this heading"></a></h3>
+<figure class="align-default" id="id3">
+<a class="reference internal image-reference" href="_images/layer_quantum.svg"><img alt="The quantum layer reads attacks on links and key use; models hardware, protocol, the link and a key pool per link, with an optional SeQUeNCe backend; and writes the error rate, fidelity, key rate and key pool level." src="_images/layer_quantum.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">The quantum layer. BB84 with decoy states is the reference protocol; other
+protocols can be selected for comparison.</span><a class="headerlink" href="#id3" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="attacks-and-defenses">
+<h3>Attacks and defenses<a class="headerlink" href="#attacks-and-defenses" title="Link to this heading"></a></h3>
+<figure class="align-default" id="id4">
+<a class="reference internal image-reference" href="_images/layer_attdef.svg"><img alt="The attack layer injects forged, replayed and flooded messages, false readings and GPS spoofing, and disturbs the grid and the quantum links. The defense layer authenticates, checks and, for critical commands, uses shared signing or agreement, and writes accepted commands and allow and block counts." src="_images/layer_attdef.svg" style="width: 100%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">The attack and defense layers. Only commands that a defense accepts reach the
+power layer, and the counts of allowed and blocked messages are kept
+separately for attack and legitimate traffic.</span><a class="headerlink" href="#id4" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+</section>
+<section id="execution-order">
+<h2>Execution order<a class="headerlink" href="#execution-order" title="Link to this heading"></a></h2>
 <p>The diagram numbers the built-in execution order and groups the slots into domain lanes, so the lanes are not contiguous stages. Inspect
 <code class="docutils literal notranslate"><span class="pre">quam.scenarios.runner.CHAIN_SLOTS</span></code> for insertion anchors and
 <code class="docutils literal notranslate"><span class="pre">build_providers</span></code> for construction. The default provider chain is

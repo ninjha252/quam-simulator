@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="706" height="402" viewBox="0 0 706 402" role="img" aria-labelledby="title desc">
+<title id="title">QuAM quantum links layer</title>
+<desc id="desc">Inside the quantum links layer: what it reads from the shared state, its internal blocks, and what it writes back.</desc>
+<defs>
+  <marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1 L7 4 L1 7 Z" fill="#444"/></marker>
+</defs>
+<style type="text/css"><![CDATA[
+text { font-family: Helvetica, Arial, sans-serif; font-size: 13.5px; fill: #1c1c1c; }
+.h { font-size: 15px; font-weight: bold; }
+.n { font-size: 13.5px; font-style: italic; fill: #444; }
+.b { fill: #ffffff; stroke: #444; stroke-width: 1.1; }
+.g { fill: #ececec; stroke: #444; stroke-width: 1.1; }
+.p { fill: #e8f0f8; stroke: #444; stroke-width: 1.1; }
+.s { fill: #f9ede3; stroke: #444; stroke-width: 1.1; }
+.o { fill: #ffffff; stroke: #444; stroke-width: 1.1; stroke-dasharray: 5 3; }
+.l { fill: none; stroke: #444; stroke-width: 1.1; }
+]]></style>
+<rect width="706" height="402" fill="white"/>
+<rect x="172.0" y="24.0" width="362.0" height="372.3" class="p"/>
+<rect x="184.0" y="58.0" width="163.0" height="69.7" class="b"/>
+<rect x="359.0" y="58.0" width="163.0" height="69.7" class="b"/>
+<rect x="184.0" y="149.7" width="338.0" height="69.7" class="b"/>
+<rect x="184.0" y="241.4" width="338.0" height="69.7" class="b"/>
+<rect x="184.0" y="333.1" width="338.0" height="53.2" class="o"/>
+<path class="l" d="M265.5 127.7 L265.5 149.7" marker-end="url(#a)"/>
+<path class="l" d="M440.5 127.7 L440.5 149.7" marker-end="url(#a)"/>
+<path class="l" d="M353.0 219.4 L353.0 241.4" marker-end="url(#a)"/>
+<rect x="0.0" y="134.9" width="148.0" height="37.5" class="b"/>
+<path class="l" d="M148.0 153.7 L172.0 153.7" marker-end="url(#a)"/>
+<rect x="0.0" y="236.6" width="148.0" height="37.5" class="b"/>
+<path class="l" d="M148.0 255.4 L172.0 255.4" marker-end="url(#a)"/>
+<rect x="558.0" y="143.8" width="148.0" height="37.5" class="b"/>
+<path class="l" d="M534.0 162.5 L558.0 162.5" marker-end="url(#a)"/>
+<rect x="558.0" y="199.8" width="148.0" height="37.5" class="b"/>
+<path class="l" d="M534.0 218.5 L558.0 218.5" marker-end="url(#a)"/>
+<rect x="558.0" y="275.5" width="148.0" height="37.5" class="b"/>
+<path class="l" d="M534.0 294.2 L558.0 294.2" marker-end="url(#a)"/>
+<text x="0" y="12" class="n">Read from shared state</text>
+<text x="558" y="12" class="n">Written to shared state</text>
+<text x="194.0" y="80.8" class="h">Hardware</text>
+<text x="194.0" y="101.2">Detector, dark counts,</text>
+<text x="194.0" y="117.7">fiber loss</text>
+<text x="369.0" y="80.8" class="h">Protocol</text>
+<text x="369.0" y="101.2">BB84 by default;</text>
+<text x="369.0" y="117.7">E91, SARG04, others</text>
+<text x="194.0" y="172.4" class="h">Link model</text>
+<text x="194.0" y="192.9">Distance loss, error rate (QBER),</text>
+<text x="194.0" y="209.4">secret fraction, key rate</text>
+<text x="194.0" y="264.1" class="h">Key pool</text>
+<text x="194.0" y="284.6">One per link; fills at the key rate,</text>
+<text x="194.0" y="301.1">drains when keys are used</text>
+<text x="194.0" y="355.8" class="h">Live backend (optional)</text>
+<text x="194.0" y="376.3">SeQUeNCe simulates BB84 on each link</text>
+<text x="182.0" y="46.8" class="h">Quantum links</text>
+<text x="10.0" y="156.4">Attacks on links</text>
+<text x="10.0" y="258.1">Key use</text>
+<text x="568.0" y="165.3">Error rate, fidelity</text>
+<text x="568.0" y="221.3">Key rate</text>
+<text x="568.0" y="297.0">Key pool level</text>
+</svg>

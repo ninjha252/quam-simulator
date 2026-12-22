@@ -64,10 +64,54 @@ is not converted to failure by that exit-code rule. Inspect the table before
 claiming external agreement. Output paths are chosen by the runner; its Python
 ``run(quick=False, out=...)`` interface can select an output directory.
 
+Comparison with published results and reference simulators
+----------------------------------------------------------
+
+**Quantum links.** With the detector and fiber parameters published by Ma et
+al. (PRA 72, 012326, 2005), the decoy-state model stops producing key at
+142.19 km, against the 142.05 km reported in that paper for the asymptotic
+decoy-state protocol. Measured data from Peng et al. (PRL 98, 010505, 2007)
+are used only where the paper reports every input: from the measured signal
+gain and background, the model predicts the gain of the weaker decoy pulses
+within 0.1 % and 1 %. The no-decoy distance (40 km against a published "about
+30 km") is an open discrepancy and is marked as an expected failure in the
+tests.
+
+.. figure:: _static/validation/fig_qkd_hardware.png
+   :alt: Secret key rate against fiber length on a log scale for ideal and realistic detectors. The realistic curve lies below the ideal one and drops to zero near 173 km; the ideal curve has no cutoff within the plotted range.
+   :width: 80%
+
+   Secret key rate of a BB84 link against fiber length. Realistic detectors
+   (dark counts and a 3.3 % intrinsic error) lower the rate and give the link a
+   finite reach of about 173 km.
+
+**Communication.** The same control and flood traffic was replayed in the
+packet-level simulator ns-3 on the controller-to-controller backbone. Without
+an attack, the default delivery model agrees with ns-3 to within 0.2 ms, the
+persistent queue to within about 3 ms, and the loss rates agree. When a
+link fails, a third of the messages miss their deadline in both simulators. At
+the flood strength used by the flood scenarios (about four times the link
+capacity), both simulators show that control messages in the flooded direction
+miss their deadline. For moderate floods the answer depends on how the flood
+arrives within a time step, and QuAM's persistent queue matches ns-3 when the
+flood arrives as a burst. QuAM books both directions of a link against one
+capacity, so it congests the direction opposite to a flood more than ns-3
+does.
+
+.. figure:: _static/validation/fig_network.png
+   :alt: Three bar charts comparing QuAM's two delivery models with four ns-3 replay variants for C37.118 messages in the flooded direction, showing mean delay, 95th percentile delay and deadline-miss rate for no attack and three flood strengths.
+   :width: 100%
+
+   C37.118 delivery in the flooded direction. ``quam_layered`` is the default
+   delivery model and ``quam_persistent_queue`` the optional persistent queue.
+   The ``ns3_*`` bars are ns-3 replays in which the flood arrives as a burst at
+   the start of each step (``burst``) or spread over the step (``paced``), with
+   a priority or a first-in first-out queue.
+
 Rerunning the gate
 ------------------
 
-These commands are **environment-dependent**. Full regression
+These commands have not been run as part of building this documentation. Full regression
 can exercise optional backends and subsystem side effects; the verification
 command writes report artifacts. Use a writable experiment checkout with the
 required local dependencies and model artifacts.

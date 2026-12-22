@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="706" height="444" viewBox="0 0 706 444" role="img" aria-labelledby="title desc">
+<title id="title">QuAM attack and defense layer</title>
+<desc id="desc">Inside the attack and defense layer: what it reads from the shared state, its internal blocks, and what it writes back.</desc>
+<defs>
+  <marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1 L7 4 L1 7 Z" fill="#444"/></marker>
+</defs>
+<style type="text/css"><![CDATA[
+text { font-family: Helvetica, Arial, sans-serif; font-size: 13.5px; fill: #1c1c1c; }
+.h { font-size: 15px; font-weight: bold; }
+.n { font-size: 13.5px; font-style: italic; fill: #444; }
+.b { fill: #ffffff; stroke: #444; stroke-width: 1.1; }
+.g { fill: #ececec; stroke: #444; stroke-width: 1.1; }
+.p { fill: #e8f0f8; stroke: #444; stroke-width: 1.1; }
+.s { fill: #f9ede3; stroke: #444; stroke-width: 1.1; }
+.o { fill: #ffffff; stroke: #444; stroke-width: 1.1; stroke-dasharray: 5 3; }
+.l { fill: none; stroke: #444; stroke-width: 1.1; }
+]]></style>
+<rect width="706" height="444" fill="white"/>
+<rect x="172.0" y="249.4" width="362.0" height="188.9" class="s"/>
+<rect x="172.0" y="24.0" width="362.0" height="195.4" class="s"/>
+<rect x="184.0" y="58.0" width="163.0" height="69.7" class="b"/>
+<rect x="359.0" y="58.0" width="163.0" height="69.7" class="b"/>
+<rect x="184.0" y="139.7" width="338.0" height="69.7" class="b"/>
+<rect x="184.0" y="283.4" width="338.0" height="53.2" class="b"/>
+<rect x="184.0" y="358.6" width="163.0" height="69.7" class="b"/>
+<rect x="359.0" y="358.6" width="163.0" height="69.7" class="b"/>
+<path class="l" d="M268.5 336.6 L268.5 358.6" marker-end="url(#a)"/>
+<path class="l" d="M347.0 393.4 L359.0 393.4" marker-end="url(#a)"/>
+<rect x="0.0" y="88.1" width="148.0" height="37.5" class="b"/>
+<path class="l" d="M148.0 106.8 L172.0 106.8" marker-end="url(#a)"/>
+<rect x="0.0" y="292.6" width="148.0" height="37.5" class="b"/>
+<path class="l" d="M148.0 311.4 L172.0 311.4" marker-end="url(#a)"/>
+<rect x="0.0" y="350.6" width="148.0" height="37.5" class="b"/>
+<path class="l" d="M148.0 369.4 L172.0 369.4" marker-end="url(#a)"/>
+<rect x="558.0" y="45.9" width="148.0" height="54.0" class="b"/>
+<path class="l" d="M534.0 72.8 L558.0 72.8" marker-end="url(#a)"/>
+<rect x="558.0" y="155.6" width="148.0" height="54.0" class="b"/>
+<path class="l" d="M534.0 182.5 L558.0 182.5" marker-end="url(#a)"/>
+<rect x="558.0" y="292.6" width="148.0" height="37.5" class="b"/>
+<path class="l" d="M534.0 311.4 L558.0 311.4" marker-end="url(#a)"/>
+<rect x="558.0" y="348.4" width="148.0" height="54.0" class="b"/>
+<path class="l" d="M534.0 375.4 L558.0 375.4" marker-end="url(#a)"/>
+<text x="0" y="12" class="n">Read from shared state</text>
+<text x="558" y="12" class="n">Written to shared state</text>
+<text x="194.0" y="80.8" class="h">Messages</text>
+<text x="194.0" y="101.2">Forgery, replay,</text>
+<text x="194.0" y="117.7">flooding</text>
+<text x="369.0" y="80.8" class="h">Readings</text>
+<text x="369.0" y="101.2">False data,</text>
+<text x="369.0" y="117.7">GPS spoofing</text>
+<text x="194.0" y="162.4" class="h">Grid and links</text>
+<text x="194.0" y="182.9">Lost generation, load surges, link noise,</text>
+<text x="194.0" y="199.4">eavesdropping; incident campaigns</text>
+<text x="182.0" y="46.8" class="h">Attacks</text>
+<text x="194.0" y="306.1" class="h">Authenticate</text>
+<text x="194.0" y="326.6">IEC 62443 controls, ML-DSA, quantum signatures</text>
+<text x="194.0" y="381.4" class="h">Check</text>
+<text x="194.0" y="401.8">Age, rate, plausibility,</text>
+<text x="194.0" y="418.3">link error rate</text>
+<text x="369.0" y="381.4" class="h">Critical</text>
+<text x="369.0" y="401.8">Shared signing,</text>
+<text x="369.0" y="418.3">agreement</text>
+<text x="182.0" y="272.1" class="h">Defenses</text>
+<text x="10.0" y="109.6">Grid state</text>
+<text x="10.0" y="314.1">Delivered messages</text>
+<text x="10.0" y="372.1">Key pools, QBER</text>
+<text x="568.0" y="67.3">Attack messages,</text>
+<text x="568.0" y="83.8">false readings</text>
+<text x="568.0" y="177.0">Lost generation,</text>
+<text x="568.0" y="193.5">link noise</text>
+<text x="568.0" y="314.1">Accepted commands</text>
+<text x="568.0" y="369.9">Allow and block</text>
+<text x="568.0" y="386.3">counts</text>
+</svg>

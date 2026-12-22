@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="706" height="419" viewBox="0 0 706 419" role="img" aria-labelledby="title desc">
+<title id="title">QuAM communication layer</title>
+<desc id="desc">Inside the communication layer: what it reads from the shared state, its internal blocks, and what it writes back.</desc>
+<defs>
+  <marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1 L7 4 L1 7 Z" fill="#444"/></marker>
+</defs>
+<style type="text/css"><![CDATA[
+text { font-family: Helvetica, Arial, sans-serif; font-size: 13.5px; fill: #1c1c1c; }
+.h { font-size: 15px; font-weight: bold; }
+.n { font-size: 13.5px; font-style: italic; fill: #444; }
+.b { fill: #ffffff; stroke: #444; stroke-width: 1.1; }
+.g { fill: #ececec; stroke: #444; stroke-width: 1.1; }
+.p { fill: #e8f0f8; stroke: #444; stroke-width: 1.1; }
+.s { fill: #f9ede3; stroke: #444; stroke-width: 1.1; }
+.o { fill: #ffffff; stroke: #444; stroke-width: 1.1; stroke-dasharray: 5 3; }
+.l { fill: none; stroke: #444; stroke-width: 1.1; }
+]]></style>
+<rect width="706" height="419" fill="white"/>
+<rect x="172.0" y="24.0" width="362.0" height="388.8" class="p"/>
+<rect x="184.0" y="58.0" width="338.0" height="69.7" class="b"/>
+<rect x="184.0" y="149.7" width="338.0" height="69.7" class="b"/>
+<rect x="184.0" y="241.4" width="163.0" height="69.7" class="b"/>
+<rect x="359.0" y="241.4" width="163.0" height="69.7" class="b"/>
+<rect x="184.0" y="333.1" width="163.0" height="69.7" class="o"/>
+<rect x="359.0" y="333.1" width="163.0" height="69.7" class="o"/>
+<path class="l" d="M353.0 127.7 L353.0 149.7" marker-end="url(#a)"/>
+<path class="l" d="M265.5 219.4 L265.5 241.4" marker-end="url(#a)"/>
+<path class="l" d="M347.0 276.2 L359.0 276.2" marker-end="url(#a)"/>
+<rect x="0.0" y="63.2" width="148.0" height="37.5" class="b"/>
+<path class="l" d="M148.0 82.0 L172.0 82.0" marker-end="url(#a)"/>
+<rect x="0.0" y="160.9" width="148.0" height="37.5" class="b"/>
+<path class="l" d="M148.0 179.7 L172.0 179.7" marker-end="url(#a)"/>
+<rect x="558.0" y="145.8" width="148.0" height="37.5" class="b"/>
+<path class="l" d="M534.0 164.5 L558.0 164.5" marker-end="url(#a)"/>
+<rect x="558.0" y="245.5" width="148.0" height="37.5" class="b"/>
+<path class="l" d="M534.0 264.2 L558.0 264.2" marker-end="url(#a)"/>
+<rect x="558.0" y="309.5" width="148.0" height="37.5" class="b"/>
+<path class="l" d="M534.0 328.2 L558.0 328.2" marker-end="url(#a)"/>
+<text x="0" y="12" class="n">Read from shared state</text>
+<text x="558" y="12" class="n">Written to shared state</text>
+<text x="194.0" y="80.8" class="h">Message classes</text>
+<text x="194.0" y="101.2">GOOSE, sampled values, C37.118, MMS, DNP3,</text>
+<text x="194.0" y="117.7">IEEE 2030.5; each with size, priority, deadline</text>
+<text x="194.0" y="172.4" class="h">Network</text>
+<text x="194.0" y="192.9">Control center, microgrid controllers, field devices</text>
+<text x="194.0" y="209.4">Centralized, decentralized or consensus layout</text>
+<text x="194.0" y="264.1" class="h">Routing</text>
+<text x="194.0" y="284.6">Lowest-latency</text>
+<text x="194.0" y="301.1">path</text>
+<text x="369.0" y="264.1" class="h">Delay and loss</text>
+<text x="369.0" y="284.6">Delay, jitter, queueing,</text>
+<text x="369.0" y="301.1">packet loss</text>
+<text x="194.0" y="355.8" class="h">Queue (optional)</text>
+<text x="194.0" y="376.3">Persistent per-link</text>
+<text x="194.0" y="392.8">priority queue</text>
+<text x="369.0" y="355.8" class="h">Frames (optional)</text>
+<text x="369.0" y="376.3">IEC 104, DNP3,</text>
+<text x="369.0" y="392.8">Modbus, GOOSE</text>
+<text x="182.0" y="46.8" class="h">Communication</text>
+<text x="10.0" y="84.7">Messages sent</text>
+<text x="10.0" y="182.4">Link error rate</text>
+<text x="568.0" y="167.3">Delivered messages</text>
+<text x="568.0" y="267.0">Control quality</text>
+<text x="568.0" y="331.0">Link delay, loss</text>
+</svg>
