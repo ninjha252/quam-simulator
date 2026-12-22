@@ -23,6 +23,7 @@ New to QuAM? Start with :doc:`tutorials/ch01_quam_in_5_minutes`.
    cli
    configuration
    validation
+   results
    performance
    hybrid-packet
    api/index

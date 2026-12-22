@@ -85,6 +85,24 @@ tests.
    (dark counts and a 3.3 % intrinsic error) lower the rate and give the link a
    finite reach of about 173 km.
 
+**Power.** A 30 MW load step was applied to the IEEE 14-bus case in the
+power-system simulator ANDES and in QuAM, with QuAM's inertia, droop and
+governor time constants taken from the ANDES case rather than fitted. QuAM has
+two governor models. The default uses a single time constant; the optional
+detailed governor (``governor_model="tgov1"``) adds a valve lag and a turbine
+lead-lag of the same type as the ANDES case. With the detailed governor the
+lowest frequency is within 0.007 Hz of ANDES and is reached at the same time.
+The default governor settles at the same frequency, but it dips 0.055 Hz lower
+and overshoots before settling, because it has no part of the governor response
+that acts almost at once.
+
+.. figure:: _static/validation/fig_power.png
+   :alt: Grid frequency after a 30 MW load step at one second. ANDES and QuAM with the detailed governor dip to about 59.74 Hz and settle near 59.82 Hz along nearly the same curve; QuAM with the default governor dips to about 59.68 Hz, overshoots to about 59.87 Hz and then settles at the same frequency.
+   :width: 80%
+
+   Grid frequency after a 30 MW load step on the IEEE 14-bus case, simulated
+   with ANDES and with the two governor models of QuAM.
+
 **Communication.** The same control and flood traffic was replayed in the
 packet-level simulator ns-3 on the controller-to-controller backbone. Without
 an attack, the default delivery model agrees with ns-3 to within 0.2 ms, the

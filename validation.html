@@ -19,7 +19,7 @@
     <script src="_static/js/theme.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="Performance and scaling" href="performance.html" />
+    <link rel="next" title="Example results" href="results.html" />
     <link rel="prev" title="Deployment configuration reference" href="configuration.html" /> 
 </head>
 
@@ -62,6 +62,7 @@
 <li class="toctree-l2"><a class="reference internal" href="#executed-local-check">Executed local check</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="results.html">Example results</a></li>
 <li class="toctree-l1"><a class="reference internal" href="performance.html">Performance and scaling</a></li>
 <li class="toctree-l1"><a class="reference internal" href="hybrid-packet.html">Use case: hybrid HTTP and NER packet</a></li>
 <li class="toctree-l1"><a class="reference internal" href="api/index.html">API reference</a></li>
@@ -174,6 +175,24 @@ tests.</p>
 finite reach of about 173 km.</span><a class="headerlink" href="#id1" title="Link to this image"></a></p>
 </figcaption>
 </figure>
+<p><strong>Power.</strong> A 30 MW load step was applied to the IEEE 14-bus case in the
+power-system simulator ANDES and in QuAM, with QuAM’s inertia, droop and
+governor time constants taken from the ANDES case rather than fitted. QuAM has
+two governor models. The default uses a single time constant; the optional
+detailed governor (<code class="docutils literal notranslate"><span class="pre">governor_model=&quot;tgov1&quot;</span></code>) adds a valve lag and a turbine
+lead-lag of the same type as the ANDES case. With the detailed governor the
+lowest frequency is within 0.007 Hz of ANDES and is reached at the same time.
+The default governor settles at the same frequency, but it dips 0.055 Hz lower
+and overshoots before settling, because it has no part of the governor response
+that acts almost at once.</p>
+<figure class="align-default" id="id2">
+<a class="reference internal image-reference" href="_images/fig_power.png"><img alt="Grid frequency after a 30 MW load step at one second. ANDES and QuAM with the detailed governor dip to about 59.74 Hz and settle near 59.82 Hz along nearly the same curve; QuAM with the default governor dips to about 59.68 Hz, overshoots to about 59.87 Hz and then settles at the same frequency." src="_images/fig_power.png" style="width: 80%;" />
+</a>
+<figcaption>
+<p><span class="caption-text">Grid frequency after a 30 MW load step on the IEEE 14-bus case, simulated
+with ANDES and with the two governor models of QuAM.</span><a class="headerlink" href="#id2" title="Link to this image"></a></p>
+</figcaption>
+</figure>
 <p><strong>Communication.</strong> The same control and flood traffic was replayed in the
 packet-level simulator ns-3 on the controller-to-controller backbone. Without
 an attack, the default delivery model agrees with ns-3 to within 0.2 ms, the
@@ -186,7 +205,7 @@ arrives within a time step, and QuAM’s persistent queue matches ns-3 when the
 flood arrives as a burst. QuAM books both directions of a link against one
 capacity, so it congests the direction opposite to a flood more than ns-3
 does.</p>
-<figure class="align-default" id="id2">
+<figure class="align-default" id="id3">
 <a class="reference internal image-reference" href="_images/fig_network.png"><img alt="Three bar charts comparing QuAM's two delivery models with four ns-3 replay variants for C37.118 messages in the flooded direction, showing mean delay, 95th percentile delay and deadline-miss rate for no attack and three flood strengths." src="_images/fig_network.png" style="width: 100%;" />
 </a>
 <figcaption>
@@ -194,7 +213,7 @@ does.</p>
 delivery model and <code class="docutils literal notranslate"><span class="pre">quam_persistent_queue</span></code> the optional persistent queue.
 The <code class="docutils literal notranslate"><span class="pre">ns3_*</span></code> bars are ns-3 replays in which the flood arrives as a burst at
 the start of each step (<code class="docutils literal notranslate"><span class="pre">burst</span></code>) or spread over the step (<code class="docutils literal notranslate"><span class="pre">paced</span></code>), with
-a priority or a first-in first-out queue.</span><a class="headerlink" href="#id2" title="Link to this image"></a></p>
+a priority or a first-in first-out queue.</span><a class="headerlink" href="#id3" title="Link to this image"></a></p>
 </figcaption>
 </figure>
 </section>
@@ -234,7 +253,7 @@ not a replacement for the full gate.</p>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="configuration.html" class="btn btn-neutral float-left" title="Deployment configuration reference" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="performance.html" class="btn btn-neutral float-right" title="Performance and scaling" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="results.html" class="btn btn-neutral float-right" title="Example results" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
