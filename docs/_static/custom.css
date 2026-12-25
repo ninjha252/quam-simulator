@@ -1,0 +1,16 @@
+/* sphinx_rtd_theme keeps every table cell on one line. Wrap only tables marked wrap-table. */
+.rst-content table.docutils.wrap-table th,
+.rst-content table.docutils.wrap-table td {
+    white-space: normal;
+    vertical-align: top;
+}
+
+.rst-content table.docutils.wrap-table td code.literal {
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+/* Component names in the first column stay on one line. */
+.rst-content table.docutils.wrap-table td:first-child code.literal {
+    white-space: nowrap;
+}

@@ -568,7 +568,7 @@ def _build_qba(f: int = 1, forced_shed_frac_min: float = 0.5) -> Dict[str, Any]:
 
 
 def _build_qsdc_kak(at_s: Any = None, link: Any = None) -> Dict[str, Any]:
-    out: Dict[str, Any] = {"priority_action_protocol": "kak"}
+    out: Dict[str, Any] = {"priority_action_protocol": "qsdc_kak"}
     if at_s is not None:
         out["legit_priority_action_at_s"] = float(at_s)
     if link is not None:
@@ -871,7 +871,7 @@ _DETECTORS: Dict[str, Callable[[Mapping[str, Any]], bool]] = {
     "der_local_limits": lambda p: bool(p.get("der_local_limits")),
     "qss": _has_key("catastrophic_command_threshold"),
     "qba": _has_key("byzantine_agreement"),
-    "qsdc_kak": lambda p: str(p.get("priority_action_protocol", "")).lower() == "kak",
+    "qsdc_kak": lambda p: str(p.get("priority_action_protocol", "")).lower() == "qsdc_kak",
 }
 
 ATTACKS = {

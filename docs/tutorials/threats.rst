@@ -5,7 +5,8 @@ Threat injection
 congestion, measurement manipulation, quantum-channel disturbance, and physical
 supply or demand changes. Names and supported options come from the component
 catalog. Use ``describe_attack`` before configuring a threat rather than
-assuming an option shared by one attack also applies to another.
+assuming an option shared by one attack also applies to another. See
+:doc:`../attacks-and-defenses` for the full list of built-in names.
 
 Some attacks require specific backends or optional layers. An estimator attack
 cannot establish an estimator effect on a purely analytic power run. A packet
