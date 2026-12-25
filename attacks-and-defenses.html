@@ -1,0 +1,612 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Attacks and defenses &mdash; Quantum Augmented Microgrid (QuAM) Simulator 2.1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=82d1e1cf" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=20623aea"></script>
+      <script src="_static/doctools.js?v=9bcbadda"></script>
+      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Extending the simulator" href="extending.html" />
+    <link rel="prev" title="Scenarios and the Result API" href="scenarios.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            Quantum Augmented Microgrid (QuAM) Simulator
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Research guide</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="overview.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="install.html">Installation and environments</a></li>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="design-principles.html">Design principles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="architecture.html">Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tutorials/index.html">Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="scenarios.html">Scenarios and the Result API</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Attacks and defenses</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#settings-that-components-need">Settings that components need</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#attacks">Attacks</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#commands-and-controllers">Commands and controllers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#physical-supply-and-demand">Physical supply and demand</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#measurements-and-timing">Measurements and timing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#communications">Communications</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#keys-and-quantum-links">Keys and quantum links</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#defenses">Defenses</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#baseline">Baseline</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#classical-iec-62443-security-levels">Classical (IEC 62443 security levels)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#post-quantum">Post-quantum</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#quantum">Quantum</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#physical-and-local-safety">Physical and local safety</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#deprecated-names">Deprecated names</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#using-a-name-in-a-scenario">Using a name in a scenario</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="extending.html">Extending the simulator</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cli.html">CLI reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="configuration.html">Deployment configuration reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="validation.html">Validation and correctness checks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="results.html">Example results</a></li>
+<li class="toctree-l1"><a class="reference internal" href="performance.html">Performance and scaling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="hybrid-packet.html">Use case: hybrid HTTP and NER packet</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api/index.html">API reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="citing.html">How to cite</a></li>
+<li class="toctree-l1"><a class="reference internal" href="changelog.html">Changelog</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Quantum Augmented Microgrid (QuAM) Simulator</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Attacks and defenses</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/attacks-and-defenses.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="attacks-and-defenses">
+<h1>Attacks and defenses<a class="headerlink" href="#attacks-and-defenses" title="Link to this heading"></a></h1>
+<p>This page lists every built-in attack and defense in QuAM. The names are what you pass to <code class="docutils literal notranslate"><span class="pre">with_attack</span></code> and <code class="docutils literal notranslate"><span class="pre">with_defense</span></code>. For options and defaults, call <code class="docutils literal notranslate"><span class="pre">quam.list_attacks()</span></code> and <code class="docutils literal notranslate"><span class="pre">quam.describe_attack(name)</span></code>, or <code class="docutils literal notranslate"><span class="pre">quam.list_defenses()</span></code> and <code class="docutils literal notranslate"><span class="pre">quam.describe_defense(name)</span></code>. In the “Based on” column, “Generic model” marks an attack with no cited source and “QuAM model” marks a defense with no cited source.</p>
+<section id="settings-that-components-need">
+<h2>Settings that components need<a class="headerlink" href="#settings-that-components-need" title="Link to this heading"></a></h2>
+<p>Several rows below ask for one of these settings:</p>
+<ul class="simple">
+<li><p><strong>Solver</strong> (<code class="docutils literal notranslate"><span class="pre">power_backend=&quot;solver&quot;</span></code>): set it with <code class="docutils literal notranslate"><span class="pre">with_power(backend=&quot;solver&quot;)</span></code>. It runs an AC power flow and a weighted least squares (WLS) state estimator, and needs the <code class="docutils literal notranslate"><span class="pre">power</span></code> extra.</p></li>
+<li><p><strong>Packet queue</strong> (<code class="docutils literal notranslate"><span class="pre">comms_backend=&quot;ns3&quot;</span></code>): set it with <code class="docutils literal notranslate"><span class="pre">with_comms(backend=&quot;ns3&quot;)</span></code>. It is QuAM’s own queue model, informed by ns-3, in which a backlog carries over from one time step to the next. The default <code class="docutils literal notranslate"><span class="pre">layered</span></code> model keeps no backlog.</p></li>
+<li><p><strong>Dynamics</strong> (<code class="docutils literal notranslate"><span class="pre">dynamics</span></code>): set it with <code class="docutils literal notranslate"><span class="pre">with_dynamics()</span></code>. It simulates how grid frequency changes over time.</p></li>
+</ul>
+<p>“Required” means the component does nothing useful without the setting. “Recommended” means it runs, with less fidelity. <code class="docutils literal notranslate"><span class="pre">run()</span></code> checks the settings listed in the component catalog first and raises an error if a required one is missing.</p>
+<p>Some attacks also need a provider, which is the code that carries out the attack. You attach it with <code class="docutils literal notranslate"><span class="pre">with_provider</span></code>, and the preflight check does not notice if it is missing. For <code class="docutils literal notranslate"><span class="pre">industroyer2</span></code>, <code class="docutils literal notranslate"><span class="pre">frostygoop</span></code> and <code class="docutils literal notranslate"><span class="pre">stuxnet_replay</span></code>:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">provider</span><span class="p">,</span> <span class="n">anchor</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">module</span><span class="o">.</span><span class="n">extension</span><span class="p">()</span>   <span class="c1"># stuxnet_replay: extension(mode)</span>
+<span class="n">scenario</span> <span class="o">=</span> <span class="n">scenario</span><span class="o">.</span><span class="n">with_provider</span><span class="p">(</span><span class="n">provider</span><span class="p">,</span> <span class="n">after</span><span class="o">=</span><span class="n">anchor</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Here <code class="docutils literal notranslate"><span class="pre">module</span></code> is the matching module in <code class="docutils literal notranslate"><span class="pre">quam.threats</span></code>. <code class="docutils literal notranslate"><span class="pre">ukraine2015</span></code> is set up differently, as its row explains.</p>
+</section>
+<section id="attacks">
+<h2>Attacks<a class="headerlink" href="#attacks" title="Link to this heading"></a></h2>
+<section id="commands-and-controllers">
+<h3>Commands and controllers<a class="headerlink" href="#commands-and-controllers" title="Link to this heading"></a></h3>
+<table class="wrap-table docutils align-default">
+<colgroup>
+<col style="width: 18.0%" />
+<col style="width: 42.0%" />
+<col style="width: 22.0%" />
+<col style="width: 18.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>What it does</p></th>
+<th class="head"><p>Needs</p></th>
+<th class="head"><p>Based on</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">spoof</span></code></p></td>
+<td><p>Injects forged priority commands, as in a replay or man-in-the-middle attack.</p></td>
+<td><p>None</p></td>
+<td><p>Generic model</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">insider</span></code></p></td>
+<td><p>A user with valid credentials sends load-shedding commands. The content varies, so checks for repeated commands do not flag them.</p></td>
+<td><p>None</p></td>
+<td><p>Generic model</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">industroyer</span></code></p></td>
+<td><p>Sends IEC-104 commands that open a breaker, or floods a protection relay with traffic.</p></td>
+<td><p>Recommended: <code class="docutils literal notranslate"><span class="pre">comms_backend=&quot;ns3&quot;</span></code></p></td>
+<td><p>ESET and Dragos 2017; CVE-2015-5374</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">industroyer2</span></code></p></td>
+<td><p>Opens breakers with direct IEC-104 commands to hardcoded addresses, without a relay flood.</p></td>
+<td><p>Recommended: <code class="docutils literal notranslate"><span class="pre">comms_backend=&quot;ns3&quot;</span></code>. Needs its provider from <code class="docutils literal notranslate"><span class="pre">quam.threats.industroyer2.extension()</span></code>. Cannot be combined with <code class="docutils literal notranslate"><span class="pre">industroyer</span></code>.</p></td>
+<td><p>ESET, “Industroyer2” (2022); CERT-UA#4435</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">frostygoop</span></code></p></td>
+<td><p>Writes to controller registers over Modbus/TCP. QuAM maps the write to lost flexible load, which is a modelling choice.</p></td>
+<td><p>Needs its provider from <code class="docutils literal notranslate"><span class="pre">quam.threats.frostygoop.extension()</span></code>.</p></td>
+<td><p>Dragos, FrostyGoop/BUSTLEBERM (2024)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">der_fleet</span></code></p></td>
+<td><p>A compromised aggregator curtails a microgrid’s inverters (distributed energy resources) through its real, authenticated channel. Message authentication lets these commands through.</p></td>
+<td><p>Required: <code class="docutils literal notranslate"><span class="pre">dynamics</span></code></p></td>
+<td><p>Soltan et al., USENIX Security 2018 (generation-side counterpart of MadIoT); IEEE 2030.5 / SunSpec</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">triton</span></code></p></td>
+<td><p>Reprograms the safety instrumented system (SIS) to disable its trip, so a disturbance can run to collapse.</p></td>
+<td><p>Required: <code class="docutils literal notranslate"><span class="pre">sis</span></code> (add <code class="docutils literal notranslate"><span class="pre">with_defense(&quot;sis&quot;)</span></code>)</p></td>
+<td><p>CISA MAR-17-352-01</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ukraine2015</span></code></p></td>
+<td><p>A staged campaign: initial access, takeover of the operator screen to open breakers, a communications flood, and blocked recovery.</p></td>
+<td><p>Recommended: <code class="docutils literal notranslate"><span class="pre">comms_backend=&quot;ns3&quot;</span></code>. Set it up with <code class="docutils literal notranslate"><span class="pre">quam.threats.ukraine2015.scenario(base)</span></code>, then attach the provider from <code class="docutils literal notranslate"><span class="pre">extensions()[0]</span></code>.</p></td>
+<td><p>E-ISAC/SANS 2016; ICS-CERT IR-ALERT-H-16-056-01</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="physical-supply-and-demand">
+<h3>Physical supply and demand<a class="headerlink" href="#physical-supply-and-demand" title="Link to this heading"></a></h3>
+<table class="wrap-table docutils align-default">
+<colgroup>
+<col style="width: 18.0%" />
+<col style="width: 42.0%" />
+<col style="width: 22.0%" />
+<col style="width: 18.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>What it does</p></th>
+<th class="head"><p>Needs</p></th>
+<th class="head"><p>Based on</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">aurora</span></code></p></td>
+<td><p>Opens, or repeatedly recloses, a generator breaker. The lost generation can collapse an islanded microgrid.</p></td>
+<td><p>Required: <code class="docutils literal notranslate"><span class="pre">dynamics</span></code></p></td>
+<td><p>INL Aurora Generator Test, 2007</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">madiot</span></code></p></td>
+<td><p>A botnet of high-wattage connected devices raises demand and disturbs grid frequency. Quantum communication defenses do not reduce it.</p></td>
+<td><p>Required: <code class="docutils literal notranslate"><span class="pre">dynamics</span></code></p></td>
+<td><p>Soltan, Mittal and Poor, USENIX Security 2018</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="measurements-and-timing">
+<h3>Measurements and timing<a class="headerlink" href="#measurements-and-timing" title="Link to this heading"></a></h3>
+<p>The state estimator flags bad measurements with a chi-squared test. A phasor measurement unit (PMU) takes time-stamped grid measurements and relies on GPS for its clock.</p>
+<table class="wrap-table docutils align-default">
+<colgroup>
+<col style="width: 18.0%" />
+<col style="width: 42.0%" />
+<col style="width: 22.0%" />
+<col style="width: 18.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>What it does</p></th>
+<th class="head"><p>Needs</p></th>
+<th class="head"><p>Based on</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fdi</span></code></p></td>
+<td><p>Injects false measurement data that passes the chi-squared test and suppresses protective load curtailment.</p></td>
+<td><p>Required: <code class="docutils literal notranslate"><span class="pre">power_backend=&quot;solver&quot;</span></code>. Cannot be combined with <code class="docutils literal notranslate"><span class="pre">gps_spoof</span></code> or <code class="docutils literal notranslate"><span class="pre">gps_spoof_multi</span></code>.</p></td>
+<td><p>Liu, Ning and Reiter, 2009</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gps_spoof</span></code></p></td>
+<td><p>Shifts the clock of one PMU. In its stealthy mode the resulting error stays below the chi-squared detection threshold.</p></td>
+<td><p>Required: <code class="docutils literal notranslate"><span class="pre">power_backend=&quot;solver&quot;</span></code>. Cannot be combined with <code class="docutils literal notranslate"><span class="pre">fdi</span></code> or <code class="docutils literal notranslate"><span class="pre">gps_spoof_multi</span></code>.</p></td>
+<td><p>Generic model</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">gps_spoof_multi</span></code></p></td>
+<td><p>Shifts PMU clocks at several buses together. Each shift can stay undetected while their combined effect is larger.</p></td>
+<td><p>Required: <code class="docutils literal notranslate"><span class="pre">power_backend=&quot;solver&quot;</span></code>. Cannot be combined with <code class="docutils literal notranslate"><span class="pre">fdi</span></code> or <code class="docutils literal notranslate"><span class="pre">gps_spoof</span></code>.</p></td>
+<td><p>Generic model</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">stuxnet_replay</span></code></p></td>
+<td><p>Replays recorded normal readings to the operator while a physical change runs (governor mode), or replays data against the estimator (estimator mode).</p></td>
+<td><p>Required: <code class="docutils literal notranslate"><span class="pre">dynamics</span></code>; estimator mode also needs <code class="docutils literal notranslate"><span class="pre">power_backend=&quot;solver&quot;</span></code>. Needs its provider from <code class="docutils literal notranslate"><span class="pre">quam.threats.stuxnet_replay.extension(mode)</span></code>. Do not combine governor mode with <code class="docutils literal notranslate"><span class="pre">der_fleet</span></code>, or estimator mode with <code class="docutils literal notranslate"><span class="pre">fdi</span></code>, <code class="docutils literal notranslate"><span class="pre">gps_spoof</span></code> or <code class="docutils literal notranslate"><span class="pre">gps_spoof_multi</span></code>.</p></td>
+<td><p>Falliere, Murchu and Chien, W32.Stuxnet Dossier (Symantec, 2011)</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="communications">
+<h3>Communications<a class="headerlink" href="#communications" title="Link to this heading"></a></h3>
+<table class="wrap-table docutils align-default">
+<colgroup>
+<col style="width: 18.0%" />
+<col style="width: 42.0%" />
+<col style="width: 22.0%" />
+<col style="width: 18.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>What it does</p></th>
+<th class="head"><p>Needs</p></th>
+<th class="head"><p>Based on</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">protocol_flood</span></code></p></td>
+<td><p>A botnet floods the links between microgrid central controllers, which can cut off the operator’s recovery messages.</p></td>
+<td><p>Recommended: <code class="docutils literal notranslate"><span class="pre">comms_backend=&quot;ns3&quot;</span></code></p></td>
+<td><p>Ukraine 2015 loss of communications (E-ISAC/SANS)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">maroochy</span></code></p></td>
+<td><p>Attacks a shared radio segment by jamming it, injecting broadcast messages, or both.</p></td>
+<td><p>Recommended: <code class="docutils literal notranslate"><span class="pre">comms_backend=&quot;ns3&quot;</span></code></p></td>
+<td><p>Slay and Miller, 2007; MIT/Madnick</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="keys-and-quantum-links">
+<h3>Keys and quantum links<a class="headerlink" href="#keys-and-quantum-links" title="Link to this heading"></a></h3>
+<p>Quantum key distribution (QKD) produces shared secret keys. The quantum bit error rate (QBER) measures noise on a QKD link.</p>
+<table class="wrap-table docutils align-default">
+<colgroup>
+<col style="width: 18.0%" />
+<col style="width: 42.0%" />
+<col style="width: 22.0%" />
+<col style="width: 18.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>What it does</p></th>
+<th class="head"><p>Needs</p></th>
+<th class="head"><p>Based on</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">key_exhaust</span></code></p></td>
+<td><p>Raises the QBER so that the supply of secure key runs out.</p></td>
+<td><p>None</p></td>
+<td><p>Generic model</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">quantum_channel_attack</span></code></p></td>
+<td><p>Attacks the QKD hardware channel, by photon-number splitting (which cuts the key rate without raising QBER) or with a Trojan-horse probe.</p></td>
+<td><p>None</p></td>
+<td><p>Brassard et al., 2000; Lo, Ma and Chen, 2005</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hndl</span></code></p></td>
+<td><p>Harvest now, decrypt later: records key exchanges and reads them once they can be broken. A quantum computer breaks X25519 but not ML-KEM, and QKD keys are not exposed to it.</p></td>
+<td><p>Required: <code class="docutils literal notranslate"><span class="pre">pqc</span></code>. For a classical link use <code class="docutils literal notranslate"><span class="pre">with_defense(&quot;pqc&quot;,</span> <span class="pre">key_exchange=&quot;X25519&quot;)</span></code>.</p></td>
+<td><p>Mosca 2018; Shor 1997; FIPS 203</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="defenses">
+<h2>Defenses<a class="headerlink" href="#defenses" title="Link to this heading"></a></h2>
+<section id="baseline">
+<h3>Baseline<a class="headerlink" href="#baseline" title="Link to this heading"></a></h3>
+<table class="wrap-table docutils align-default">
+<colgroup>
+<col style="width: 18.0%" />
+<col style="width: 42.0%" />
+<col style="width: 22.0%" />
+<col style="width: 18.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>What it does</p></th>
+<th class="head"><p>Needs</p></th>
+<th class="head"><p>Based on</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">none</span></code></p></td>
+<td><p>No defense. Use it as the reference case.</p></td>
+<td><p>None</p></td>
+<td><p>QuAM model</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="classical-iec-62443-security-levels">
+<h3>Classical (IEC 62443 security levels)<a class="headerlink" href="#classical-iec-62443-security-levels" title="Link to this heading"></a></h3>
+<p>These are sets of controls that QuAM assigns to each security level. They are modelled on the standards and are not a statement of certification or compliance. Each level includes the controls of the level below it.</p>
+<table class="wrap-table docutils align-default">
+<colgroup>
+<col style="width: 18.0%" />
+<col style="width: 42.0%" />
+<col style="width: 22.0%" />
+<col style="width: 18.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>What it does</p></th>
+<th class="head"><p>Needs</p></th>
+<th class="head"><p>Based on</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sl1</span></code></p></td>
+<td><p>Role-based access control: only listed sources may issue commands.</p></td>
+<td><p>None</p></td>
+<td><p>Modelled on IEC 62443-3-3 and IEC 62351-8</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">sl2</span></code></p></td>
+<td><p>Adds network segmentation, TLS, command authentication, replay protection and traffic rate limits.</p></td>
+<td><p>None</p></td>
+<td><p>Modelled on IEC 62443-3-3, IEC 62351-3 and 62351-5, and IEEE 1815-2012</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sl3</span></code></p></td>
+<td><p>Adds a firewall that checks commands against the state of the grid, and correlation of events across nodes.</p></td>
+<td><p>None</p></td>
+<td><p>Modelled on IEC 62443-3-3 and IEC 62351</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">sl4</span></code></p></td>
+<td><p>Adds temporary quarantine of an offending source.</p></td>
+<td><p>None</p></td>
+<td><p>Modelled on IEC 62443-3-3 and IEC 62351</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="post-quantum">
+<h3>Post-quantum<a class="headerlink" href="#post-quantum" title="Link to this heading"></a></h3>
+<table class="wrap-table docutils align-default">
+<colgroup>
+<col style="width: 18.0%" />
+<col style="width: 42.0%" />
+<col style="width: 22.0%" />
+<col style="width: 18.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>What it does</p></th>
+<th class="head"><p>Needs</p></th>
+<th class="head"><p>Based on</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">pqc</span></code></p></td>
+<td><p>Post-quantum key exchange (ML-KEM) and command signatures (ML-DSA), with their computing, delay and bandwidth costs. Signatures are checked only if you set <code class="docutils literal notranslate"><span class="pre">with_params(pqc_command_signing=True)</span></code> or choose a PQC failure policy (<code class="docutils literal notranslate"><span class="pre">qkd_failure_policy</span></code> of <code class="docutils literal notranslate"><span class="pre">fallback_pqc</span></code> or <code class="docutils literal notranslate"><span class="pre">hybrid_pqc</span></code>).</p></td>
+<td><p>Optional: <code class="docutils literal notranslate"><span class="pre">dilithium_py</span></code>. Without it a keyed stand-in signs.</p></td>
+<td><p>NIST FIPS 203 and 204; RFC 8446</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="quantum">
+<h3>Quantum<a class="headerlink" href="#quantum" title="Link to this heading"></a></h3>
+<p>A GHZ link is an entangled link shared by more than two parties.</p>
+<table class="wrap-table docutils align-default">
+<colgroup>
+<col style="width: 18.0%" />
+<col style="width: 42.0%" />
+<col style="width: 22.0%" />
+<col style="width: 18.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>What it does</p></th>
+<th class="head"><p>Needs</p></th>
+<th class="head"><p>Based on</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">qds</span></code></p></td>
+<td><p>Quantum digital signatures: signs each control command with a one-time tag keyed by QKD bits.</p></td>
+<td><p>None</p></td>
+<td><p>Krawczyk 1994 (universal hashing)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">qma</span></code></p></td>
+<td><p>Authenticates measurement data with a tag keyed by QKD bits, so injected data from <code class="docutils literal notranslate"><span class="pre">fdi</span></code> fails the check.</p></td>
+<td><p>Required: <code class="docutils literal notranslate"><span class="pre">power_backend=&quot;solver&quot;</span></code></p></td>
+<td><p>QuAM model</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">qss</span></code></p></td>
+<td><p>Quantum secret sharing: a high-impact command needs k of n signers. No built-in scenario supplies the signer shares, so every command at or above the threshold is rejected, including legitimate ones.</p></td>
+<td><p>None</p></td>
+<td><p>QuAM model</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">qba</span></code></p></td>
+<td><p>Byzantine agreement with signed messages: a high-impact command needs a committed agreement among controllers. No built-in scenario runs that round, so every command at or above the threshold is rejected, including legitimate ones.</p></td>
+<td><p>None</p></td>
+<td><p>QuAM model</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">qstt</span></code></p></td>
+<td><p>Quantum-secure time transfer: measures clock offset independently of GPS, to detect spoofing such as <code class="docutils literal notranslate"><span class="pre">gps_spoof</span></code>.</p></td>
+<td><p>Required: <code class="docutils literal notranslate"><span class="pre">power_backend=&quot;solver&quot;</span></code></p></td>
+<td><p>QuAM model</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">qcsn</span></code></p></td>
+<td><p>Time-transfer monitors on several buses that correct each covered bus, against <code class="docutils literal notranslate"><span class="pre">gps_spoof_multi</span></code>. Buses without a monitor stay exposed.</p></td>
+<td><p>Required: <code class="docutils literal notranslate"><span class="pre">power_backend=&quot;solver&quot;</span></code></p></td>
+<td><p>QuAM model</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">qcka</span></code></p></td>
+<td><p>Conference key agreement: derives one secret key shared by three controllers over a GHZ link. It accounts for the key and does not check commands.</p></td>
+<td><p>Required: <code class="docutils literal notranslate"><span class="pre">quantum_ghz_link</span></code> and <code class="docutils literal notranslate"><span class="pre">quantum_backend=&quot;sequence&quot;</span></code>, set with <code class="docutils literal notranslate"><span class="pre">with_quantum(backend=&quot;sequence&quot;,</span> <span class="pre">ghz_link=...)</span></code></p></td>
+<td><p>QuAM model</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">qcka_multicast</span></code></p></td>
+<td><p>Sends a coordination command to several controllers, each of which verifies it with the shared conference key.</p></td>
+<td><p>Recommended: <code class="docutils literal notranslate"><span class="pre">with_quantum(backend=&quot;sequence&quot;,</span> <span class="pre">ghz4_link=...)</span></code>. The analytic quantum backend estimates the key supply by formula. The <code class="docutils literal notranslate"><span class="pre">sequence</span></code> backend without <code class="docutils literal notranslate"><span class="pre">ghz4_link</span></code> produces no key.</p></td>
+<td><p>QuAM model</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">qsdc_kak</span></code></p></td>
+<td><p>Kak’s three-stage protocol, which sends a priority action without a pre-shared key. If the link error rate is too high, the action goes over the classical path instead.</p></td>
+<td><p>Required: <code class="docutils literal notranslate"><span class="pre">at_s</span></code>, or nothing is sent.</p></td>
+<td><p>Kak 2006</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mdi_qkd</span></code></p></td>
+<td><p>Measurement-device-independent QKD: stops a detector blinding attack from revealing the key, such as <code class="docutils literal notranslate"><span class="pre">spoof</span></code> with <code class="docutils literal notranslate"><span class="pre">key_compromise=&quot;qkd_blinded&quot;</span></code>. Its key-rate penalty is not simulated.</p></td>
+<td><p>None</p></td>
+<td><p>Lo, Curty and Qi, 2012; Lydersen et al., 2010</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="physical-and-local-safety">
+<h3>Physical and local safety<a class="headerlink" href="#physical-and-local-safety" title="Link to this heading"></a></h3>
+<table class="wrap-table docutils align-default">
+<colgroup>
+<col style="width: 18.0%" />
+<col style="width: 42.0%" />
+<col style="width: 22.0%" />
+<col style="width: 18.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>What it does</p></th>
+<th class="head"><p>Needs</p></th>
+<th class="head"><p>Based on</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sis</span></code></p></td>
+<td><p>Safety instrumented system: sheds an emergency block of load on a frequency, rate-of-change or overload trip. With <code class="docutils literal notranslate"><span class="pre">qma_auth=True</span></code>, reprogramming it needs a quantum-keyed tag, which defeats <code class="docutils literal notranslate"><span class="pre">triton</span></code>.</p></td>
+<td><p>None. Frequency trips act only with <code class="docutils literal notranslate"><span class="pre">dynamics</span></code>. The overload trip is off by default and needs <code class="docutils literal notranslate"><span class="pre">power_backend=&quot;solver&quot;</span></code>.</p></td>
+<td><p>IEC 61511; IEEE 1547</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">der_local_limits</span></code></p></td>
+<td><p>The inverter itself caps remotely commanded curtailment, whoever sends the command. It bounds the harm from <code class="docutils literal notranslate"><span class="pre">der_fleet</span></code>.</p></td>
+<td><p>None</p></td>
+<td><p>QuAM model</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="deprecated-names">
+<h3>Deprecated names<a class="headerlink" href="#deprecated-names" title="Link to this heading"></a></h3>
+<p>These names still run so that older results can be reproduced. Their settings are not equal to those of the replacements.</p>
+<table class="wrap-table docutils align-default">
+<colgroup>
+<col style="width: 18.0%" />
+<col style="width: 42.0%" />
+<col style="width: 22.0%" />
+<col style="width: 18.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>What it does</p></th>
+<th class="head"><p>Needs</p></th>
+<th class="head"><p>Based on</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hardened</span></code></p></td>
+<td><p>Older classical bundle. Use <code class="docutils literal notranslate"><span class="pre">sl3</span></code> in new work.</p></td>
+<td><p>None</p></td>
+<td><p>QuAM model</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">hardened_strong</span></code></p></td>
+<td><p>Older, stricter classical bundle. Use <code class="docutils literal notranslate"><span class="pre">sl4</span></code> in new work.</p></td>
+<td><p>None</p></td>
+<td><p>QuAM model</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="using-a-name-in-a-scenario">
+<h2>Using a name in a scenario<a class="headerlink" href="#using-a-name-in-a-scenario" title="Link to this heading"></a></h2>
+<p>This example reads the description of <code class="docutils literal notranslate"><span class="pre">spoof</span></code>, then runs it against <code class="docutils literal notranslate"><span class="pre">qds</span></code>. It prints the fraction of forged commands that were admitted.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">quam</span>
+
+<span class="n">info</span> <span class="o">=</span> <span class="n">quam</span><span class="o">.</span><span class="n">describe_attack</span><span class="p">(</span><span class="s2">"spoof"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">info</span><span class="p">[</span><span class="s2">"summary"</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">info</span><span class="p">[</span><span class="s2">"options"</span><span class="p">]))</span>
+
+<span class="n">scenario</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="n">quam</span><span class="o">.</span><span class="n">Scenario</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"spoof-vs-qds"</span><span class="p">,</span> <span class="n">horizon_s</span><span class="o">=</span><span class="mi">60</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">with_attack</span><span class="p">(</span><span class="s2">"spoof"</span><span class="p">,</span> <span class="n">controller</span><span class="o">=</span><span class="s2">"mg1"</span><span class="p">,</span> <span class="n">victim</span><span class="o">=</span><span class="s2">"mg2"</span><span class="p">,</span> <span class="n">start_s</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">with_defense</span><span class="p">(</span><span class="s2">"qds"</span><span class="p">)</span>
+<span class="p">)</span>
+<span class="n">result</span> <span class="o">=</span> <span class="n">scenario</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">defense_kpis</span><span class="p">[</span><span class="s2">"false_allow_rate"</span><span class="p">])</span>
+</pre></div>
+</div>
+<p>See also <a class="reference internal" href="tutorials/ch06_attacks.html"><span class="doc">Attacks</span></a>, <a class="reference internal" href="tutorials/ch07_defenses.html"><span class="doc">Defenses on one attack</span></a> and <a class="reference internal" href="extending.html"><span class="doc">Extending the simulator</span></a>.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="scenarios.html" class="btn btn-neutral float-left" title="Scenarios and the Result API" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="extending.html" class="btn btn-neutral float-right" title="Extending the simulator" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Nitin Jha, Prateek Paudel and Abhishek Parakh.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

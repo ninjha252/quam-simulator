@@ -9,6 +9,7 @@
   <title>Defenses and admission &mdash; Quantum Augmented Microgrid (QuAM) Simulator 2.1.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=82d1e1cf" />
 
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
@@ -67,6 +68,7 @@
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../scenarios.html">Scenarios and the Result API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../attacks-and-defenses.html">Attacks and defenses</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../extending.html">Extending the simulator</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../cli.html">CLI reference</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../configuration.html">Deployment configuration reference</a></li>
@@ -110,7 +112,8 @@
 <p><code class="docutils literal notranslate"><span class="pre">quam.defenses</span></code> implements policy and authentication gates and collects
 admission statistics. These decisions connect delivered commands to accepted
 control intent. The catalog exposes defenses through <code class="docutils literal notranslate"><span class="pre">with_defense</span></code> and
-describes their requirements and options.</p>
+describes their requirements and options. See
+<a class="reference internal" href="../attacks-and-defenses.html"><span class="doc">Attacks and defenses</span></a> for the full list of built-in names.</p>
 <p>An authentication mechanism can reject a forged command while the system still
 loses availability through congestion or exhausted keys. Report delivery and
 key supply alongside admission metrics. Also distinguish a forged message

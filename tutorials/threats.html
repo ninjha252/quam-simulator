@@ -9,6 +9,7 @@
   <title>Threat injection &mdash; Quantum Augmented Microgrid (QuAM) Simulator 2.1.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=82d1e1cf" />
 
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
@@ -67,6 +68,7 @@
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../scenarios.html">Scenarios and the Result API</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../attacks-and-defenses.html">Attacks and defenses</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../extending.html">Extending the simulator</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../cli.html">CLI reference</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../configuration.html">Deployment configuration reference</a></li>
@@ -111,7 +113,8 @@
 congestion, measurement manipulation, quantum-channel disturbance, and physical
 supply or demand changes. Names and supported options come from the component
 catalog. Use <code class="docutils literal notranslate"><span class="pre">describe_attack</span></code> before configuring a threat rather than
-assuming an option shared by one attack also applies to another.</p>
+assuming an option shared by one attack also applies to another. See
+<a class="reference internal" href="../attacks-and-defenses.html"><span class="doc">Attacks and defenses</span></a> for the full list of built-in names.</p>
 <p>Some attacks require specific backends or optional layers. An estimator attack
 cannot establish an estimator effect on a purely analytic power run. A packet
 flood study needs a delivery model that represents the intended congestion.

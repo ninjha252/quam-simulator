@@ -4,7 +4,8 @@ Defenses and admission
 ``quam.defenses`` implements policy and authentication gates and collects
 admission statistics. These decisions connect delivered commands to accepted
 control intent. The catalog exposes defenses through ``with_defense`` and
-describes their requirements and options.
+describes their requirements and options. See
+:doc:`../attacks-and-defenses` for the full list of built-in names.
 
 An authentication mechanism can reject a forged command while the system still
 loses availability through congestion or exhausted keys. Report delivery and
